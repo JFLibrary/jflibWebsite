@@ -1,0 +1,32 @@
+title: Exemples JFLib
+nav: examples
+description: Un court extrait de code pour chaque fonctionnalité de la bibliothèque d’interfaces graphiques JFLib, dans l’ordre de la page des fonctionnalités.
+---
+<section class="page-hero">
+  <div class="wrap">
+    <h1>Chaque fonctionnalité <em>en code.</em></h1>
+    <p class="lede">Un court extrait de code pour chaque entrée des <a href="features.html">fonctionnalités</a>, pour JFLib 0.2.2. Toute l’API se trouve dans la <a href="docs/index.html">documentation</a>.</p>
+    {{features-toc}}
+  </div>
+</section>
+
+<section class="sec" id="hello" aria-labelledby="hello-title">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="hello-title">L’application Hello JFLib</h2>
+    </div>
+    <div class="start-grid">
+<pre class="panel"><code>{{hello-code}}</code></pre>
+      <div class="start-side">
+        <div class="result-frame"><img src="img/example-counter.png" width="480" height="300" loading="lazy" alt="Une fenêtre avec un compteur de clics, un bouton accentué et un bouton de remise à zéro."></div>
+<pre class="panel cmds"><span class="k">cargo</span> install cargo-jflib
+<span class="k">cargo</span> jflib new hello
+<span class="k">cd</span> hello
+<span class="k">cargo</span> run</pre>
+        <p class="req">C’est un programme complet. Les extraits ci-dessous sont des parties d’un tel programme : <code>self</code> est l’état de l’application, <code>ui</code> vient de <code>App::frame</code>, et les noms en <code>ID_</code> et <code>CMD_</code> sont des nombres que vous choisissez.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{{examples}}

@@ -13,6 +13,7 @@ python build.py --check     # the pages alone -> _site/
 | `src/pages/` | The pages: fields, a line `---`, then the content of `<main>` |
 | `src/layout.html` | Head, top bar and footer of every page |
 | `src/i18n/` | `strings.json` translates the layout and the texts of `site.js`; `LANG/PAGE.html` is a page translated into German, French, Italian or Spanish, built to `LANG/PAGE.html` (a page without one is built there in English with a note) |
+| `src/examples/` | The code of the Examples page, a file per chapter of the Features page: `## English feature title {#key}`, then code blocks (`{-}`: no example). Built into the parts, order and texts of each language's Features page; the build stops when a feature and its example no longer name each other |
 | `src/site.css`, `src/site.js` | Look and behaviour, no libraries |
 | `src/img/`, `src/fonts/` | Screenshots, and the fonts with their licences |
 | `apps.json` | Name, text, picture and product page link of every app, used by the start page and the Apps page |

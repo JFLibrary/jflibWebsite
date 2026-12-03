@@ -88,7 +88,8 @@ code,pre,.flag,.status span,.gif,.tag,.tiles span,.bars b,.bars .t,.foot .draft,
 .menu a:hover{background:var(--canvas)}
 .top-try{padding:.42em .85em;font-size:.875rem}
 .icon-btn{flex:none;width:36px;height:36px;padding:0;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:4px;cursor:pointer;font-size:1rem;line-height:1}
-@media (max-width:760px){.top-try{display:none}.brand{margin-right:4px}.menu a{padding:6px 7px}}
+@media (max-width:1040px){.top-try{display:none}}
+@media (max-width:760px){.brand{margin-right:4px}.menu a{padding:6px 7px}}
 @media (max-width:480px){.brand{gap:6px;font-size:1.05rem}.mark{display:none}.menu{gap:0}.menu a{padding:6px 4px;font-size:.8125rem}}
 
 /* hero */
@@ -576,6 +577,19 @@ html.lb-open{overflow:hidden}
 .more{margin-top:14px;font-weight:700}
 .more a::after{content:" \2192"}
 
+/* the examples page: each feature with its code beside it, below it on narrow screens */
+html:has(.exs){scroll-behavior:auto} /* a link from the features goes straight to its code on this long page */
+.exs{display:grid;gap:clamp(26px,3vw,38px)}
+.exi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:10px clamp(20px,3vw,40px);align-items:start}
+.exi h4{margin:0;font:800 1.0938rem/1.2 var(--display)}
+.exi p{margin-top:4px;color:var(--muted);font-size:.9844rem;line-height:1.45}
+.exi-code{display:grid;gap:10px;min-width:0}
+.exi .panel{border:1px solid transparent;box-shadow:none;font-size:.8125rem;line-height:1.6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .exi .panel{background:#0E0F14;border-color:var(--line)}}
+:root[data-theme="dark"] .exi .panel{background:#0E0F14;border-color:var(--line)}
+.exi:target h4{text-decoration:underline;text-decoration-color:var(--star);text-decoration-thickness:3px;text-underline-offset:4px}
+@media (max-width:860px){.exi{grid-template-columns:minmax(0,1fr)}}
+
 /* languages */
 .lang{position:relative;flex:none}
 .lang summary{display:flex;align-items:center;gap:5px;height:36px;padding:0 9px;border-radius:4px;color:var(--ink);font:600 .8125rem/1 var(--mono);cursor:pointer;list-style:none}
@@ -593,10 +607,10 @@ html.lb-open{overflow:hidden}
 .lang-hint a{color:inherit;font-weight:700}
 .lang-hint button{margin-left:auto;padding:4px 10px;color:inherit;background:transparent;border:1px solid currentColor;border-radius:4px;cursor:pointer;font:inherit}
 
-/* the menu on narrow screens */
+/* the menu on narrow screens: from where the longest language (French) no longer fits beside the rest */
 .menu-btn,.menu-extra{display:none}
 .menu-btn svg{width:20px;height:20px}
-@media (max-width:640px){
+@media (max-width:960px){
   .js .menu-btn{display:inline-grid;place-items:center}
   .js .topbar .lang{margin-left:auto}
   .js .menu{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:2px;padding:8px max(16px,env(safe-area-inset-left,0px)) 14px;overflow:visible;background:var(--surface);border-bottom:1px solid var(--line);box-shadow:0 12px 24px rgba(12,14,34,.12)}
