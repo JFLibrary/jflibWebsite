@@ -15,7 +15,8 @@ built there in English with a note. src/i18n/strings.json translates the layout 
 and the texts of site.js.
 
 Examples: examples.html shows the code of src/examples/CHAPTER.md in the parts, chapters and order of
-the features page of its language. A feature and its example name each other by the English title.
+the features page of its language. A feature and its example name each other by the English title;
+every heading of the features page links to its example.
 """
 import argparse
 import hashlib
@@ -222,6 +223,22 @@ def examples_page(body, path, examples, keys, hello):
                 .replace("{{examples}}", examples_body(features, examples, keys, path.relative_to(ROOT).as_posix())))
 
 
+def link_features(body, keys, hint):
+    """The features page with every chapter and feature heading linked to its code, in a new tab."""
+    def link(anchor, text):
+        return f'<a href="examples.html#{anchor}" target="_blank" rel="noopener" title="{html.escape(hint, quote=True)}">{text}</a>'
+
+    def chapter(m):
+        name, own = m.group(1), iter(keys[m.group(1)])
+
+        def feature(d):
+            key = next(own)
+            return "<dt>%s</dt>" % (link(f"{name}-{key}", d.group(1)) if key else d.group(1))
+        text = re.sub(r"<h3>(.*?)</h3>", lambda h: "<h3>%s</h3>" % link(name, h.group(1)), m.group(0), count=1)
+        return re.sub(r"<dt>(.*?)</dt>", feature, text)
+    return ARTICLE.sub(chapter, body)
+
+
 def hello_code():
     """The Hello JFLib program of the start page."""
     _, body = page_parts(SRC / "pages" / "index.html")
@@ -335,6 +352,8 @@ def build(out, docs, gallery, preview):
             body = (body.replace("{{apps-rail}}", apps_rail(apps_in(apps, lang) if own else apps, t))
                         .replace("{{apps-list}}", apps_list(apps_in(apps, lang) if own else apps, t))
                         .replace("{{contact}}", contact_line(config, preview)))
+            if path.name == "features.html":
+                body = link_features(body, example_keys, t("Example code, in a new tab"))
             if path.name == "examples.html":
                 features = SRC / "i18n" / lang / "features.html" if own and lang != "en" else SRC / "pages" / "features.html"
                 body = examples_page(body, features, examples, example_keys, hello)

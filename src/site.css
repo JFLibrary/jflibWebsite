@@ -577,6 +577,10 @@ html.lb-open{overflow:hidden}
 .more{margin-top:14px;font-weight:700}
 .more a::after{content:" \2192"}
 
+/* the headings of the features page lead to their code */
+.ch-head h3 a,.fl dt a{color:inherit;text-decoration:underline;text-decoration-color:var(--muted);text-decoration-thickness:1px;text-underline-offset:4px}
+.ch-head h3 a:hover,.fl dt a:hover{text-decoration-color:currentColor}
+
 /* the examples page: each feature with its code beside it, below it on narrow screens */
 html:has(.exs){scroll-behavior:auto} /* a link from the features goes straight to its code on this long page */
 .exs{display:grid;gap:clamp(26px,3vw,38px)}
