@@ -27,6 +27,7 @@ description: Tutto ciò che sa fare la libreria GUI JFLib, spiegato senza codice
       <li><a href="#agents"><svg style="color:var(--band-green)"><use href="#circle"/></svg>Agenti AI</a></li>
       <li><a href="#platforms"><svg style="color:var(--ink)"><use href="#square"/></svg>Piattaforme</a></li>
       <li><a href="#gpu"><svg style="color:var(--ink)"><use href="#square"/></svg>GPU</a></li>
+      <li><a href="#engine"><svg style="color:var(--ink)"><use href="#square"/></svg>3D, CAD e giochi</a></li>
       <li><a href="#nostd"><svg style="color:var(--ink)"><use href="#square"/></svg>Fondamenta</a></li>
     </ul>
   </div>
@@ -48,7 +49,7 @@ description: Tutto ciò che sa fare la libreria GUI JFLib, spiegato senza codice
         <div><dt>Inserimento di testo</dt><dd>Campi di testo, campi password e caselle numeriche.</dd></div>
         <div><dt>Elenchi e schede</dt><dd>Elenchi, schede e aree di scorrimento.</dd></div>
         <div><dt>Menu e finestre di dialogo</dt><dd>Menu, menu contestuali e finestre di dialogo.</dd></div>
-        <div><dt>Barre degli strumenti e ribbon</dt><dd>Semplici barre degli strumenti e ribbon completi in stile Office.</dd></div>
+        <div><dt>Barre degli strumenti e ribbon</dt><dd>Semplici barre degli strumenti e ribbon completi in stile Office, con tasti di accesso e Backstage.</dd></div>
         <div><dt>Griglia di layout</dt><dd>Disponi i widget in righe e colonne.</dd></div>
         <div><dt>Docking</dt><dd>Pannelli in gruppi di schede e finestre degli strumenti mobili, con marcatori di rilascio durante il trascinamento. Il layout viene conservato.</dd></div>
         <div><dt>Popup e tooltip</dt><dd>Possono uscire dalla finestra, come quelli nativi.</dd></div>
@@ -75,6 +76,7 @@ description: Tutto ciò che sa fare la libreria GUI JFLib, spiegato senza codice
         <div><dt>Notifiche toast</dt><dd>Brevi messaggi che non interrompono.</dd></div>
         <div><dt>Campi data e ora</dt><dd>Campi pronti per date e orari.</dd></div>
         <div><dt>Canvas per diagrammi</dt><dd>Nodi, porte, collegamenti dritti, curvi e ad angolo retto, aggancio alla griglia e una minimappa.</dd></div>
+        <div><dt>Modifica di forme</dt><dd>Sposta, ridimensiona e ruota le forme sul canvas, traccia connettori, aggancia alle guide, con i righelli ai bordi.</dd></div>
         <div><dt>Terminale</dt><dd>Un widget terminale per console e log.</dd></div>
       </dl>
     </div>
@@ -206,12 +208,14 @@ description: Tutto ciò che sa fare la libreria GUI JFLib, spiegato senza codice
         <div><dt>Monitor</dt><dd>L’elenco dei monitor con aree di lavoro, DPI e frequenze di aggiornamento.</dd></div>
         <div><dt>Scorciatoie globali</dt><dd>Tasti che funzionano mentre la tua app è in background.</dd></div>
         <div><dt>Strumenti per lo schermo</dt><dd>Preleva un colore in qualsiasi punto dello schermo e cattura schermate.</dd></div>
+        <div><dt>Condivisione</dt><dd>Passa testo, link e file ad altre app, su Windows, Mac, iPhone, Android e nel browser.</dd></div>
+        <div><dt>Touchpad e rotelle</dt><dd>I touchpad scorrono al pixel, la rotella di tante righe quante ne indica il sistema.</dd></div>
       </dl>
     </div>
   </article>
 
   <article class="ch flip" id="sound">
-    <div class="ch-head"><svg viewBox="0 0 100 100" style="color:var(--band-orange)" aria-hidden="true"><use href="#star"/></svg><div><h3>Audio</h3><p>Uscita audio su ogni piattaforma tramite un’unica interfaccia.</p></div></div>
+    <div class="ch-head"><svg viewBox="0 0 100 100" style="color:var(--band-orange)" aria-hidden="true"><use href="#star"/></svg><div><h3>Audio</h3><p>Un’unica interfaccia su Windows, Linux, Android e nel browser. Su Mac e iPhone l’audio non c’è ancora.</p></div></div>
     <div class="ch-grid">
       <div class="ch-media"><figure><img src="img/audio.png" width="900" height="640" loading="lazy" alt="L’app di test audio con un generatore di toni, suoni da riprodurre e suoni di sistema."></figure></div>
       <dl class="fl">
@@ -248,7 +252,7 @@ description: Tutto ciò che sa fare la libreria GUI JFLib, spiegato senza codice
   <article class="ch flip" id="updates">
     <div class="ch-head"><svg viewBox="0 0 100 100" style="color:var(--band-orange)" aria-hidden="true"><use href="#star"/></svg><div><h3>Aggiornamenti e pacchetti</h3><p>Dalla build finita all’app installata.</p></div></div>
     <div class="ch-grid">
-      <div class="ch-media"><div class="bigchips" aria-label="Formati dei pacchetti"><span>Setup per Windows</span><span>.deb</span><span>RPM</span><span>AppImage</span><span>Flatpak</span><span>MSIX</span><span>APK</span></div></div>
+      <div class="ch-media"><div class="bigchips" aria-label="Formati dei pacchetti"><span>Setup per Windows</span><span>.deb</span><span>RPM</span><span>AppImage</span><span>Flatpak</span><span>MSIX</span><span>.dmg</span><span>APK</span></div></div>
       <dl class="fl">
         <div><dt>Aggiornamenti firmati</dt><dd>Gli aggiornamenti sono firmati, con rollback se qualcosa va storto.</dd></div>
         <div><dt>Firma del codice</dt><dd>Fa parte del percorso di rilascio.</dd></div>
@@ -262,8 +266,12 @@ description: Tutto ciò che sa fare la libreria GUI JFLib, spiegato senza codice
     <div class="ch-grid">
       <div class="ch-media"><figure><img src="img/jfword-dark.png" width="1424" height="884" loading="lazy" alt="jfWord con un documento, un ribbon e un riquadro di navigazione."></figure></div>
       <dl class="fl">
-        <div><dt>Codec di immagini integrati</dt><dd>Tra cui PNG, JPEG, WebP, TIFF, AVIF e JPEG XL.</dd></div>
+        <div><dt>Codec di immagini integrati</dt><dd>Tra cui PNG, JPEG, WebP, TIFF, AVIF, JPEG XL e JPEG 2000.</dd></div>
         <div><dt>Componenti per documenti</dt><dd>Componenti condivisi per documento, layout e DOCX, come li usa jfWord.</dd></div>
+        <div><dt>PDF</dt><dd>Scrivi PDF vettoriali con testo, link e segnalibri. Leggi e mostra file esistenti, compila i loro moduli e salva la modifica.</dd></div>
+        <div><dt>Tabelle</dt><dd>Cartelle di lavoro Excel e file CSV, in entrata e in uscita come righe tipizzate.</dd></div>
+        <div><dt>Disegni e diagrammi</dt><dd>Disegni DXF da R12 a 2018, e file Visio in entrata e in uscita.</dd></div>
+        <div><dt>JSON, XML e codifiche</dt><dd>Lettori rigorosi con limiti, anche per file di sconosciuti.</dd></div>
       </dl>
     </div>
   </article>
@@ -271,9 +279,10 @@ description: Tutto ciò che sa fare la libreria GUI JFLib, spiegato senza codice
   <article class="ch flip" id="network">
     <div class="ch-head"><svg viewBox="0 0 100 100" style="color:var(--band-orange)" aria-hidden="true"><use href="#star"/></svg><div><h3>Rete e sicurezza</h3><p>Scritte per BackupCraft e utilizzabili da qualsiasi programma.</p></div></div>
     <div class="ch-grid">
-      <div class="ch-media"><div class="bigchips" aria-label="Protocolli e algoritmi"><span>HTTP/1.1</span><span>TLS 1.3</span><span>Client TLS 1.2</span><span>X.509</span><span>SMTP</span><span>Client SSH-2</span><span>DNS</span><span>BLAKE3</span><span>Argon2id</span><span>ChaCha20-Poly1305</span><span>AES-GCM</span><span>X25519</span><span>Ed25519</span><span>RSA</span><span>ECDSA</span><span>LZ4</span><span>zstd</span><span>pcapng</span></div></div>
+      <div class="ch-media"><div class="bigchips" aria-label="Protocolli e algoritmi"><span>HTTP/1.1</span><span>TLS 1.3</span><span>Client TLS 1.2</span><span>X.509</span><span>ACME</span><span>OCSP</span><span>WebSocket</span><span>SMTP</span><span>Client SSH-2</span><span>DNS</span><span>DNSSEC</span><span>DoT</span><span>DoH</span><span>BLAKE3</span><span>Argon2id</span><span>ChaCha20-Poly1305</span><span>AES-GCM</span><span>X25519</span><span>ML-KEM</span><span>Ed25519</span><span>RSA</span><span>ECDSA</span><span>LZ4</span><span>zstd</span><span>pcapng</span></div></div>
       <dl class="fl">
         <div><dt>Server e client</dt><dd>Server e client HTTP, TLS con CA private e con l’archivio dei certificati attendibili del sistema, posta, SSH e DNS.</dd></div>
+        <div><dt>Certificati</dt><dd>Da Let’s Encrypt e altre autorità ACME, con OCSP. TLS 1.3 accetta lo scambio di chiavi post-quantistico X25519MLKEM768.</dd></div>
         <div><dt>Crittografia e compressione</dt><dd>Algoritmi moderni e compressione veloce, nella libreria stessa.</dd></div>
         <div><dt>Archiviazione</dt><dd>Un database a journal integrato e repository cifrati con deduplicazione.</dd></div>
         <div><dt>Pacchetti di rete</dt><dd>Codec da Ethernet a TCP, un dissector e file pcapng, per simulatori e strumenti.</dd></div>
@@ -350,12 +359,12 @@ cargo jflib test</pre>
     <div class="ch-grid">
       <div class="ch-media"><figure><img src="img/browser-gallery.png" width="1000" height="560" loading="lazy" alt="La galleria in esecuzione in una scheda del browser."><figcaption>La galleria in una scheda del browser, come WebAssembly.</figcaption></figure></div>
       <dl class="fl">
-        <div><dt>Windows</dt><dd>App nativa x86-64 con integrazione nel desktop.</dd></div>
-        <div><dt>Linux</dt><dd>App nativa x86-64, su Wayland o X11, con scelta all’avvio.</dd></div>
-        <div><dt>Android</dt><dd>APK nativo per Android 8 e successivi. Per ora tramite la Pocket Gallery, con meno servizi desktop.</dd></div>
+        <div><dt>Windows</dt><dd>App nativa per x86-64 e ARM64 con integrazione nel desktop.</dd></div>
+        <div><dt>Linux</dt><dd>App nativa per x86-64 e ARM64, su Wayland o X11, con scelta all’avvio.</dd></div>
+        <div><dt>Android</dt><dd>APK nativo per Android 8 e successivi. Thread, rete, file, stampa e i font del sistema funzionano come sul desktop. Ci girano la Pocket Gallery e jfWord.</dd></div>
         <div><dt>Browser</dt><dd>WebAssembly con build scalari, SIMD e multithread, testato su Chromium, Firefox e Safari. Qui i plugin nativi e i servizi di sistema sono più limitati.</dd></div>
-        <div><dt>macOS</dt><dd>App nativa per Apple silicon, da macOS 13: finestre AppKit, barra dei menu, Dock e notifiche. Distribuita come .dmg firmato e notarizzato, con aggiornamenti dell’intera app.</dd></div>
-        <div><dt>iOS</dt><dd>App nativa per iPhone da iOS 16, con touch, Apple Pencil, tastiere, sensori e file. Compilata su un Mac.</dd></div>
+        <div><dt>macOS</dt><dd>App nativa per Apple silicon e Mac Intel, da macOS 13: finestre AppKit, barra dei menu, Dock e notifiche. Distribuita come .dmg firmato e notarizzato, con aggiornamenti dell’intera app.</dd></div>
+        <div><dt>iOS</dt><dd>App nativa per iPhone e iPad da iOS 16, con touch, Apple Pencil, tastiere, sensori e file. Compilata su un Mac.</dd></div>
       </dl>
     </div>
   </article>
@@ -373,23 +382,40 @@ cargo jflib test</pre>
     </div>
   </article>
 
-  <article class="ch" id="nostd">
+  <article class="ch" id="engine">
+    <div class="ch-head"><svg viewBox="0 0 100 100" style="color:var(--ink)" aria-hidden="true"><use href="#square"/></svg><div><h3>3D, CAD e giochi</h3><p>Motori sopra il livello GPU, per disegni, scene e giochi dentro una normale app.</p></div></div>
+    <div class="ch-grid">
+      <div class="ch-media"><div class="bigchips" aria-label="Crate"><span>render3d</span><span>gltf</span><span>render2d</span><span>dxf</span><span>game</span><span>physics</span><span>geom</span><span>netchan</span></div></div>
+      <dl class="fl">
+        <div><dt>Motore 3D</dt><dd>Scene, materiali fisicamente realistici, luci e ombre, e modelli glTF, mostrati in una vista tra i widget.</dd></div>
+        <div><dt>2D per il CAD</dt><dd>Linee, archi, curve, riempimenti, retini, testo e blocchi, esatti anche con grandi coordinate. Disegna anche senza GPU.</dd></div>
+        <div><dt>Selezione e aggancio</dt><dd>Seleziona, evidenzia e aggancia a estremi, centri e intersezioni.</dd></div>
+        <div><dt>Nucleo di gioco</dt><dd>Entità, un tick fisso, azioni di input, gamepad e telecamere.</dd></div>
+        <div><dt>Fisica</dt><dd>Collisioni, corpi rigidi e un character controller, con gli stessi bit su ogni piattaforma.</dd></div>
+        <div><dt>Modellazione</dt><dd>Mesh da primitive, profili e operazioni booleane, con controlli.</dd></div>
+        <div><dt>Multigiocatore</dt><dd>Un server che decide, predizione, stanze e canali di messaggi su UDP e WebSocket.</dd></div>
+        <div><dt>Ancora giovane</dt><dd>I crate per i giochi sono nuovi nella 0.2.2, e la loro API può ancora cambiare.</dd></div>
+      </dl>
+    </div>
+  </article>
+
+  <article class="ch flip" id="nostd">
     <div class="ch-head"><svg viewBox="0 0 100 100" style="color:var(--ink)" aria-hidden="true"><use href="#square"/></svg><div><h3>Fondamenta</h3><p>Come è fatta la libreria stessa.</p></div></div>
     <div class="ch-grid">
       <div class="ch-media">
 <pre class="panel"><span class="t">#![no_std]</span>
-<span class="t">#![no_main]</span>
 <span class="t">#![deny(unsafe_code)]</span>
 
 <span class="k">extern crate</span> alloc;
+<span class="k">use</span> jflib::{style, ui};
 <span class="k">use</span> ui::*;</pre>
       </div>
       <dl class="fl">
         <div><dt><code>no_std</code></dt><dd>La libreria usa <code>core</code> e <code>alloc</code>. Anche le app conviene scriverle <code>no_std</code>.</dd></div>
         <div><dt>std quando ti serve</dt><dd><code>features = ["std"]</code> permette a un’app di usare qualsiasi crate std. I crash report restano quelli di JFLib; <code>PERMISSIONS</code> copre allora le chiamate di JFLib stessa, la riga <code>sandbox</code> tutto il codice.</dd></div>
         <div><dt>Dalle stesse mani</dt><dd>Finestre, input, widget, file, rete, thread e task asincroni arrivano da un’unica libreria. Un secondo loop delle finestre (winit, eframe) o tokio sul thread della UI entrano in conflitto con quelli di JFLib.</dd></div>
-        <div><dt>Modulare</dt><dd>50 crate con API sicure per la tua app.</dd></div>
-        <div><dt><code>unsafe</code> confinato</dt><dd>Resta dentro i livelli runtime, piattaforma, SIMD e plugin.</dd></div>
+        <div><dt>Modulare</dt><dd>80 crate con API sicure per la tua app.</dd></div>
+        <div><dt><code>unsafe</code> confinato</dt><dd>Resta dentro i livelli runtime, piattaforma, SIMD, GPU e moduli.</dd></div>
         <div><dt>Licenze aperte</dt><dd>MIT o Apache 2.0, a tua scelta.</dd></div>
       </dl>
     </div>

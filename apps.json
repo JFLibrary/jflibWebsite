@@ -21,7 +21,7 @@
     "note": "Under active development.",
     "image": "jfword-dark.png", "width": 1424, "height": 884,
     "alt": "jfWord with its ribbon, a navigation pane and a document.",
-    "platforms": ["Windows", "Linux", "Web"],
+    "platforms": ["Windows", "Linux", "Web", "Android"],
     "link": null
   },
   {

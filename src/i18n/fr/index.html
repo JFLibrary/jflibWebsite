@@ -15,6 +15,7 @@ description: Une bibliothèque d’interfaces graphiques complète en Rust, avec
       </div>
       <div class="cta">
         <a class="btn big" href="features.html">Voir toutes les fonctionnalités</a>
+        <a class="btn big" href="docs/index.html">Lire la doc</a>
       </div>
     </div>
     <div class="stage">
@@ -57,7 +58,7 @@ description: Une bibliothèque d’interfaces graphiques complète en Rust, avec
   </div>
   <div class="status">
     <div class="wrap">
-      <span>Prêt</span><span><b>50</b> crates</span><span><b>7</b> styles</span><span><b>9</b> langues</span><span>MIT ou Apache 2.0</span>
+      <span>Prêt</span><span><b>80</b> crates</span><span><b>7</b> styles</span><span><b>9</b> langues</span><span>MIT ou Apache 2.0</span>
     </div>
   </div>
 </section>
@@ -72,15 +73,16 @@ description: Une bibliothèque d’interfaces graphiques complète en Rust, avec
       <div class="layer app"><div><b>Votre application</b><small>L’état dans une struct, l’interface dans <code>App::frame</code></small></div><div class="tiles"><span>un petit programme Rust</span></div></div>
       <div class="layer l1"><div><b>Apparence</b><small>Choisie à la compilation</small></div><div class="tiles"><span>winui</span><span>macos</span><span>kde</span><span>classic</span><span>jfoffice</span><span>backupcraft</span><span>netlab</span></div></div>
       <div class="layer l1"><div><b>Interface</b><small>Widgets, mise en page, saisie, focus</small></div><div class="tiles"><span>ui</span></div></div>
-      <div class="layer l2"><div><b>Texte et documents</b><small>Mise en forme, orthographe, pages</small></div><div class="tiles"><span>text</span><span>text_shape</span><span>spell</span><span>doc_core</span><span>doc_io</span><span>doc_layout</span><span>doc_view</span></div></div>
-      <div class="layer l3"><div><b>Graphisme</b><small>Rendu, effets, GPU</small></div><div class="tiles"><span>gfx</span><span>fx</span><span>simd</span><span>gpu</span><span>shader</span><span>wgsl</span></div></div>
-      <div class="layer l3"><div><b>Images</b><small>Codecs intégrés</small></div><div class="tiles"><span>img_core</span><span>img_all</span><span>img_png</span><span>img_jpeg</span><span>img_webp</span><span>img_tiff</span><span>img_avif</span><span>img_av1</span><span>img_jxl</span><span>img_jxl_enc</span><span>img_jxr</span><span>img_heif</span><span>img_hevc</span><span>img_gif</span><span>img_bmp</span><span>img_tga</span><span>img_dds</span><span>img_svg</span><span>img_pdn</span></div></div>
-      <div class="layer l4"><div><b>Données et réseau</b><small>Fichiers, crypto, protocoles, mises à jour</small></div><div class="tiles"><span>netio</span><span>netpkt</span><span>eapm</span><span>crypto</span><span>compress</span><span>archive</span><span>cas</span><span>datastore</span><span>datetime</span><span>update</span></div></div>
-      <div class="layer l4"><div><b>Automatisation</b><small>Agents, scripts, plugins</small></div><div class="tiles"><span>agent_core</span><span>agent_io</span><span>script</span><span>plugin</span></div></div>
+      <div class="layer l2"><div><b>Texte et documents</b><small>Mise en forme, orthographe, pages</small></div><div class="tiles"><span>text</span><span>text_shape</span><span>spell</span><span>doc_core</span><span>doc_io</span><span>doc_layout</span><span>doc_view</span><span>pdf</span><span>sheet_io</span><span>formats</span><span>diagram_core</span><span>diagram_io</span><span>diagram_view</span></div></div>
+      <div class="layer l3"><div><b>Graphisme</b><small>Rendu, effets, GPU</small></div><div class="tiles"><span>gfx</span><span>fx</span><span>simd</span><span>gpu</span><span>shader</span><span>wgsl</span><span>render2d</span><span>dxf</span><span>render3d</span><span>gltf</span></div></div>
+      <div class="layer l3"><div><b>Images</b><small>Codecs intégrés</small></div><div class="tiles"><span>img_core</span><span>img_all</span><span>img_png</span><span>img_jpeg</span><span>img_webp</span><span>img_tiff</span><span>img_avif</span><span>img_av1</span><span>img_jxl</span><span>img_jxl_enc</span><span>img_jxr</span><span>img_jp2</span><span>img_jbig2</span><span>img_heif</span><span>img_hevc</span><span>img_gif</span><span>img_bmp</span><span>img_tga</span><span>img_dds</span><span>img_svg</span><span>img_pdn</span></div></div>
+      <div class="layer l3"><div><b>Jeux</b><small>Nouveau, l’API peut encore changer</small></div><div class="tiles"><span>game</span><span>game_render3d</span><span>physics</span><span>geom</span><span>netchan</span></div></div>
+      <div class="layer l4"><div><b>Données et réseau</b><small>Fichiers, crypto, protocoles, mises à jour</small></div><div class="tiles"><span>netio</span><span>netpkt</span><span>x509</span><span>eapm</span><span>crypto</span><span>compress</span><span>archive</span><span>cas</span><span>datastore</span><span>datetime</span><span>update</span></div></div>
+      <div class="layer l4"><div><b>Automatisation</b><small>Agents et scripts</small></div><div class="tiles"><span>agent_core</span><span>agent_io</span></div></div>
       <div class="layer l5"><div><b>Plateforme</b><small>Windows, Linux, macOS, Android, iOS, navigateur</small></div><div class="tiles"><span>plat</span><span>rt</span><span>base</span></div></div>
-      <div class="targets" aria-label="Cibles"><span>Windows</span><span>Linux</span><span>Android</span><span>Navigateur</span></div>
+      <div class="targets" aria-label="Cibles"><span>Windows</span><span>Linux</span><span>macOS</span><span>Android</span><span>iOS</span><span>Navigateur</span></div>
     </div>
-    <p class="stack-note"><code>unsafe</code> reste cantonné aux couches du runtime, de la plateforme, du SIMD et des plugins.</p>
+    <p class="stack-note"><code>unsafe</code> reste cantonné aux couches du runtime, de la plateforme, du SIMD, du GPU et des modules.</p>
   </div>
 </section>
 
@@ -115,12 +117,12 @@ description: Une bibliothèque d’interfaces graphiques complète en Rust, avec
       <h2 id="plat-title">Partout les mêmes widgets.</h2>
       <p class="prose" style="margin-top:16px">Les fenêtres natives, l’hôte navigateur et les hôtes Android et iPhone partagent les mêmes widgets Rust et le même moteur de rendu.</p>
       <ul class="plat-list">
-        <li><b>Windows</b><span>Application native x86-64 avec intégration au bureau</span></li>
-        <li><b>Linux</b><span>Application native x86-64, Wayland et X11, choix au démarrage</span></li>
-        <li><b>Android</b><span>APK natif pour Android 8 et versions ultérieures, pour l’instant la Pocket Gallery</span></li>
+        <li><b>Windows</b><span>Application native pour x86-64 et ARM64 avec intégration au bureau</span></li>
+        <li><b>Linux</b><span>Application native pour x86-64 et ARM64, Wayland et X11, choix au démarrage</span></li>
+        <li><b>Android</b><span>APK natif pour Android 8 et versions ultérieures, avec threads, réseau, fichiers et impression</span></li>
         <li><b>Navigateur</b><span>WebAssembly, testé sur Chromium, Firefox et Safari</span></li>
-        <li><b>macOS</b><span>Application native pour Apple silicon (macOS 13+) : fenêtres AppKit, barre des menus, Dock, notifications ; .dmg signé et notarisé, avec mises à jour automatiques</span></li>
-        <li><b>iOS</b><span>Application iPhone native (iOS 16+) : tactile, Apple Pencil, claviers, capteurs, fichiers</span></li>
+        <li><b>macOS</b><span>Application native pour Apple silicon et les Mac Intel (macOS 13+) : fenêtres AppKit, barre des menus, Dock, notifications ; .dmg signé et notarisé, avec mises à jour automatiques</span></li>
+        <li><b>iOS</b><span>Application native pour iPhone et iPad (iOS 16+) : tactile, Apple Pencil, claviers, capteurs, fichiers</span></li>
       </ul>
     </div>
   </div>
@@ -338,8 +340,11 @@ cargo jflib test</pre>
       <div class="cap"><h3>Intégration au bureau</h3><p>Notifications, icône dans la zone de notification, progression dans la barre des tâches, listes de raccourcis, types de fichiers, raccourcis globaux, pipette à l’écran et glisser-déposer avec d’autres programmes.</p></div>
       <div class="cap"><h3>Fichiers et permissions</h3><p>Un espace de noms de fichiers unique avec <code>app://</code>, <code>config://</code> et <code>mem://</code>, des ressources intégrées au programme, un manifeste <code>PERMISSIONS</code> appliqué à l’exécution et le gestionnaire de secrets du système.</p></div>
       <div class="cap"><h3>Mises à jour et paquets</h3><p>Mises à jour signées avec retour en arrière, signature de code, et paquets allant d’un installeur Windows et du <code>.deb</code> à AppImage, Flatpak, MSIX et RPM.</p></div>
-      <div class="cap"><h3>Réseau et sécurité</h3><p>HTTP, TLS 1.3, SMTP, un client SSH et DNS, une cryptographie moderne, LZ4 et zstd, une base de données à journal et des dépôts chiffrés.</p></div>
+      <div class="cap"><h3>Réseau et sécurité</h3><p>HTTP, WebSocket, TLS 1.3 avec des certificats Let’s Encrypt, SMTP, un client SSH et DNS, une cryptographie moderne, LZ4 et zstd, une base de données à journal et des dépôts chiffrés.</p></div>
       <div class="cap"><h3>Framework d’application</h3><p>Journalisation, hooks de cycle de vie, paramètres typés avec une page de paramètres générée, état des fenêtres enregistré et tâches asynchrones dans la boucle d’événements.</p></div>
+      <div class="cap"><h3>PDF, tableaux et dessins</h3><p>Écrire, lire et modifier des fichiers PDF, formulaires compris. Classeurs Excel et CSV en entrée et en sortie, dessins DXF et fichiers Visio.</p></div>
+      <div class="cap"><h3>2D pour la CAO et 3D</h3><p>De grands dessins avec accrochage et coordonnées exactes, même sans GPU, et un moteur 3D avec des modèles glTF entre les widgets.</p></div>
+      <div class="cap"><h3>Jeux</h3><p>Un cœur de jeu à cadence fixe, des manettes, la physique, la modélisation et le multijoueur. Nouveau dans la 0.2.2.</p></div>
     </div>
     <div class="cta more"><a class="btn primary big" href="features.html">Voir toutes les fonctionnalités</a></div>
   </div>

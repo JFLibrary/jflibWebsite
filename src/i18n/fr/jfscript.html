@@ -16,6 +16,7 @@ description: JFScript, le langage de script du projet JFLib : bytecode, bac à 
       <div>
         <h2 id="look-title">Familier au premier coup d’œil.</h2>
         <p class="prose" style="margin-top:16px">Si vous avez déjà écrit du JavaScript, du Lua ou du Python, vous savez lire JFScript. Il a des fonctions et des closures, des listes et des maps, <code>try</code> et <code>catch</code>, et des modules via <code>import</code>. Les maps gardent leur ordre, les entiers restent des entiers, et le texte compte des caractères, pas des octets.</p>
+        <p class="prose" style="margin-top:12px">Les types sont facultatifs. Là où vous en écrivez, la vérification et l’éditeur trouvent les erreurs avant l’exécution du script.</p>
         <p class="prose" style="margin-top:12px">Une bibliothèque standard accompagne chaque script : texte, listes, maps, octets, maths et JSON.</p>
       </div>
 <pre class="panel"><span class="d">// les parties d’un chemin de requête</span>
@@ -43,11 +44,11 @@ print(<span class="s">"{:>4}|{:.2}"</span>.format(id, 0.5))    <span class="d">/
   <div class="wrap">
     <div class="head"><h2 id="why-title">Ce qui le distingue.</h2></div>
     <div class="caps caps-ink">
-      <div class="cap"><h3>Déterministe</h3><p>Pas d’horloge, pas d’aléatoire, et des nombres à virgule flottante calculés en logiciel. Un script donne les mêmes bits sous Windows, Linux, Android et dans le navigateur.</p></div>
+      <div class="cap"><h3>Déterministe</h3><p>Pas d’horloge, pas d’aléatoire, et une virgule flottante qui arrondit partout de la même façon. Un script donne les mêmes bits sous Windows, Linux, Android et dans le navigateur.</p></div>
       <div class="cap"><h3>En bac à sable</h3><p>Chaque instruction coûte du carburant. Mémoire, pile et profondeur d’appel ont des limites strictes : une boucle infinie ou une liste énorme met simplement fin à l’exécution.</p></div>
       <div class="cap"><h3>Interruptible</h3><p>Exécutez un script par tranches de n’importe quelle taille, et obtenez le même résultat qu’en une seule fois. Une VM entière peut être clonée en pleine exécution.</p></div>
       <div class="cap"><h3>Uniquement vos noms</h3><p>Un script n’atteint que les fonctions que l’hôte lui donne. Donnez au compilateur votre liste de noms, et un nom mal orthographié devient une erreur avant l’exécution du script, avec une suggestion.</p></div>
-      <div class="cap"><h3>Des maths exactes</h3><p>Les fonctions mathématiques sont celles de fdlibm sur des flottants logiciels : erreurs inférieures à un ulp, et exactes partout où le résultat peut être représenté exactement.</p></div>
+      <div class="cap"><h3>Des maths exactes</h3><p>Les fonctions mathématiques sont celles de fdlibm, identiques au bit près sur chaque machine : erreurs inférieures à un ulp, et exactes partout où le résultat peut être représenté exactement.</p></div>
       <div class="cap"><h3>Prise en charge des éditeurs intégrée</h3><p>Complétion, infos au survol, signatures, aller à la définition, références, renommage, repliement, plan et formateur, même sur du code à moitié tapé.</p></div>
     </div>
   </div>

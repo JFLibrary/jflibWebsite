@@ -15,6 +15,7 @@ description: A complete GUI library in Rust with its own renderer, interchangeab
       </div>
       <div class="cta">
         <a class="btn big" href="features.html">See all features</a>
+        <a class="btn big" href="docs/index.html">Read Docs</a>
       </div>
     </div>
     <div class="stage">
@@ -57,7 +58,7 @@ description: A complete GUI library in Rust with its own renderer, interchangeab
   </div>
   <div class="status">
     <div class="wrap">
-      <span>Ready</span><span><b>60</b> crates</span><span><b>7</b> styles</span><span><b>9</b> languages</span><span>MIT or Apache 2.0</span>
+      <span>Ready</span><span><b>80</b> crates</span><span><b>7</b> styles</span><span><b>9</b> languages</span><span>MIT or Apache 2.0</span>
     </div>
   </div>
 </section>
@@ -72,15 +73,16 @@ description: A complete GUI library in Rust with its own renderer, interchangeab
       <div class="layer app"><div><b>Your app</b><small>State in a struct, interface in <code>App::frame</code></small></div><div class="tiles"><span>one small Rust program</span></div></div>
       <div class="layer l1"><div><b>Look</b><small>Picked at build time</small></div><div class="tiles"><span>winui</span><span>macos</span><span>kde</span><span>classic</span><span>jfoffice</span><span>backupcraft</span><span>netlab</span></div></div>
       <div class="layer l1"><div><b>Interface</b><small>Widgets, layout, input, focus</small></div><div class="tiles"><span>ui</span></div></div>
-      <div class="layer l2"><div><b>Text and documents</b><small>Shaping, spelling, pages</small></div><div class="tiles"><span>text</span><span>text_shape</span><span>spell</span><span>doc_core</span><span>doc_io</span><span>doc_layout</span><span>doc_view</span></div></div>
-      <div class="layer l3"><div><b>Graphics</b><small>Renderer, effects, GPU</small></div><div class="tiles"><span>gfx</span><span>fx</span><span>simd</span><span>gpu</span><span>shader</span><span>wgsl</span></div></div>
-      <div class="layer l3"><div><b>Images</b><small>Built-in codecs</small></div><div class="tiles"><span>img_core</span><span>img_all</span><span>img_png</span><span>img_jpeg</span><span>img_webp</span><span>img_tiff</span><span>img_avif</span><span>img_av1</span><span>img_jxl</span><span>img_jxl_enc</span><span>img_jxr</span><span>img_heif</span><span>img_hevc</span><span>img_gif</span><span>img_bmp</span><span>img_tga</span><span>img_dds</span><span>img_svg</span><span>img_pdn</span></div></div>
-      <div class="layer l4"><div><b>Data and network</b><small>Files, crypto, protocols, updates</small></div><div class="tiles"><span>netio</span><span>netpkt</span><span>eapm</span><span>crypto</span><span>compress</span><span>archive</span><span>cas</span><span>datastore</span><span>datetime</span><span>update</span></div></div>
-      <div class="layer l4"><div><b>Automation</b><small>Agents, scripts, plugins</small></div><div class="tiles"><span>agent_core</span><span>agent_io</span><span>script</span><span>plugin</span></div></div>
+      <div class="layer l2"><div><b>Text and documents</b><small>Shaping, spelling, pages</small></div><div class="tiles"><span>text</span><span>text_shape</span><span>spell</span><span>doc_core</span><span>doc_io</span><span>doc_layout</span><span>doc_view</span><span>pdf</span><span>sheet_io</span><span>formats</span><span>diagram_core</span><span>diagram_io</span><span>diagram_view</span></div></div>
+      <div class="layer l3"><div><b>Graphics</b><small>Renderer, effects, GPU</small></div><div class="tiles"><span>gfx</span><span>fx</span><span>simd</span><span>gpu</span><span>shader</span><span>wgsl</span><span>render2d</span><span>dxf</span><span>render3d</span><span>gltf</span></div></div>
+      <div class="layer l3"><div><b>Images</b><small>Built-in codecs</small></div><div class="tiles"><span>img_core</span><span>img_all</span><span>img_png</span><span>img_jpeg</span><span>img_webp</span><span>img_tiff</span><span>img_avif</span><span>img_av1</span><span>img_jxl</span><span>img_jxl_enc</span><span>img_jxr</span><span>img_jp2</span><span>img_jbig2</span><span>img_heif</span><span>img_hevc</span><span>img_gif</span><span>img_bmp</span><span>img_tga</span><span>img_dds</span><span>img_svg</span><span>img_pdn</span></div></div>
+      <div class="layer l3"><div><b>Games</b><small>New, the API may still change</small></div><div class="tiles"><span>game</span><span>game_render3d</span><span>physics</span><span>geom</span><span>netchan</span></div></div>
+      <div class="layer l4"><div><b>Data and network</b><small>Files, crypto, protocols, updates</small></div><div class="tiles"><span>netio</span><span>netpkt</span><span>x509</span><span>eapm</span><span>crypto</span><span>compress</span><span>archive</span><span>cas</span><span>datastore</span><span>datetime</span><span>update</span></div></div>
+      <div class="layer l4"><div><b>Automation</b><small>Agents and scripts</small></div><div class="tiles"><span>agent_core</span><span>agent_io</span></div></div>
       <div class="layer l5"><div><b>Platform</b><small>Windows, Linux, macOS, Android, iOS, browser</small></div><div class="tiles"><span>plat</span><span>rt</span><span>base</span></div></div>
-      <div class="targets" aria-label="Targets"><span>Windows</span><span>Linux</span><span>Android</span><span>Browser</span></div>
+      <div class="targets" aria-label="Targets"><span>Windows</span><span>Linux</span><span>macOS</span><span>Android</span><span>iOS</span><span>Browser</span></div>
     </div>
-    <p class="stack-note"><code>unsafe</code> stays inside the runtime, platform, SIMD and plugin layers.</p>
+    <p class="stack-note"><code>unsafe</code> stays inside the runtime, platform, SIMD, GPU and module layers.</p>
   </div>
 </section>
 
@@ -115,12 +117,12 @@ description: A complete GUI library in Rust with its own renderer, interchangeab
       <h2 id="plat-title">The same widgets everywhere.</h2>
       <p class="prose" style="margin-top:16px">Native windows, the browser host and the Android and iPhone hosts share the same Rust widgets and the same renderer.</p>
       <ul class="plat-list">
-        <li><b>Windows</b><span>Native x86-64 app with desktop integration</span></li>
-        <li><b>Linux</b><span>Native x86-64 app, Wayland and X11, picked at startup</span></li>
-        <li><b>Android</b><span>Native APK for Android 8 and later, Pocket Gallery so far</span></li>
+        <li><b>Windows</b><span>Native app for x86-64 and ARM64 with desktop integration</span></li>
+        <li><b>Linux</b><span>Native app for x86-64 and ARM64, Wayland and X11, picked at startup</span></li>
+        <li><b>Android</b><span>Native APK for Android 8 and later, with threads, network, files and printing</span></li>
         <li><b>Browser</b><span>WebAssembly, tested on Chromium, Firefox and Safari</span></li>
-        <li><b>macOS</b><span>Native app for Apple silicon (macOS 13+): AppKit windows, menu bar, Dock, notifications; signed and notarized .dmg with self-updates</span></li>
-        <li><b>iOS</b><span>Native iPhone app (iOS 16+): touch, Apple Pencil, keyboards, sensors, files</span></li>
+        <li><b>macOS</b><span>Native app for Apple silicon and Intel Macs (macOS 13+): AppKit windows, menu bar, Dock, notifications; signed and notarized .dmg with self-updates</span></li>
+        <li><b>iOS</b><span>Native iPhone and iPad app (iOS 16+): touch, Apple Pencil, keyboards, sensors, files</span></li>
       </ul>
     </div>
   </div>
@@ -338,8 +340,11 @@ cargo jflib test</pre>
       <div class="cap"><h3>Desktop integration</h3><p>Notifications, a tray icon, taskbar progress, jump lists, file types, global shortcuts, a screen colour picker and drag and drop with other programs.</p></div>
       <div class="cap"><h3>Files and permissions</h3><p>One file namespace with <code>app://</code>, <code>config://</code> and <code>mem://</code>, assets inside the program, a <code>PERMISSIONS</code> manifest enforced at run time and the system's secret store.</p></div>
       <div class="cap"><h3>Updates and packages</h3><p>Signed updates with rollback, code signing, and packages from a Windows setup and <code>.deb</code> to AppImage, Flatpak, MSIX and RPM.</p></div>
-      <div class="cap"><h3>Network and security</h3><p>HTTP, TLS 1.3, SMTP, an SSH client and DNS, modern cryptography, LZ4 and zstd, a journal database and encrypted repositories.</p></div>
+      <div class="cap"><h3>Network and security</h3><p>HTTP, WebSocket, TLS 1.3 with certificates from Let's Encrypt, SMTP, an SSH client and DNS, modern cryptography, LZ4 and zstd, a journal database and encrypted repositories.</p></div>
       <div class="cap"><h3>App framework</h3><p>Logging, lifecycle hooks, typed settings with a generated settings page, saved window state and async tasks in the event loop.</p></div>
+      <div class="cap"><h3>PDF, tables and drawings</h3><p>Write, read and change PDF files, forms included. Excel workbooks and CSV in and out, DXF drawings and Visio files.</p></div>
+      <div class="cap"><h3>2D for CAD and 3D</h3><p>Large drawings with snapping and exact coordinates, also without a GPU, and a 3D engine with glTF models between the widgets.</p></div>
+      <div class="cap"><h3>Games</h3><p>A game core with a fixed tick, gamepads, physics, modelling and multiplayer. New in 0.2.2.</p></div>
     </div>
     <div class="cta more"><a class="btn primary big" href="features.html">See every feature</a></div>
   </div>

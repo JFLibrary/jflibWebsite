@@ -16,6 +16,7 @@ description: JFScript, the scripting language of the JFLib project: bytecode, a 
       <div>
         <h2 id="look-title">Familiar at first sight.</h2>
         <p class="prose" style="margin-top:16px">If you have written JavaScript, Lua or Python, you can read JFScript. It has functions and closures, lists and maps, <code>try</code> and <code>catch</code>, and modules through <code>import</code>. Maps keep their order, integers stay integers, and text counts characters, not bytes.</p>
+        <p class="prose" style="margin-top:12px">Types are optional. Where you write them, the checker and the editor find mistakes before the script runs.</p>
         <p class="prose" style="margin-top:12px">A standard library comes with every script: text, lists, maps, bytes, math and JSON.</p>
       </div>
 <pre class="panel"><span class="d">// the parts of a request path</span>
@@ -43,11 +44,11 @@ print(<span class="s">"{:>4}|{:.2}"</span>.format(id, 0.5))    <span class="d">/
   <div class="wrap">
     <div class="head"><h2 id="why-title">What makes it different.</h2></div>
     <div class="caps caps-ink">
-      <div class="cap"><h3>Deterministic</h3><p>No clock, no randomness, and floating point in software. A script gives the same bits on Windows, Linux, Android and in the browser.</p></div>
+      <div class="cap"><h3>Deterministic</h3><p>No clock, no randomness, and floating point that rounds the same everywhere. A script gives the same bits on Windows, Linux, Android and in the browser.</p></div>
       <div class="cap"><h3>Sandboxed</h3><p>Every instruction costs fuel. Memory, stack and call depth have hard limits, so an endless loop or a huge list simply ends the run.</p></div>
       <div class="cap"><h3>Pausable</h3><p>Run a script in slices of any size and get the same result as in one go. A whole VM can be cloned in the middle of a run.</p></div>
       <div class="cap"><h3>Your names only</h3><p>A script reaches only the functions the host gives it. Give the compiler your list of names, and a misspelt one is an error before the script runs, with a suggestion.</p></div>
-      <div class="cap"><h3>Exact math</h3><p>The math functions are fdlibm on software floats: errors below one ulp, and exact wherever the result can be represented exactly.</p></div>
+      <div class="cap"><h3>Exact math</h3><p>The math functions are fdlibm, bit for bit the same on every machine: errors below one ulp, and exact wherever the result can be represented exactly.</p></div>
       <div class="cap"><h3>Editor support built in</h3><p>Completion, hover, signatures, go to definition, references, rename, folding, an outline and a formatter, also on half-typed code.</p></div>
     </div>
   </div>

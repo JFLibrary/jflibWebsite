@@ -1,6 +1,6 @@
 title: Feuille de route de JFLib
 nav: roadmap
-description: Ce qui arrive ensuite pour la bibliothèque d’interfaces graphiques JFLib : prise en charge du GPU avec un moteur de rendu 2D pour la CAO, et Windows et Linux sur ARM. macOS et iOS natifs et le moteur 3D sont terminés.
+description: Ce qui arrive ensuite pour la bibliothèque d’interfaces graphiques JFLib : des briques pour les jeux et les machines ARM avec leur propre GPU. La prise en charge du GPU, la 2D pour la CAO, le moteur 3D, macOS et iOS natifs et les builds ARM64 sont terminés.
 ---
 <section class="page-hero">
   <div class="wrap">
@@ -16,7 +16,7 @@ description: Ce qui arrive ensuite pour la bibliothèque d’interfaces graphiqu
 
 <section class="sec band b-ink" id="gpu" aria-labelledby="gpu-title">
   <div class="wrap">
-    <span class="state">En cours</span>
+    <span class="state">Terminé</span>
     <h2 id="gpu-title">Prise en charge du GPU</h2>
     <p class="prose" style="margin-top:16px">Une couche GPU dans la bibliothèque, pour les interfaces, la CAO 2D et les jeux 3D, avec une seule API sur chaque plateforme. Les widgets continuent d’être dessinés sur le CPU et restent ainsi identiques au pixel près. Le GPU prend en charge la sortie, les calques, les images et les canevas.</p>
     <ol class="road">
@@ -25,7 +25,7 @@ description: Ce qui arrive ensuite pour la bibliothèque d’interfaces graphiqu
       <li><svg viewBox="0 0 100 100" style="color:var(--circle)" aria-hidden="true"><use href="#circle"/></svg><b>Navigateur</b><span>La même couche sur WebGPU, avec des shaders en WGSL.</span></li>
       <li><svg viewBox="0 0 100 100" style="color:var(--circle)" aria-hidden="true"><use href="#circle"/></svg><b>Metal</b><span>La couche GPU sur Mac et iPhone, le niveau complet à partir de l’A14/M1.</span></li>
       <li><svg viewBox="0 0 100 100" style="color:var(--circle)" aria-hidden="true"><use href="#circle"/></svg><b>Moteur 3D</b><span>Scènes, matériaux PBR, lumière et ombres, glTF, visibilité calculée sur le GPU.</span></li>
-      <li><svg viewBox="0 0 100 100" style="color:var(--star)" aria-hidden="true"><use href="#star"/></svg><b>2D pour la CAO</b><span>Lignes, arcs, courbes, remplissages et hachures, grandes coordonnées ; ensuite les blocs et la transparence.</span></li>
+      <li><svg viewBox="0 0 100 100" style="color:var(--circle)" aria-hidden="true"><use href="#circle"/></svg><b>2D pour la CAO</b><span>Lignes, courbes, remplissages, texte, blocs et transparence, avec accrochage, DXF et une voie sans GPU.</span></li>
     </ol>
   </div>
 </section>
@@ -34,14 +34,14 @@ description: Ce qui arrive ensuite pour la bibliothèque d’interfaces graphiqu
   <div class="wrap">
     <span class="state">En cours</span>
     <h2 id="arm-title">Windows et Linux sur ARM</h2>
-    <p class="prose" style="margin-top:16px">Chaque application qui fonctionne aujourd’hui sous Windows et Linux fonctionnera aussi nativement sur ARM 64 bits : sur les portables Windows à puce ARM, et sur les cartes et serveurs Linux. Les applications sont toujours compilées sur un PC x86, et les builds x86-64 restent exactement tels qu’ils sont. Android tourne déjà sur ARM.</p>
+    <p class="prose" style="margin-top:16px">Chaque application qui fonctionne sous Windows et Linux fonctionne aussi nativement sur ARM 64 bits : sur les portables Windows à puce ARM, et sur les cartes et serveurs Linux. Les applications sont toujours compilées sur un PC x86, et les builds x86-64 restent exactement tels qu’ils sont. Android tourne déjà sur ARM.</p>
     <ol class="road light">
       <li><svg viewBox="0 0 100 100" style="color:var(--circle)" aria-hidden="true"><use href="#circle"/></svg><b>Compilation et SIMD</b><span>ARM64 comme deuxième cible sur le même PC x86, le code vectoriel avec NEON et exactement les résultats de x86.</span></li>
-      <li><svg viewBox="0 0 100 100" style="color:var(--circle)" aria-hidden="true"><use href="#circle"/></svg><b>Émulation</b><span>Les applications x86-64 actuelles tournent déjà sous Windows sur ARM : 84 scripts de test sur 85 passent.</span></li>
-      <li><svg viewBox="0 0 100 100" style="color:var(--circle)" aria-hidden="true"><use href="#circle"/></svg><b>Runtime</b><span>Mémoire, threads, calcul et appels système sur Linux ARM64.</span></li>
+      <li><svg viewBox="0 0 100 100" style="color:var(--circle)" aria-hidden="true"><use href="#circle"/></svg><b>Runtime</b><span>Mémoire, threads, calcul et appels système sur ARM64, vérifiés sur de vrais processeurs.</span></li>
       <li><svg viewBox="0 0 100 100" style="color:var(--circle)" aria-hidden="true"><use href="#circle"/></svg><b>Linux sur ARM</b><span>La couche plateforme, les plugins et les modules en code ARM64 natif, testés avec des pages de 4 et 64 Ko.</span></li>
-      <li><svg viewBox="0 0 100 100" style="color:var(--circle)" aria-hidden="true"><use href="#circle"/></svg><b>Windows sur ARM</b><span>Des applications ARM64 natives pour Windows : coretest, plattest et la galerie passent.</span></li>
-      <li><svg viewBox="0 0 100 100" style="color:var(--star)" aria-hidden="true"><use href="#star"/></svg><b>Vrai matériel</b><span>Atomiques, fenêtres et GPU sur de vraies machines ARM, puis paquets et mises à jour.</span></li>
+      <li><svg viewBox="0 0 100 100" style="color:var(--circle)" aria-hidden="true"><use href="#circle"/></svg><b>Windows sur ARM</b><span>Des applications ARM64 natives pour Windows, fenêtres et GPU vérifiés sur les machines ARM de GitHub.</span></li>
+      <li><svg viewBox="0 0 100 100" style="color:var(--circle)" aria-hidden="true"><use href="#circle"/></svg><b>Paquets et mises à jour</b><span>Chaque format de paquet pour ARM64, et un seul canal de mise à jour pour les deux processeurs.</span></li>
+      <li><svg viewBox="0 0 100 100" style="color:var(--star)" aria-hidden="true"><use href="#star"/></svg><b>Un vrai appareil</b><span>Un portable ou une carte ARM avec son propre GPU, vérifié à la main.</span></li>
     </ol>
   </div>
 </section>
@@ -51,13 +51,15 @@ description: Ce qui arrive ensuite pour la bibliothèque d’interfaces graphiqu
     <div>
       <span class="state">Terminé</span>
       <h2 id="macos-title">macOS et iOS natifs</h2>
-      <p class="prose">Depuis novembre 2026, les applications JFLib tournent nativement sur les Mac à puce Apple et sur l’iPhone, avec les mêmes widgets Rust et le même moteur de rendu. Elles sont compilées sur un Mac.</p>
+      <p class="prose">Depuis novembre 2026, les applications JFLib tournent nativement sur les Mac à puce Apple ou Intel et sur l’iPhone et l’iPad, avec les mêmes widgets Rust et le même moteur de rendu. Elles sont compilées sur un Mac.</p>
       <ul class="rm-list soft">
         <li>macOS 13 et ultérieur : fenêtres AppKit, barre des menus, Dock, notifications et services système</li>
         <li>Un .dmg signé et notarisé, et des mises à jour de l’application entière</li>
         <li>iOS 16 et ultérieur : tactile, Apple Pencil, claviers, capteurs, fichiers et presse-papiers</li>
+        <li>iPad : barre des menus, pointeur, Split View et Stage Manager</li>
         <li>Metal pour la couche GPU, le niveau complet à partir de l’A14/M1</li>
         <li>VoiceOver sur Mac et iPhone</li>
+        <li>Encore ouvert : le son, et Metal sur les cartes graphiques des Mac Intel n’est pas encore testé</li>
       </ul>
     </div>
     <figure>
@@ -81,7 +83,7 @@ description: Ce qui arrive ensuite pour la bibliothèque d’interfaces graphiqu
         <li>Lumière et ombres</li>
         <li>Visibilité calculée sur le GPU, niveaux de détail et instanciation</li>
         <li>Import glTF</li>
-        <li>Plus tard : animation, grands mondes, physique et outils</li>
+        <li>Plus tard : animation et grands mondes</li>
       </ul>
     </div>
     <div class="bignums">
@@ -92,12 +94,28 @@ description: Ce qui arrive ensuite pour la bibliothèque d’interfaces graphiqu
   </div>
 </section>
 
-<section class="sec" id="more" aria-labelledby="more-title">
+<section class="sec" id="games" aria-labelledby="games-title">
+  <div class="wrap">
+    <span class="state">En cours</span>
+    <h2 id="games-title">Briques pour les jeux</h2>
+    <p class="prose" style="margin-top:16px">Des crates pour les jeux au-dessus du moteur 3D, identiques au bit près sur chaque plateforme. Elles sont nouvelles dans la 0.2.2, et leur API peut encore changer.</p>
+    <ol class="road light">
+      <li><svg viewBox="0 0 100 100" style="color:var(--circle)" aria-hidden="true"><use href="#circle"/></svg><b>Cœur de jeu</b><span>Entités, cadence fixe, actions d’entrée, manettes et caméras.</span></li>
+      <li><svg viewBox="0 0 100 100" style="color:var(--circle)" aria-hidden="true"><use href="#circle"/></svg><b>Physique</b><span>Collisions, corps rigides et contrôleur de personnage.</span></li>
+      <li><svg viewBox="0 0 100 100" style="color:var(--circle)" aria-hidden="true"><use href="#circle"/></svg><b>Modélisation</b><span>Des modèles décrits en JFScript, vérifiés, dessinés et enregistrés en glTF.</span></li>
+      <li><svg viewBox="0 0 100 100" style="color:var(--circle)" aria-hidden="true"><use href="#circle"/></svg><b>Code réseau</b><span>Un serveur qui décide, la prédiction et des salons, sur UDP et WebSocket.</span></li>
+      <li><svg viewBox="0 0 100 100" style="color:var(--star)" aria-hidden="true"><use href="#star"/></svg><b>Premier jeu</b><span>Un petit jeu de tir cartoon pour le bureau et le navigateur. Jouable, ensuite plus de cartes et d’armes.</span></li>
+      <li><svg viewBox="0 0 100 100" style="color:var(--square)" aria-hidden="true"><use href="#square"/></svg><b>Grands mondes</b><span>L’animation, puis des mondes allant jusqu’à des villes entières.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec s-surface" id="more" aria-labelledby="more-title">
   <div class="wrap">
     <div class="head"><h2 id="more-title">Aussi sur la liste.</h2></div>
     <div class="caps">
       <div class="cap"><h3>Repli sur Direct3D 12</h3><p>Pour les machines Windows sans Vulkan : bureaux à distance et machines virtuelles.</p></div>
-      <div class="cap"><h3>Briques pour les jeux</h3><p>Animation, grands mondes, physique et outils, au-dessus du moteur 3D.</p></div>
+      <div class="cap"><h3>Widgets sur le GPU</h3><p>Aujourd’hui, le CPU dessine les widgets. Plus tard, la carte graphique pourra aussi le faire.</p></div>
     </div>
     <div class="cta rm-more"><a class="btn" href="docs/ROADMAP.html">La liste complète, en allemand</a></div>
   </div>

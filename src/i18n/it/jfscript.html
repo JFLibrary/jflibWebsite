@@ -16,6 +16,7 @@ description: JFScript, il linguaggio di scripting del progetto JFLib: bytecode, 
       <div>
         <h2 id="look-title">Familiare a prima vista.</h2>
         <p class="prose" style="margin-top:16px">Se hai scritto JavaScript, Lua o Python, sai leggere JFScript. Ha funzioni e closure, liste e mappe, <code>try</code> e <code>catch</code>, e moduli tramite <code>import</code>. Le mappe mantengono il loro ordine, gli interi restano interi e il testo conta caratteri, non byte.</p>
+        <p class="prose" style="margin-top:12px">I tipi sono facoltativi. Dove li scrivi, il controllo e l’editor trovano gli errori prima che lo script parta.</p>
         <p class="prose" style="margin-top:12px">Ogni script ha a disposizione una libreria standard: testo, liste, mappe, byte, matematica e JSON.</p>
       </div>
 <pre class="panel"><span class="d">// le parti di un percorso di richiesta</span>
@@ -43,11 +44,11 @@ print(<span class="s">"{:>4}|{:.2}"</span>.format(id, 0.5))    <span class="d">/
   <div class="wrap">
     <div class="head"><h2 id="why-title">Cosa lo rende diverso.</h2></div>
     <div class="caps caps-ink">
-      <div class="cap"><h3>Deterministico</h3><p>Niente orologio, niente casualità, e virgola mobile in software. Uno script dà gli stessi bit su Windows, Linux, Android e nel browser.</p></div>
+      <div class="cap"><h3>Deterministico</h3><p>Niente orologio, niente casualità, e una virgola mobile che arrotonda ovunque allo stesso modo. Uno script dà gli stessi bit su Windows, Linux, Android e nel browser.</p></div>
       <div class="cap"><h3>In sandbox</h3><p>Ogni istruzione costa carburante (fuel). Memoria, stack e profondità delle chiamate hanno limiti rigidi, così un ciclo infinito o una lista enorme fanno semplicemente terminare l’esecuzione.</p></div>
       <div class="cap"><h3>Interrompibile</h3><p>Esegui uno script in porzioni di qualsiasi dimensione e ottieni lo stesso risultato che in un colpo solo. Un’intera VM si può clonare nel mezzo di un’esecuzione.</p></div>
       <div class="cap"><h3>Solo i tuoi nomi</h3><p>Uno script raggiunge solo le funzioni che l’host gli mette a disposizione. Passa al compilatore il tuo elenco di nomi, e un nome scritto male diventa un errore prima che lo script giri, con un suggerimento.</p></div>
-      <div class="cap"><h3>Matematica esatta</h3><p>Le funzioni matematiche sono fdlibm su float software: errori sotto un ulp, ed esatte ovunque il risultato sia rappresentabile esattamente.</p></div>
+      <div class="cap"><h3>Matematica esatta</h3><p>Le funzioni matematiche sono fdlibm, identiche bit per bit su ogni macchina: errori sotto un ulp, ed esatte ovunque il risultato sia rappresentabile esattamente.</p></div>
       <div class="cap"><h3>Supporto per gli editor integrato</h3><p>Completamento, hover, firme, vai alla definizione, riferimenti, rinomina, folding, una struttura del codice e un formattatore, anche su codice scritto a metà.</p></div>
     </div>
   </div>

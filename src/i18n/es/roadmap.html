@@ -1,6 +1,6 @@
 title: Hoja de ruta de JFLib
 nav: roadmap
-description: Lo que viene para la biblioteca GUI JFLib: soporte de GPU con un renderizador 2D para CAD, y Windows y Linux en ARM. macOS e iOS nativos y el motor 3D ya están listos.
+description: Lo que viene para la biblioteca GUI JFLib: piezas para juegos y equipos ARM con GPU propia. El soporte de GPU, el 2D para CAD, el motor 3D, macOS e iOS nativos y las builds ARM64 ya están listos.
 ---
 <section class="page-hero">
   <div class="wrap">
@@ -16,7 +16,7 @@ description: Lo que viene para la biblioteca GUI JFLib: soporte de GPU con un re
 
 <section class="sec band b-ink" id="gpu" aria-labelledby="gpu-title">
   <div class="wrap">
-    <span class="state">En curso</span>
+    <span class="state">Hecho</span>
     <h2 id="gpu-title">Soporte de GPU</h2>
     <p class="prose" style="margin-top:16px">Una capa de GPU dentro de la biblioteca, para interfaces, CAD 2D y juegos 3D, con una sola API en todas las plataformas. Los widgets se siguen dibujando en la CPU, así que siguen siendo idénticos al píxel. La GPU se encarga de la salida, las capas, las imágenes y los lienzos.</p>
     <ol class="road">
@@ -25,7 +25,7 @@ description: Lo que viene para la biblioteca GUI JFLib: soporte de GPU con un re
       <li><svg viewBox="0 0 100 100" style="color:var(--circle)" aria-hidden="true"><use href="#circle"/></svg><b>Navegador</b><span>La misma capa sobre WebGPU, con shaders en WGSL.</span></li>
       <li><svg viewBox="0 0 100 100" style="color:var(--circle)" aria-hidden="true"><use href="#circle"/></svg><b>Metal</b><span>La capa de GPU en Mac y iPhone, el nivel completo desde A14/M1.</span></li>
       <li><svg viewBox="0 0 100 100" style="color:var(--circle)" aria-hidden="true"><use href="#circle"/></svg><b>Motor 3D</b><span>Escenas, materiales PBR, luz y sombras, glTF, visibilidad en la GPU.</span></li>
-      <li><svg viewBox="0 0 100 100" style="color:var(--star)" aria-hidden="true"><use href="#star"/></svg><b>2D para CAD</b><span>Líneas, arcos, curvas, rellenos y sombreados, coordenadas grandes; después, bloques y transparencia.</span></li>
+      <li><svg viewBox="0 0 100 100" style="color:var(--circle)" aria-hidden="true"><use href="#circle"/></svg><b>2D para CAD</b><span>Líneas, curvas, rellenos, texto, bloques y transparencia, con referencias, DXF y una vía sin GPU.</span></li>
     </ol>
   </div>
 </section>
@@ -34,14 +34,14 @@ description: Lo que viene para la biblioteca GUI JFLib: soporte de GPU con un re
   <div class="wrap">
     <span class="state">En curso</span>
     <h2 id="arm-title">Windows y Linux en ARM</h2>
-    <p class="prose" style="margin-top:16px">Cada app que hoy funciona en Windows y Linux funcionará también de forma nativa en ARM de 64 bits: en portátiles Windows con chips ARM y en placas y servidores Linux. Las apps se siguen compilando en un PC x86, y las builds x86-64 quedan exactamente como están. Android ya funciona en ARM.</p>
+    <p class="prose" style="margin-top:16px">Cada app que funciona en Windows y Linux funciona también de forma nativa en ARM de 64 bits: en portátiles Windows con chips ARM y en placas y servidores Linux. Las apps se siguen compilando en un PC x86, y las builds x86-64 quedan exactamente como están. Android ya funciona en ARM.</p>
     <ol class="road light">
       <li><svg viewBox="0 0 100 100" style="color:var(--circle)" aria-hidden="true"><use href="#circle"/></svg><b>Compilación y SIMD</b><span>ARM64 como segundo destino en el mismo PC x86, el código vectorial con NEON y exactamente los resultados de x86.</span></li>
-      <li><svg viewBox="0 0 100 100" style="color:var(--circle)" aria-hidden="true"><use href="#circle"/></svg><b>Emulación</b><span>Las apps x86-64 de hoy ya funcionan en Windows sobre ARM: pasan 84 de 85 scripts de prueba.</span></li>
-      <li><svg viewBox="0 0 100 100" style="color:var(--circle)" aria-hidden="true"><use href="#circle"/></svg><b>Runtime</b><span>Memoria, hilos, matemáticas y llamadas al sistema en Linux ARM64.</span></li>
+      <li><svg viewBox="0 0 100 100" style="color:var(--circle)" aria-hidden="true"><use href="#circle"/></svg><b>Runtime</b><span>Memoria, hilos, matemáticas y llamadas al sistema en ARM64, comprobados en procesadores reales.</span></li>
       <li><svg viewBox="0 0 100 100" style="color:var(--circle)" aria-hidden="true"><use href="#circle"/></svg><b>Linux en ARM</b><span>La capa de plataforma, plugins y módulos como código ARM64 nativo, probados con páginas de 4 y 64 KB.</span></li>
-      <li><svg viewBox="0 0 100 100" style="color:var(--circle)" aria-hidden="true"><use href="#circle"/></svg><b>Windows en ARM</b><span>Apps ARM64 nativas para Windows: coretest, plattest y la galería pasan.</span></li>
-      <li><svg viewBox="0 0 100 100" style="color:var(--star)" aria-hidden="true"><use href="#star"/></svg><b>Hardware real</b><span>Atómicos, ventanas y la GPU en máquinas ARM reales, luego paquetes y actualizaciones.</span></li>
+      <li><svg viewBox="0 0 100 100" style="color:var(--circle)" aria-hidden="true"><use href="#circle"/></svg><b>Windows en ARM</b><span>Apps ARM64 nativas para Windows, con ventanas y GPU comprobadas en las máquinas ARM de GitHub.</span></li>
+      <li><svg viewBox="0 0 100 100" style="color:var(--circle)" aria-hidden="true"><use href="#circle"/></svg><b>Paquetes y actualizaciones</b><span>Todos los formatos de paquete para ARM64, y un solo canal de actualizaciones para ambos procesadores.</span></li>
+      <li><svg viewBox="0 0 100 100" style="color:var(--star)" aria-hidden="true"><use href="#star"/></svg><b>Un dispositivo real</b><span>Un portátil o una placa ARM con GPU propia, comprobado a mano.</span></li>
     </ol>
   </div>
 </section>
@@ -51,13 +51,15 @@ description: Lo que viene para la biblioteca GUI JFLib: soporte de GPU con un re
     <div>
       <span class="state">Hecho</span>
       <h2 id="macos-title">macOS e iOS nativos</h2>
-      <p class="prose">Desde noviembre de 2026, las apps de JFLib funcionan de forma nativa en los Mac con Apple silicon y en el iPhone, con los mismos widgets de Rust y el mismo renderizador. Se compilan en un Mac.</p>
+      <p class="prose">Desde noviembre de 2026, las apps de JFLib funcionan de forma nativa en los Mac con Apple silicon o Intel y en el iPhone y el iPad, con los mismos widgets de Rust y el mismo renderizador. Se compilan en un Mac.</p>
       <ul class="rm-list soft">
         <li>macOS 13 y posteriores: ventanas AppKit, barra de menús, Dock, notificaciones y servicios del sistema</li>
         <li>Un .dmg firmado y notarizado, y actualizaciones de la app completa</li>
         <li>iOS 16 y posteriores: pantalla táctil, Apple Pencil, teclados, sensores, archivos y portapapeles</li>
+        <li>iPad: barra de menús, puntero, Split View y Stage Manager</li>
         <li>Metal para la capa de GPU, el nivel completo desde A14/M1</li>
         <li>VoiceOver en Mac y iPhone</li>
+        <li>Aún pendiente: el sonido, y Metal en las tarjetas gráficas de los Mac con Intel aún no está probado</li>
       </ul>
     </div>
     <figure>
@@ -81,7 +83,7 @@ description: Lo que viene para la biblioteca GUI JFLib: soporte de GPU con un re
         <li>Luz y sombras</li>
         <li>Visibilidad en la GPU, niveles de detalle e instanciación</li>
         <li>Importación de glTF</li>
-        <li>Más adelante: animación, mundos grandes, física y herramientas</li>
+        <li>Más adelante: animación y mundos grandes</li>
       </ul>
     </div>
     <div class="bignums">
@@ -92,12 +94,28 @@ description: Lo que viene para la biblioteca GUI JFLib: soporte de GPU con un re
   </div>
 </section>
 
-<section class="sec" id="more" aria-labelledby="more-title">
+<section class="sec" id="games" aria-labelledby="games-title">
+  <div class="wrap">
+    <span class="state">En curso</span>
+    <h2 id="games-title">Piezas para juegos</h2>
+    <p class="prose" style="margin-top:16px">Crates para juegos sobre el motor 3D, idénticos bit a bit en todas las plataformas. Son nuevos en la 0.2.2, y su API aún puede cambiar.</p>
+    <ol class="road light">
+      <li><svg viewBox="0 0 100 100" style="color:var(--circle)" aria-hidden="true"><use href="#circle"/></svg><b>Núcleo de juego</b><span>Entidades, un tick fijo, acciones de entrada, mandos y cámaras.</span></li>
+      <li><svg viewBox="0 0 100 100" style="color:var(--circle)" aria-hidden="true"><use href="#circle"/></svg><b>Física</b><span>Colisiones, cuerpos rígidos y un controlador de personaje.</span></li>
+      <li><svg viewBox="0 0 100 100" style="color:var(--circle)" aria-hidden="true"><use href="#circle"/></svg><b>Modelado</b><span>Modelos descritos en JFScript, comprobados, dibujados y guardados como glTF.</span></li>
+      <li><svg viewBox="0 0 100 100" style="color:var(--circle)" aria-hidden="true"><use href="#circle"/></svg><b>Código de red</b><span>Un servidor que decide, predicción y salas, sobre UDP y WebSocket.</span></li>
+      <li><svg viewBox="0 0 100 100" style="color:var(--star)" aria-hidden="true"><use href="#star"/></svg><b>Primer juego</b><span>Un pequeño shooter de estilo cartoon para escritorio y navegador. Jugable; después, más mapas y armas.</span></li>
+      <li><svg viewBox="0 0 100 100" style="color:var(--square)" aria-hidden="true"><use href="#square"/></svg><b>Mundos grandes</b><span>Animación y, después, mundos de hasta ciudades enteras.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec s-surface" id="more" aria-labelledby="more-title">
   <div class="wrap">
     <div class="head"><h2 id="more-title">También en la lista.</h2></div>
     <div class="caps">
       <div class="cap"><h3>Respaldo con Direct3D 12</h3><p>Para equipos Windows sin Vulkan: escritorios remotos y máquinas virtuales.</p></div>
-      <div class="cap"><h3>Piezas para juegos</h3><p>Animación, mundos grandes, física y herramientas, sobre el motor 3D.</p></div>
+      <div class="cap"><h3>Widgets en la GPU</h3><p>Hoy la CPU dibuja los widgets. Más adelante también podrá hacerlo la tarjeta gráfica.</p></div>
     </div>
     <div class="cta rm-more"><a class="btn" href="docs/ROADMAP.html">La lista completa, en alemán</a></div>
   </div>

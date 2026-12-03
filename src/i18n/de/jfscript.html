@@ -16,6 +16,7 @@ description: JFScript, die Skriptsprache des JFLib-Projekts: Bytecode, eine Sand
       <div>
         <h2 id="look-title">Auf den ersten Blick vertraut.</h2>
         <p class="prose" style="margin-top:16px">Wenn du schon JavaScript, Lua oder Python geschrieben hast, kannst du JFScript lesen. Es hat Funktionen und Closures, Listen und Maps, <code>try</code> und <code>catch</code> und Module über <code>import</code>. Maps behalten ihre Reihenfolge, Ganzzahlen bleiben Ganzzahlen, und Text zählt Zeichen, nicht Bytes.</p>
+        <p class="prose" style="margin-top:12px">Typen sind freiwillig. Wo du sie schreibst, finden die Prüfung und der Editor Fehler, bevor das Skript läuft.</p>
         <p class="prose" style="margin-top:12px">Jedes Skript bekommt eine Standardbibliothek mit: Text, Listen, Maps, Bytes, Mathematik und JSON.</p>
       </div>
 <pre class="panel"><span class="d">// die Teile eines Anfragepfads</span>
@@ -43,11 +44,11 @@ print(<span class="s">"{:>4}|{:.2}"</span>.format(id, 0.5))    <span class="d">/
   <div class="wrap">
     <div class="head"><h2 id="why-title">Was es anders macht.</h2></div>
     <div class="caps caps-ink">
-      <div class="cap"><h3>Deterministisch</h3><p>Keine Uhr, kein Zufall und Gleitkomma in Software. Ein Skript liefert dieselben Bits unter Windows, Linux, Android und im Browser.</p></div>
+      <div class="cap"><h3>Deterministisch</h3><p>Keine Uhr, kein Zufall und Gleitkomma, das überall gleich rundet. Ein Skript liefert dieselben Bits unter Windows, Linux, Android und im Browser.</p></div>
       <div class="cap"><h3>In der Sandbox</h3><p>Jede Anweisung kostet Treibstoff. Speicher, Stack und Aufruftiefe haben harte Grenzen. Eine Endlosschleife oder eine riesige Liste beendet also einfach den Lauf.</p></div>
       <div class="cap"><h3>Pausierbar</h3><p>Lass ein Skript in Abschnitten beliebiger Größe laufen, und du bekommst dasselbe Ergebnis wie in einem Stück. Eine ganze VM lässt sich mitten in einem Lauf klonen.</p></div>
       <div class="cap"><h3>Nur deine Namen</h3><p>Ein Skript erreicht nur die Funktionen, die der Host ihm gibt. Gib dem Compiler deine Liste von Namen, dann ist ein falsch geschriebener Name schon vor dem Lauf ein Fehler, mit Vorschlag.</p></div>
-      <div class="cap"><h3>Exakte Mathematik</h3><p>Die Mathefunktionen sind fdlibm auf Software-Gleitkomma: Fehler unter einem ulp, und exakt, wo sich das Ergebnis exakt darstellen lässt.</p></div>
+      <div class="cap"><h3>Exakte Mathematik</h3><p>Die Mathefunktionen sind fdlibm, Bit für Bit gleich auf jedem Rechner: Fehler unter einem ulp, und exakt, wo sich das Ergebnis exakt darstellen lässt.</p></div>
       <div class="cap"><h3>Editor-Unterstützung eingebaut</h3><p>Vervollständigung, Hover, Signaturen, Gehe zu Definition, Referenzen, Umbenennen, Faltung, eine Gliederung und ein Formatierer, auch bei halb getipptem Code.</p></div>
     </div>
   </div>

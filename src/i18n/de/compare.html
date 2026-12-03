@@ -34,12 +34,12 @@ description: Die GUI-Bibliothek JFLib im Vergleich mit egui, gpui und Tauri: Pla
         <thead><tr><th scope="col"><span class="vh">Thema</span></th><th scope="col" class="me">JFLib</th><th scope="col">egui / eframe</th><th scope="col">gpui</th><th scope="col">Tauri 2</th></tr></thead>
         <tbody>
           <tr class="grp"><th scope="rowgroup" colspan="5">Plattformen</th></tr>
-          <tr><th scope="row">Windows</th><td class="y me">Nativ</td><td class="y">Ja</td><td class="y">Ja</td><td class="y">Ja</td></tr>
+          <tr><th scope="row">Windows</th><td class="y me">Nativ, x86-64 und ARM64</td><td class="y">Ja</td><td class="y">Ja</td><td class="y">Ja</td></tr>
           <tr><th scope="row">Linux</th><td class="y me">Wayland und X11, mit eigenem Protokollcode</td><td class="y">Wayland und X11</td><td class="y">Wayland und X11</td><td class="y">Über WebKitGTK</td></tr>
           <tr><th scope="row">Android</th><td class="y me">Natives APK</td><td class="y">Ja</td><td class="n">Nur ein Community-Crate</td><td class="y">Ja</td></tr>
           <tr><th scope="row">Browser</th><td class="y me">WebAssembly: skalar, SIMD und Threads</td><td class="y">Ja</td><td class="p">Experimentell</td><td class="n">Nein</td></tr>
-          <tr><th scope="row">macOS</th><td class="y me">Nativ, Apple Silicon (macOS 13+)</td><td class="y">Ja</td><td class="y">Ja</td><td class="y">Ja</td></tr>
-          <tr><th scope="row">iOS</th><td class="y me">Nativ (iOS 16+), neu</td><td class="n">Nicht aufgeführt</td><td class="p">Ein Crate existiert, Stand offen</td><td class="y">Ja, reift noch</td></tr>
+          <tr><th scope="row">macOS</th><td class="y me">Nativ, Apple Silicon und Intel (macOS 13+)</td><td class="y">Ja</td><td class="y">Ja</td><td class="y">Ja</td></tr>
+          <tr><th scope="row">iOS</th><td class="y me">Nativ, iPhone und iPad (iOS 16+), neu</td><td class="n">Nicht aufgeführt</td><td class="p">Ein Crate existiert, Stand offen</td><td class="y">Ja, reift noch</td></tr>
 
           <tr class="grp"><th scope="rowgroup" colspan="5">Zeichnen</th></tr>
           <tr><th scope="row">Wer zeichnet</th><td class="y me">Eigener Renderer, überall pixelgleich. Vulkan, Metal oder WebGPU für Ausgabe, Ebenen und Bilder</td><td class="y">Eigene Meshes, gezeichnet mit wgpu oder OpenGL</td><td class="y">Eigener GPU-Renderer: Metal, DirectX 11, wgpu</td><td class="p">Die Webview des Systems, je nach Plattform verschieden</td></tr>
@@ -81,7 +81,7 @@ description: Die GUI-Bibliothek JFLib im Vergleich mit egui, gpui und Tauri: Pla
           <tr><th scope="row"><code>no_std</code></th><td class="y me">Ja. <code>std</code>, wenn du es brauchst</td><td class="n">Nein</td><td class="n">Nein</td><td class="n">Entfällt</td></tr>
           <tr><th scope="row">Was du einbindest</th><td class="y me">Ein Crate, <code>jflib</code>, mit Netzwerk, Codecs, Krypto, Audio und Speicherung darin</td><td class="p">egui plus eframe oder eigener Fenster- und Render-Code</td><td class="p">gpui plus gpui-component</td><td class="p">Ein Web-Frontend und seine Toolchain</td></tr>
           <tr><th scope="row">Braucht zur Laufzeit</th><td class="y me">Unter Windows und macOS nichts. Unter Linux glibc</td><td class="p">Eine GPU oder einen OpenGL-Treiber, X11- oder Wayland-Bibliotheken</td><td class="p">DirectX 11, Metal oder Vulkan</td><td class="p">WebView2 unter Windows, WebKitGTK unter Linux</td></tr>
-          <tr><th scope="row">Version</th><td class="p me">0.1, neu auf crates.io</td><td class="p">0.37, Breaking Changes zu erwarten</td><td class="p">0.2.2 auf crates.io, Neueres unveröffentlicht</td><td class="y">2.12, stabil seit 2024</td></tr>
+          <tr><th scope="row">Version</th><td class="p me">0.2.2, neu auf crates.io</td><td class="p">0.38, Breaking Changes zu erwarten</td><td class="p">0.2.2 auf crates.io, Neueres unveröffentlicht</td><td class="y">2.13, stabil seit 2024</td></tr>
           <tr><th scope="row">Lizenz</th><td class="y me">MIT oder Apache 2.0</td><td class="y">MIT oder Apache 2.0</td><td class="y">Apache 2.0</td><td class="y">Apache 2.0 oder MIT</td></tr>
         </tbody>
       </table>
@@ -98,7 +98,7 @@ description: Die GUI-Bibliothek JFLib im Vergleich mit egui, gpui und Tauri: Pla
       <div class="cap"><h3>Von Haus aus barrierefrei</h3><p>Screenreader auf sechs Plattformen, hoher Kontrast, eine eigene Textskalierung, vollständige Tastaturbedienung und Layouts von rechts nach links, ohne zusätzliche Crates.</p></div>
       <div class="cap"><h3>Echte Desktop-Apps</h3><p>Docking, Menübänder, Rich Text, ein Code-Editor, Datentabellen, Dateitypen, Tray-Symbole und Sprunglisten gehören zur Bibliothek.</p></div>
       <div class="cap"><h3>Werkzeuge in jeder App</h3><p>Der <a href="inspector.html">Live-Inspektor</a>, <a href="testing.html">Testskripte</a>, Hot Reload und eine Agent-Schnittstelle sind in jedem Build dabei und kosten nichts, wenn sie aus sind.</p></div>
-      <div class="cap"><h3>Bereit zur Auslieferung</h3><p><code>cargo jflib package</code> baut Installer und Pakete für Windows und Linux, mit Signatur und signierten Updates.</p></div>
+      <div class="cap"><h3>Bereit zur Auslieferung</h3><p><code>cargo jflib package</code> baut Installer und Pakete für Windows, Linux und macOS, mit Signatur und signierten Updates.</p></div>
     </div>
   </div>
 </section>
@@ -110,8 +110,8 @@ description: Die GUI-Bibliothek JFLib im Vergleich mit egui, gpui und Tauri: Pla
       <p class="prose">Ein ehrlicher Vergleich nennt beide Seiten.</p>
     </div>
     <div class="caps caps-ink">
-      <div class="cap"><h3>Apple-Plattformen</h3><p>JFLib läuft seit November 2026 nativ auf Macs mit Apple Silicon und auf dem iPhone, aber nicht auf Intel-Macs. egui, gpui und Tauri sind schon länger auf macOS, Tauri auch auf iOS.</p></div>
-      <div class="cap"><h3>Reife und Community</h3><p>Tauri ist seit 2024 stabil, und egui steckt in vielen Projekten. JFLib ist gerade erst auf crates.io angekommen, mit einer bisher kleineren Community.</p></div>
+      <div class="cap"><h3>Apple-Plattformen</h3><p>JFLib läuft seit November 2026 nativ auf Macs, iPhones und iPads, dort aber bisher ohne Ton. egui, gpui und Tauri sind schon länger auf macOS, Tauri auch auf iOS.</p></div>
+      <div class="cap"><h3>Reife und Community</h3><p>Tauri ist seit 2024 stabil, und egui steckt in vielen Projekten. JFLib ist erst seit November 2026 auf crates.io, mit einer bisher kleineren Community.</p></div>
       <div class="cap"><h3>Das Web-Ökosystem</h3><p>Mit Tauri stehen jede JavaScript-Bibliothek und das Können jedes Webentwicklers zur Verfügung. JFLib-Apps werden ausschließlich in Rust geschrieben.</p></div>
     </div>
   </div>
@@ -121,7 +121,7 @@ description: Die GUI-Bibliothek JFLib im Vergleich mit egui, gpui und Tauri: Pla
   <div class="wrap">
     <div class="head">
       <h2 id="src-title">Quellen.</h2>
-      <p class="prose">Geprüft am 8. November 2026. Etwas veraltet? Sag uns Bescheid auf <a href="https://discord.gg/cX3jUxVvTm">Discord</a> oder per <a href="mailto:contact@jflib.org">E-Mail</a>.</p>
+      <p class="prose">Geprüft am 8. November 2026, die Versionsnummern am 3. Dezember 2026. Etwas veraltet? Sag uns Bescheid auf <a href="https://discord.gg/cX3jUxVvTm">Discord</a> oder per <a href="mailto:contact@jflib.org">E-Mail</a>.</p>
     </div>
     <div class="sources">
       <div><h3>egui</h3><ul>
