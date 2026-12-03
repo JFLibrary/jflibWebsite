@@ -191,9 +191,10 @@ code,pre,.flag,.status span,.gif,.tag,.tiles span,.bars b,.bars .t,.foot .draft,
 .l3{--bg:var(--band-green);--fg:var(--on-green);--tile:rgba(255,255,255,.24)}
 .l4{--bg:var(--band-orange);--fg:var(--on-orange);--tile:rgba(255,255,255,.28)}
 .l5{--bg:var(--band-ink);--fg:var(--on-ink);--tile:rgba(255,255,255,.14)}
-.targets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.targets{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
 .targets span{padding:12px 8px;text-align:center;color:var(--ink);background:var(--canvas);border:1px solid var(--line);border-radius:6px;font:800 1.0625rem/1.2 var(--display)}
 .stack-note{margin-top:16px;color:var(--muted);font-size:.9375rem}
+@media (max-width:960px){.targets{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:700px){.layer{grid-template-columns:minmax(0,1fr);gap:8px}.targets{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* compare */
