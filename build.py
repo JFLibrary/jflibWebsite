@@ -14,6 +14,10 @@ src/i18n/LANG/PAGE.html in the same format and goes to LANG/PAGE.html; a page wi
 built there in English with a note. src/i18n/strings.json translates the layout ({{t:English}})
 and the texts of site.js.
 
+Examples: examples.html shows the code of src/examples/CHAPTER.md in the parts, chapters and order of
+the features page of its language. A feature and its example name each other by the English title;
+every heading of the features page links to its example.
+
 News: news/SLUG.md is a post, built to news/SLUG.html and listed by news.html, newest first. Fields
 title, date (YYYY-MM-DD), summary and, when wanted, tag, then a line --- and Markdown (read_markdown
 says which). Links and pictures are written from the site's root: features.html, img/NAME.png. A
@@ -43,7 +47,7 @@ JS_KEYS = ("Feature Gallery", "Running in your browser as WebAssembly", "Close",
            "The gallery could not be loaded here. This is what it looks like:", "A picture of the Feature Gallery.",
            "Picture viewer", "Previous picture", "Next picture", "Zoom out", "Zoom in", "Fit to the screen", "Fit",
            "Enlarge: ", "Line {n} of {m}", "Pause", "Play", "Copied")
-NAV = ("features", "apps", "compare", "news")
+NAV = ("features", "examples", "apps", "compare", "news")
 # pages that moved: the old address leads to the new one
 MOVED = {"roadmap.html": "news.html", "news/index.html": "news.html"}
 
@@ -111,6 +115,145 @@ def contact_line(config, preview):
     if not preview:
         raise SiteError("site.json: the legal notice needs contact_email before the preview note goes away")
     return "<em>still to be added</em>"
+
+
+RUST_KEYWORDS = ("as async await box break const continue crate dyn else enum extern false fn for if impl in let loop match mod move "
+                 "mut pub ref return self static struct super trait true type unsafe use where while").split()
+PRIMITIVES = "bool char f32 f64 i8 i16 i32 i64 i128 isize str u8 u16 u32 u64 u128 usize"
+# class -> pattern, per language of a code block; the first one that fits a place wins
+COLORS = {
+    "rust": (("d", r"//[^\n]*"), ("s", r'\bb?r#"[\s\S]*?"#|\bb?"(?:[^"\\]|\\.)*"|"(?:[^"\\]|\\.)*"|\bb?\'(?:[^\'\\\n]|\\.)\''),
+             ("t", r"#!?\[[^\]\n]*\]"), ("k", r"\b(?:%s)\b" % "|".join(RUST_KEYWORDS)),
+             ("a", r"\b(?:%s|[A-Z][A-Za-z0-9]*[a-z][A-Za-z0-9]*)\b" % PRIMITIVES.replace(" ", "|"))),
+    "wgsl": (("d", r"//[^\n]*"), ("t", r"@\w+"), ("k", r"\b(?:fn|var|let|const|struct|return|if|else|for|override)\b")),
+    "sh": (("d", r"^#[^\n]*|(?<=\s)#[^\n]*"), ("s", r'"[^"\n]*"'), ("k", r"^(?:cargo|cd|git|rustup|export)\b|(?<= )cargo\b")),
+    "powershell": (("d", r"^#[^\n]*|(?<=\s)#[^\n]*"), ("s", r'"[^"\n]*"'), ("k", r"^cargo\b")),
+    "toml": (("d", r"^#[^\n]*|(?<=\s)#[^\n]*"), ("s", r'"[^"\n]*"'), ("t", r"^\[[^\]\n]*\]"), ("k", r"^[\w-]+(?= ?=)")),
+    "ini": (("d", r"^#[^\n]*"), ("t", r"^\[[^\]\n]*\]"), ("k", r"^[\w.-]+(?= ?=)")),
+    "permissions": (("d", r"^#[^\n]*|(?<=\s)#[^\n]*"), ("s", r'"[^"\n]*"'), ("k", r"^(?:ask )?[a-z]+(?:\.[a-z]+)?\b")),
+    "uis": (("d", r"^#[^\n]*"), ("s", r'"[^"\n]*"'), ("k", r"^[a-z_]+\b")),
+    "text": (("d", r"^#[^\n]*"),),
+}
+
+
+def colored(code, lang):
+    """The code as HTML with the classes of .panel in site.css."""
+    parts = COLORS[lang]
+    pattern = re.compile("|".join("(%s)" % p for _, p in parts), re.M)
+    out, at = [], 0
+    for m in pattern.finditer(code):
+        out += [html.escape(code[at:m.start()], quote=False),
+                '<span class="%s">%s</span>' % (parts[m.lastindex - 1][0], html.escape(m.group(0), quote=False))]
+        at = m.end()
+    return "".join(out) + html.escape(code[at:], quote=False)
+
+
+def plain(markup):
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]*>", "", markup))).strip()
+
+
+def read_examples():
+    """src/examples/CHAPTER.md -> {chapter: {English feature title: (key, [(language, code)])}}; key None: {-}."""
+    chapters = {}
+    for path in sorted((SRC / "examples").glob("*.md")):
+        name = f"src/examples/{path.name}"
+        own = chapters[path.stem] = {}
+        for block in re.split(r"(?m)^(?=## )", path.read_text(encoding="utf-8")):
+            if not block.strip():
+                continue
+            head = re.match(r"## (.+?) \{(?:#([a-z0-9-]+)|-)\}\n", block)
+            if not head:
+                raise SiteError(f"{name}: expected '## Feature title {{#key}}': {block.splitlines()[0]!r}")
+            title, key = head.group(1), head.group(2)
+            codes = re.findall(r"(?ms)^```(\w+)\n(.*?)^```$", block)
+            if title in own or key and key in (k for k, _ in own.values()):
+                raise SiteError(f"{name}: twice: {title}")
+            if bool(key) != bool(codes):
+                raise SiteError(f"{name}: {title}: a key with code, or {{-}} and no code")
+            for lang, _ in codes:
+                if lang not in COLORS:
+                    raise SiteError(f"{name}: {title}: no colours for a block {lang!r}, see COLORS in build.py")
+            own[title] = (key, codes)
+    return chapters
+
+
+ARTICLE = re.compile(r'<article class="ch[^"]*" id="([a-z0-9-]+)">(.*?)</article>', re.S)
+FEATURE = re.compile(r"<dt>(.*?)</dt><dd([^>]*)>(.*?)</dd>", re.S)
+
+
+def feature_keys(english, examples):
+    """The example key (or None) of every feature in the order of the features page: {chapter: [key]}.
+    Features and examples must name each other: a title changed on one side only stops the build."""
+    keys, problems = {}, []
+    for chapter, body in ARTICLE.findall(english):
+        own = dict(examples.get(chapter, {}))
+        keys[chapter] = []
+        for dt, _, _ in FEATURE.findall(body):
+            title = plain(dt)
+            if title not in own:
+                problems.append(f"src/examples/{chapter}.md: no example for the feature {title!r} ('## {title} {{-}}' when there is none)")
+            keys[chapter].append(own.pop(title, (None, None))[0])
+        problems += [f"src/examples/{chapter}.md: no feature {title!r} in this chapter of features.html" for title in own]
+    problems += [f"src/examples/{chapter}.md: no chapter {chapter!r} in features.html" for chapter in examples if chapter not in keys]
+    if problems:
+        raise SiteError("the examples do not fit the features page:\n  " + "\n  ".join(problems))
+    return keys
+
+
+def examples_body(features, examples, keys, where):
+    """The examples in the parts, chapters and order of a features page, with its texts."""
+    codes = {(chapter, key): blocks for chapter, own in examples.items() for key, blocks in own.values() if key}
+    out = []
+    for m in re.finditer(r'(<section class="part band[^>]*>.*?</section>)|' + ARTICLE.pattern, features, re.S):
+        if m.group(1):
+            out.append(("</div>\n\n" if out else "") + m.group(1) + '\n<div class="wrap">')
+            continue
+        chapter, body = m.group(2), m.group(3)
+        head = re.search(r'(?m)^ *(<div class="ch-head">.*</div></div>)$', body)
+        rows = FEATURE.findall(body)
+        if not head or chapter not in keys or len(rows) != len(keys[chapter]):
+            raise SiteError(f"{where}: chapter {chapter!r} has not the features of the English page")
+        out.append(f'  <article class="ch" id="{chapter}">\n    {head.group(1)}\n    <div class="exs">')
+        for key, (dt, attrs, dd) in zip(keys[chapter], rows):
+            if key:
+                code = "\n".join('<pre class="panel">%s</pre>' % colored(text.rstrip("\n"), lang) for lang, text in codes[chapter, key])
+                out.append(f'      <section class="exi" id="{chapter}-{key}"><div><h4>{dt}</h4><p{attrs}>{dd}</p></div><div class="exi-code">\n{code}\n</div></section>')
+        out.append("    </div>\n  </article>")
+    return "\n".join(out) + "\n</div>"
+
+
+def examples_page(body, path, examples, keys, hello):
+    """The placeholders of examples.html; path: the features page of the same language."""
+    _, features = page_parts(path)
+    toc = re.search(r'(?s)<ul class="toc".*?</ul>', features).group(0)
+    return (body.replace("{{features-toc}}", toc)
+                .replace("{{hello-code}}", hello)
+                .replace("{{examples}}", examples_body(features, examples, keys, path.relative_to(ROOT).as_posix())))
+
+
+def link_features(body, keys, hint):
+    """The features page with every chapter and feature heading linked to its code, in a new tab."""
+    def link(anchor, text):
+        return f'<a href="examples.html#{anchor}" target="_blank" rel="noopener" title="{html.escape(hint, quote=True)}">{text}</a>'
+
+    def chapter(m):
+        name, own = m.group(1), iter(keys[m.group(1)])
+
+        def feature(d):
+            key = next(own)
+            return "<dt>%s</dt>" % (link(f"{name}-{key}", d.group(1)) if key else d.group(1))
+        text = re.sub(r"<h3>(.*?)</h3>", lambda h: "<h3>%s</h3>" % link(name, h.group(1)), m.group(0), count=1)
+        return re.sub(r"<dt>(.*?)</dt>", feature, text)
+    return ARTICLE.sub(chapter, body)
+
+
+def hello_code():
+    """The Hello JFLib program of the start page."""
+    _, body = page_parts(SRC / "pages" / "index.html")
+    found = re.search(r'(?s)<code id="rust-sample">(.*?)</code>', body)
+    if not found:
+        raise SiteError("src/pages/index.html: no <code id=\"rust-sample\">, the examples page shows it too")
+    return colored(html.unescape(found.group(1)), "rust")
 
 
 def translator(strings, lang):
@@ -321,6 +464,9 @@ def build(out, docs, gallery, preview):
     translated = {code: {p.name for p in (SRC / "i18n" / code).glob("*.html")} for code, _ in LANGS[1:]}
     urls = []
     posts = read_news()
+    examples = read_examples()
+    example_keys = feature_keys(page_parts(SRC / "pages" / "features.html")[1], examples)
+    hello = hello_code()
     for code in translated:
         for name in translated[code]:
             if not (SRC / "pages" / name).is_file():
@@ -380,6 +526,11 @@ def build(out, docs, gallery, preview):
                         .replace("{{apps-list}}", apps_list(apps_in(apps, lang) if own else apps, t))
                         .replace("{{news-list}}", news_list(posts, lang if own else "en", t))
                         .replace("{{contact}}", contact_line(config, preview)))
+            if path.name == "features.html":
+                body = link_features(body, example_keys, t("Example code, in a new tab"))
+            if path.name == "examples.html":
+                features = SRC / "i18n" / lang / "features.html" if own and lang != "en" else SRC / "pages" / "features.html"
+                body = examples_page(body, features, examples, example_keys, hello)
             done = ["en"] + [c for c, _ in LANGS[1:] if path.name in translated[c]]
             emit(path.name, fields, body, own, done)
         for post in posts:

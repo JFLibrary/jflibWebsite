@@ -1,0 +1,32 @@
+title: Ejemplos de JFLib
+nav: examples
+description: Un fragmento de código breve para cada función de la biblioteca GUI JFLib, en el orden de la página de funciones.
+---
+<section class="page-hero">
+  <div class="wrap">
+    <h1>Cada función <em>en código.</em></h1>
+    <p class="lede">Un fragmento de código breve para cada entrada de las <a href="features.html">funciones</a>, para JFLib 0.2.2. Toda la API está en la <a href="docs/index.html">documentación</a>.</p>
+    {{features-toc}}
+  </div>
+</section>
+
+<section class="sec" id="hello" aria-labelledby="hello-title">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="hello-title">La app Hello JFLib</h2>
+    </div>
+    <div class="start-grid">
+<pre class="panel"><code>{{hello-code}}</code></pre>
+      <div class="start-side">
+        <div class="result-frame"><img src="img/example-counter.png" width="480" height="300" loading="lazy" alt="Una ventana con un contador de clics, un botón de énfasis y un botón para reiniciar."></div>
+<pre class="panel cmds"><span class="k">cargo</span> install cargo-jflib
+<span class="k">cargo</span> jflib new hello
+<span class="k">cd</span> hello
+<span class="k">cargo</span> run</pre>
+        <p class="req">Esto es un programa entero. Los fragmentos de abajo son partes de un programa así: <code>self</code> es el estado de la app, <code>ui</code> viene de <code>App::frame</code>, y los nombres con <code>ID_</code> y <code>CMD_</code> son números que eliges tú.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{{examples}}
