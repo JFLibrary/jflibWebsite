@@ -13,6 +13,11 @@ Languages: English pages are src/pages/*.html and go to the root. A translation 
 src/i18n/LANG/PAGE.html in the same format and goes to LANG/PAGE.html; a page without one is
 built there in English with a note. src/i18n/strings.json translates the layout ({{t:English}})
 and the texts of site.js.
+
+News: news/SLUG.md is a post, built to news/SLUG.html and listed by news.html, newest first. Fields
+title, date (YYYY-MM-DD), summary and, when wanted, tag, then a line --- and Markdown (read_markdown
+says which). Links and pictures are written from the site's root: features.html, img/NAME.png. A
+translation is news/LANG/SLUG.md; without one the post is shown in English with the note.
 """
 import argparse
 import hashlib
@@ -21,14 +26,15 @@ import json
 import os
 import re
 import shutil
+import struct
 import sys
+from datetime import date
 from html.parser import HTMLParser
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 SRC = ROOT / "src"
 VOID = frozenset("area base br col embed hr img input link meta source track wbr use".split())
-PREVIEW_NOTE = "Preview. Kritzel, jfWord and the Build Manager are still shown in German."
 ROBOTS_OPEN = "User-agent: *\nAllow: /\n\nSitemap: https://jflib.org/sitemap.xml\n"
 ROBOTS_CLOSED = "User-agent: *\nDisallow: /\n"
 SITE_URL = "https://jflib.org/"
@@ -37,7 +43,9 @@ JS_KEYS = ("Feature Gallery", "Running in your browser as WebAssembly", "Close",
            "The gallery could not be loaded here. This is what it looks like:", "A picture of the Feature Gallery.",
            "Picture viewer", "Previous picture", "Next picture", "Zoom out", "Zoom in", "Fit to the screen", "Fit",
            "Enlarge: ", "Line {n} of {m}", "Pause", "Play", "Copied")
-NAV = ("features", "apps", "compare", "roadmap")
+NAV = ("features", "apps", "compare", "news")
+# pages that moved: the old address leads to the new one
+MOVED = {"roadmap.html": "news.html", "news/index.html": "news.html"}
 
 
 class SiteError(Exception):
@@ -115,17 +123,8 @@ def translator(strings, lang):
     return t
 
 
-def localize_links(text):
-    """A page in LANG/ keeps its links to other pages, so they stay in its language; everything
-    else (pictures, fonts, styles, docs, gallery) lies one folder up."""
-    def one(url):
-        if re.match(r"[a-z][a-z0-9+.-]*:|#|/|\.\./", url):
-            return url
-        path = url.split("#")[0].split("?")[0]
-        if path.endswith(".html") and "/" not in path:
-            return url
-        return "../" + url
-
+def map_links(text, one):
+    """The text with every relative link run through one(url)."""
     def attr(m):
         name, value = m.group(1), m.group(2)
         if name == "srcset":
@@ -134,6 +133,141 @@ def localize_links(text):
             value = one(value)
         return f'{name}="{value}"'
     return re.sub(r'\b(href|src|srcset)="([^"]*)"', attr, text)
+
+
+def localize_links(text):
+    """A page in LANG/ keeps its links to other pages, so they stay in its language; everything
+    else (pictures, fonts, styles, docs, gallery) lies one folder up."""
+    def one(url):
+        if re.match(r"[a-z][a-z0-9+.-]*:|#|/|\.\./", url):
+            return url
+        path = url.split("#")[0].split("?")[0]
+        if path.endswith(".html") and ("/" not in path or path.startswith("news/")):
+            return url
+        return "../" + url
+    return map_links(text, one)
+
+
+def deeper_links(text):
+    """The links of a page that lies one folder deeper than it was written for (a post in news/)."""
+    return map_links(text, lambda url: url if re.match(r"[a-z][a-z0-9+.-]*:|#|/", url) else "../" + url)
+
+
+def inline(text):
+    """`code`, **bold**, *italic* and [links](url) of a line of Markdown."""
+    codes = []
+
+    def keep(m):
+        codes.append("<code>%s</code>" % html.escape(m.group(1), quote=False))
+        return "\x00%d\x00" % (len(codes) - 1)      # out of the way until the rest is done
+    text = html.escape(re.sub(r"`([^`]+)`", keep, text), quote=True)
+    text = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", r'<a href="\2">\1</a>', text)
+    text = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", text)
+    text = re.sub(r"(?<![\w*])\*([^*\s][^*]*)\*(?![\w*])", r"<em>\1</em>", text)
+    return re.sub(r"\x00(\d+)\x00", lambda m: codes[int(m.group(1))], text)
+
+
+def picture_size(path):
+    head = path.read_bytes()[:24] if path.is_file() else b""
+    if head[:8] == b"\x89PNG\r\n\x1a\n":
+        return struct.unpack(">II", head[16:24])
+    if head[:4] == b"GIF8":
+        return struct.unpack("<HH", head[6:10])
+    raise SiteError(f"{path.name}: a picture of the news is a PNG or GIF in src/img/")
+
+
+def read_markdown(text, where):
+    """Paragraphs, ## and ### headings, lists (- or 1.), ``` code, pictures on a line of their own
+    (![alt](img/name.png "caption")), and inline()."""
+    out = []
+    fences = re.split(r"(?ms)^```\w*\n(.*?)^```$\n?", text)
+    if len(re.findall(r"(?m)^```", text)) != len(fences) - 1:
+        raise SiteError(f"{where}: a ``` block is not closed")
+    for i, part in enumerate(fences):
+        if i % 2:
+            out.append('<pre class="panel">%s</pre>' % html.escape(part.rstrip("\n"), quote=False))
+            continue
+        for block in re.split(r"\n\s*\n", part.strip("\n")):
+            if not block.strip():
+                continue
+            head = re.fullmatch(r"(#{2,3}) (.+)", block)
+            pic = re.fullmatch(r'!\[([^\]]*)\]\((img/[^)\s]+)(?: "([^"]*)")?\)', block)
+            items = re.split(r"(?m)^(?:- |\d+\. )", block)
+            if head:
+                out.append("<h%d>%s</h%d>" % (len(head.group(1)), inline(head.group(2)), len(head.group(1))))
+            elif pic:
+                w, h = picture_size(SRC / pic.group(2))
+                note = "<figcaption>%s</figcaption>" % inline(pic.group(3)) if pic.group(3) else ""
+                out.append('<figure><img src="%s" width="%d" height="%d" loading="lazy" alt="%s">%s</figure>' % (
+                    pic.group(2), w, h, html.escape(pic.group(1), quote=True), note))
+            elif len(items) > 1 and not items[0]:
+                tag = "ul" if block.startswith("- ") else "ol"
+                out.append("<%s>%s</%s>" % (tag, "".join("<li>%s</li>" % inline(" ".join(x.split())) for x in items[1:]), tag))
+            elif re.match(r"#|```|\||!\[|<", block):
+                raise SiteError(f"{where}: not supported in the news: {block.splitlines()[0]!r}")
+            else:
+                out.append("<p>%s</p>" % inline(" ".join(block.split())))
+    return "\n".join(out)
+
+
+def read_news():
+    """news/SLUG.md and its translations: [{slug, date, en: (fields, body), de: ...}], newest first."""
+    posts = []
+    for path in sorted((ROOT / "news").glob("*.md")):
+        post = {"slug": path.stem}
+        for lang, _ in LANGS:
+            own = path if lang == "en" else path.parent / lang / path.name
+            if not own.is_file():
+                continue
+            where = own.relative_to(ROOT).as_posix()
+            fields, body = page_parts(own)
+            missing = {"title", "date", "summary"} - set(fields)
+            if missing:
+                raise SiteError(f"{where}: the fields {', '.join(sorted(missing))} are missing")
+            try:
+                fields["date"] = date.fromisoformat(fields["date"])
+            except ValueError:
+                raise SiteError(f"{where}: date: {fields['date']!r} is not YYYY-MM-DD") from None
+            post[lang] = (fields, read_markdown(body, where))
+        post["date"] = post["en"][0]["date"]
+        posts.append(post)
+    for lang, _ in LANGS[1:]:
+        for path in (ROOT / "news" / lang).glob("*.md"):
+            if path.stem not in {x["slug"] for x in posts}:
+                raise SiteError(f"news/{lang}/{path.name}: there is no English post of that name")
+    version = lambda x: [int(n) if n.isdigit() else 0 for n in re.split(r"\D+", x["slug"])]
+    return sorted(posts, key=lambda x: (x["date"], version(x)), reverse=True)
+
+
+def news_meta(fields, t):
+    day = fields["date"]
+    when = t("@date").format(d=day.day, m=t("@months").split()[day.month - 1], y=day.year)
+    tag = '<span class="pill">%s</span>' % html.escape(fields["tag"]) if fields.get("tag") else ""
+    return '<time datetime="%s">%s</time>%s' % (day.isoformat(), when, tag)
+
+
+def news_list(posts, lang, t):
+    rows = []
+    for post in posts:
+        fields, _ = post.get(lang, post["en"])
+        url, foreign = "news/%s.html" % post["slug"], "" if lang in post else ' lang="en"'
+        rows.append('  <article class="news-item"><div class="news-meta">%s</div><div%s><h2><a href="%s">%s</a></h2><p>%s</p></div></article>' % (
+            news_meta(fields, t), foreign, url, html.escape(fields["title"]), inline(fields["summary"])))
+    return "\n".join(rows)
+
+
+def news_page(post, lang, t):
+    """(the fields of the page, its body) of a post"""
+    fields, body = post.get(lang, post["en"])
+    return ({"title": fields["title"] + " – JFLib News", "nav": "news", "description": re.sub(r"[`*]", "", fields["summary"])},
+            '<section class="page-hero post-hero">\n  <div class="wrap"><div class="article"><div class="news-meta">%s</div><h1>%s</h1></div></div>\n</section>\n'
+            '<div class="wrap"><article class="article post">\n%s\n<p class="more"><a href="news.html">{{t:All news}}</a></p>\n</article></div>' % (
+                news_meta(fields, t), html.escape(fields["title"]), body))
+
+
+def moved_page(target):
+    return ('<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><title>JFLib</title><meta name="robots" content="noindex">'
+            '<meta http-equiv="refresh" content="0; url=%s"></head><body><p><a href="%s">This page has moved.</a></p></body></html>\n' % (target, target))
 
 
 def lang_menu(page, lang, base, done):
@@ -186,6 +320,7 @@ def build(out, docs, gallery, preview):
     pages = sorted((SRC / "pages").glob("*.html"))
     translated = {code: {p.name for p in (SRC / "i18n" / code).glob("*.html")} for code, _ in LANGS[1:]}
     urls = []
+    posts = read_news()
     for code in translated:
         for name in translated[code]:
             if not (SRC / "pages" / name).is_file():
@@ -194,42 +329,37 @@ def build(out, docs, gallery, preview):
         t = translator(strings, lang)
         base = "" if lang == "en" else "../"
         folder = out if lang == "en" else out / lang
-        folder.mkdir(exist_ok=True)
+        (folder / "news").mkdir(parents=True, exist_ok=True)
         note = '<span class="draft">%s</span>\n    ' % html.escape(t("@preview")) if preview else ""
         licence = t("@licence").format(
             mit='<a href="https://github.com/JFLibrary/JFLib/blob/main/LICENSE-MIT">%s</a>' % html.escape(t("MIT License")),
             apache='<a href="https://github.com/JFLibrary/JFLib/blob/main/LICENSE-APACHE">%s</a>' % html.escape(t("Apache License 2.0")))
-        for path in pages:
-            own = lang == "en" or path.name in translated[lang]
-            source = path if lang == "en" or not own else SRC / "i18n" / lang / path.name
-            fields, body = page_parts(source)
-            body = (body.replace("{{apps-rail}}", apps_rail(apps_in(apps, lang) if own else apps, t))
-                        .replace("{{apps-list}}", apps_list(apps_in(apps, lang) if own else apps, t))
-                        .replace("{{contact}}", contact_line(config, preview)))
-            done = ["en"] + [c for c, _ in LANGS[1:] if path.name in translated[c]]
+        def emit(name, fields, body, own, done):
+            """Puts a page into the layout; done: the languages it exists in."""
+            up = "../" * name.count("/")            # a post lies one folder deeper
             # an English copy in a language folder stays out of search results, the page itself is there
-            alternates = '<link rel="canonical" href="%s">\n' % page_url(lang, path.name) if own else ""
+            alternates = '<link rel="canonical" href="%s">\n' % page_url(lang, name) if own else ""
             if len(done) > 1:
-                alternates += "".join('<link rel="alternate" hreflang="%s" href="%s">\n' % (c, page_url(c, path.name)) for c in done)
-                alternates += '<link rel="alternate" hreflang="x-default" href="%s">\n' % page_url("en", path.name)
+                alternates += "".join('<link rel="alternate" hreflang="%s" href="%s">\n' % (c, page_url(c, name)) for c in done)
+                alternates += '<link rel="alternate" hreflang="x-default" href="%s">\n' % page_url("en", name)
             if own:
-                urls.append(page_url(lang, path.name))
+                urls.append(page_url(lang, name))
             js = {k: t(k) for k in JS_KEYS} if lang != "en" else {}
             if lang == "en":
-                hints = {c: [strings[c]["@hint"], strings[c]["@hint-go"], c + "/" + path.name, strings[c]["Close"]] for c in done[1:]}
+                hints = {c: [strings[c]["@hint"], strings[c]["@hint-go"], up + c + "/" + name, strings[c]["Close"]] for c in done[1:]}
                 if hints:
                     js["hints"] = hints
             text = layout
             for nav in NAV:
                 text = text.replace("{{current-%s}}" % nav, ' aria-current="page"' if fields.get("nav") == nav else "")
             untranslated = "" if own else '<p class="untranslated"><span class="wrap">%s</span></p>\n' % html.escape(t("@untranslated"))
-            text = (text.replace("{{lang-menu}}", lang_menu(path.name, lang, base, done))
+            text = (text.replace("{{lang-menu}}", lang_menu(name, lang, base, done))
                         .replace("{{title}}", html.escape(fields["title"]))
                         .replace("{{description}}", html.escape(fields["description"], quote=True))
                         .replace("{{robots}}", robots if own else '<meta name="robots" content="noindex">\n')
                         .replace("{{alternates}}", alternates)
                         .replace("{{lang}}", lang if own else "en")
-                        .replace("{{base}}", base)
+                        .replace("{{base}}", up + base)
                         .replace("{{licence}}", licence)
                         .replace("{{preview-note}}", note)
                         .replace("{{untranslated}}", untranslated)
@@ -238,7 +368,25 @@ def build(out, docs, gallery, preview):
             text = re.sub(r"\{\{t:([^}]*)\}\}", lambda m: html.escape(t(m.group(1)), quote=True), text)
             if lang != "en":
                 text = localize_links(text)
-            (folder / path.name).write_text(text, encoding="utf-8", newline="\n")
+            if up:
+                text = deeper_links(text)
+            (folder / name).write_text(text, encoding="utf-8", newline="\n")
+
+        for path in pages:
+            own = lang == "en" or path.name in translated[lang]
+            source = path if lang == "en" or not own else SRC / "i18n" / lang / path.name
+            fields, body = page_parts(source)
+            body = (body.replace("{{apps-rail}}", apps_rail(apps_in(apps, lang) if own else apps, t))
+                        .replace("{{apps-list}}", apps_list(apps_in(apps, lang) if own else apps, t))
+                        .replace("{{news-list}}", news_list(posts, lang if own else "en", t))
+                        .replace("{{contact}}", contact_line(config, preview)))
+            done = ["en"] + [c for c, _ in LANGS[1:] if path.name in translated[c]]
+            emit(path.name, fields, body, own, done)
+        for post in posts:
+            fields, body = news_page(post, lang, t)
+            emit("news/%s.html" % post["slug"], fields, body, lang in post, [c for c, _ in LANGS if c in post])
+        for name, target in MOVED.items():
+            (folder / name).write_text(moved_page("../" * name.count("/") + target), encoding="utf-8", newline="\n")
     for name in ("site.css", "site.js", "favicon.svg"):
         shutil.copyfile(SRC / name, out / name)
     shutil.copytree(SRC / "img", out / "img")
@@ -294,7 +442,7 @@ class Scan(HTMLParser):
 
 def check(out, docs, gallery):
     problems, scans = [], {}
-    pages = sorted(out.glob("*.html")) + sorted(p for code, _ in LANGS[1:] for p in (out / code).glob("*.html"))
+    pages = sorted(p for code, _ in LANGS for d in ("*.html", "news/*.html") for p in (out if code == "en" else out / code).glob(d))
     for p in pages:
         s = Scan()
         text = p.read_text(encoding="utf-8")
