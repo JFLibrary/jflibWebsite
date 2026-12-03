@@ -1,20 +1,23 @@
 {
   "JFNetworker": {
-    "text": "Un simulatore e laboratorio di rete con editor della topologia, console dei dispositivi e una modalità di simulazione passo passo.",
-    "alt": "JFNetworker con una rete di campus formata da uno switch, un router, un server e quattro PC su una griglia."
+    "text": "Un simulatore e laboratorio di rete: costruisci reti, configura ogni dispositivo nella sua console e segui ogni pacchetto. Con un’accademia e un laboratorio per i sistemi distribuiti.",
+    "alt": "JFNetworker con una rete di campus formata da uno switch, un router, un server e quattro PC su una griglia.",
+    "note": "Disponibile per Windows, Linux e macOS."
   },
-  "BackupCraft": {
-    "text": "Una suite di backup con backup deduplicati, cifrati e firmati, pianificazioni e ruoli, e con server e agenti propri.",
-    "alt": "L’elenco dei job di backup di BackupCraft con badge di stato e un riquadro di navigazione, con dati demo."
+  "JFPainter": {
+    "text": "Un editor di immagini con livelli, pennelli, effetti, molti formati di immagine e plugin. Sul desktop, nel browser e, in via sperimentale, su Android.",
+    "alt": "JFPainter con il disegno di esempio di JFLib aperto.",
+    "note": "In sviluppo."
+  },
+  "JFBackup": {
+    "text": "Una suite di backup con server e agenti propri: backup deduplicati, cifrati e firmati, pianificazioni, replica e ripristino.",
+    "alt": "JFBackup, nella barra del titolo ancora BackupCraft: un elenco di job di backup con badge di stato e un riquadro di navigazione, con dati demo.",
+    "note": "In sviluppo."
   },
   "jfWord": {
     "text": "Un word processor con ribbon, visualizzazione a pagina, stili di testo, tabelle, riferimenti e supporto DOCX.",
     "note": "In sviluppo attivo.",
     "alt": "jfWord con il suo ribbon, un riquadro di navigazione e un documento."
-  },
-  "JFPainter": {
-    "text": "Un editor di immagini con livelli, cronologia, effetti, molti formati di immagine e plugin nativi.",
-    "alt": "JFPainter con il disegno di esempio di JFLib aperto."
   },
   "Kritzel": {
     "text": "Un’app di disegno con pennelli, forme, testo, selezioni e livelli.",

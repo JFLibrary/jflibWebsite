@@ -173,6 +173,7 @@ code,pre,.flag,.status span,.gif,.tag,.tiles span,.bars b,.bars .t,.foot .draft,
 .b-ink{background:var(--band-ink);color:var(--on-ink)}.b-ink .prose,.b-ink .soft{color:var(--soft-ink)}
 .s-surface{background:var(--surface)}
 .head{display:grid;gap:18px;margin-bottom:clamp(30px,4vw,52px)}
+.band .head .prose a{color:inherit}
 .head .prose{font-size:clamp(1.0625rem,1.4vw,1.1875rem)}
 .shot{display:block;width:100%;border-radius:8px;box-shadow:var(--shadow)}
 .gif{position:absolute;z-index:4;top:10px;right:10px;padding:3px 8px;color:#FFFFFF;background:#12131A;border-radius:3px;font:600 .6875rem/1.4 var(--mono)}
@@ -423,6 +424,8 @@ code,pre,.flag,.status span,.gif,.tag,.tiles span,.bars b,.bars .t,.foot .draft,
 .ap p{margin-top:12px;color:var(--muted)}
 .ap .platforms{margin-top:14px;color:var(--ink)}
 .ap .platforms span{font-size:.8125rem}
+.ap .btn{margin-top:18px}
+.app .btn{margin-top:12px}
 .ap .soon-btn{display:inline-block;margin-top:18px;padding:.6em 1em;color:var(--muted);border:2px dashed var(--line);font:600 .8125rem/1.3 var(--mono)}
 @media (max-width:860px){.ap{grid-template-columns:minmax(0,1fr)}.ap.flip .ap-pic{order:0}}
 .ch.wide .ch-grid{grid-template-columns:minmax(0,1fr)}

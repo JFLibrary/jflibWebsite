@@ -1,20 +1,23 @@
 {
   "JFNetworker": {
-    "text": "Un simulateur et laboratoire réseau avec un éditeur de topologie, des consoles d’appareils et un mode de simulation pas à pas.",
-    "alt": "JFNetworker avec un réseau de campus composé d’un commutateur, d’un routeur, d’un serveur et de quatre PC sur une grille."
+    "text": "Un simulateur et laboratoire réseau : construisez des réseaux, configurez chaque appareil dans sa console et suivez chaque paquet. Avec une académie et un laboratoire pour les systèmes distribués.",
+    "alt": "JFNetworker avec un réseau de campus composé d’un commutateur, d’un routeur, d’un serveur et de quatre PC sur une grille.",
+    "note": "Disponible pour Windows, Linux et macOS."
   },
-  "BackupCraft": {
-    "text": "Une suite de sauvegarde avec des sauvegardes dédupliquées, chiffrées et signées, des planifications et des rôles, et ses propres serveur et agents.",
-    "alt": "La liste des tâches de sauvegarde de BackupCraft avec des badges d’état et un volet de navigation, avec des données de démonstration."
+  "JFPainter": {
+    "text": "Un éditeur d’images avec calques, pinceaux, effets, de nombreux formats d’image et des plugins. Sur ordinateur, dans le navigateur et, à titre expérimental, sur Android.",
+    "alt": "JFPainter avec le dessin d’exemple de JFLib ouvert.",
+    "note": "En développement."
+  },
+  "JFBackup": {
+    "text": "Une suite de sauvegarde avec ses propres serveur et agents : sauvegardes dédupliquées, chiffrées et signées, planifications, réplication et restauration.",
+    "alt": "JFBackup, encore nommé BackupCraft dans sa barre de titre : une liste de tâches de sauvegarde avec des badges d’état et un volet de navigation, avec des données de démonstration.",
+    "note": "En développement."
   },
   "jfWord": {
     "text": "Un traitement de texte avec ruban, affichage en mode page, styles de texte, tableaux, références et prise en charge du DOCX.",
     "note": "En développement actif.",
     "alt": "jfWord avec son ruban, un volet de navigation et un document."
-  },
-  "JFPainter": {
-    "text": "Un éditeur d’images avec calques, historique, effets, de nombreux formats d’image et des plugins natifs.",
-    "alt": "JFPainter avec le dessin d’exemple de JFLib ouvert."
   },
   "Kritzel": {
     "text": "Une application de dessin avec pinceaux, formes, texte, sélections et calques.",

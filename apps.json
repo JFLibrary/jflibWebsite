@@ -1,19 +1,30 @@
 [
   {
     "name": "JFNetworker",
-    "text": "A network simulator and lab with a topology editor, device consoles and a step-by-step simulation mode.",
+    "text": "A network simulator and lab: build networks, set up every device in its console and follow every packet. With an academy and a lab for distributed systems.",
+    "note": "Available for Windows, Linux and macOS.",
     "image": "jfnetworker.png", "width": 1400, "height": 880,
     "alt": "JFNetworker with a campus network of a switch, a router, a server and four PCs on a grid.",
-    "platforms": ["Windows", "Linux"],
-    "link": null
+    "platforms": ["Windows", "Linux", "macOS"],
+    "link": "https://networker.jfreund.org/"
   },
   {
-    "name": "BackupCraft",
-    "text": "A backup suite with deduplicated, encrypted, signed backups, schedules and roles, and its own server and agents.",
+    "name": "JFPainter",
+    "text": "An image editor with layers, brushes, effects, many image formats and plugins. On the desktop, in the browser and, as an experiment, on Android.",
+    "note": "In development.",
+    "image": "paintcraft.png", "width": 1280, "height": 800,
+    "alt": "JFPainter with the JFLib sample drawing open.",
+    "platforms": ["Windows", "Linux", "Web", "Android"],
+    "link": "https://painter.jfreund.org/"
+  },
+  {
+    "name": "JFBackup",
+    "text": "A backup suite with its own server and agents: deduplicated, encrypted and signed backups, schedules, replication and restore.",
+    "note": "In development.",
     "image": "backupcraft-dark.png", "width": 1280, "height": 800,
-    "alt": "BackupCraft's list of backup jobs with status badges and a navigation pane, with demo data.",
+    "alt": "JFBackup, still named BackupCraft in its title bar: a list of backup jobs with status badges and a navigation pane, with demo data.",
     "platforms": ["Windows", "Linux"],
-    "link": null
+    "link": "https://backup.jfreund.org/"
   },
   {
     "name": "jfWord",
@@ -21,15 +32,7 @@
     "note": "Under active development.",
     "image": "jfword-dark.png", "width": 1424, "height": 884,
     "alt": "jfWord with its ribbon, a navigation pane and a document.",
-    "platforms": ["Windows", "Linux", "Web", "Android"],
-    "link": null
-  },
-  {
-    "name": "JFPainter",
-    "text": "An image editor with layers, history, effects, many image formats and native plugins.",
-    "image": "paintcraft.png", "width": 1280, "height": 800,
-    "alt": "JFPainter with the JFLib sample drawing open.",
-    "platforms": ["Windows", "Linux", "Web"],
+    "platforms": ["Windows", "Linux", "macOS", "Web", "Android"],
     "link": null
   },
   {

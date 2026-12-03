@@ -1,20 +1,26 @@
 {
   "JFNetworker": {
-    "text": "Ein Netzwerksimulator und Labor mit Topologie-Editor, Gerätekonsolen und einem Simulationsmodus in Einzelschritten.",
-    "alt": "JFNetworker mit einem Campusnetz aus einem Switch, einem Router, einem Server und vier PCs auf einem Raster."
+    "text": "Ein Netzwerksimulator und Labor: Netze aufbauen, jedes Gerät in seiner Konsole einrichten und jedes Paket verfolgen. Mit Akademie und einem Labor für verteilte Systeme.",
+    "alt": "JFNetworker mit einem Campusnetz aus einem Switch, einem Router, einem Server und vier PCs auf einem Raster.",
+    "note": "Verfügbar für Windows, Linux und macOS.",
+    "link": "https://networker.jfreund.org/de"
   },
-  "BackupCraft": {
-    "text": "Eine Backup-Suite mit deduplizierten, verschlüsselten und signierten Backups, Zeitplänen und Rollen sowie eigenem Server und eigenen Agenten.",
-    "alt": "Die Liste der Backup-Jobs in BackupCraft mit Status-Badges und Navigationsbereich, mit Demodaten."
+  "JFPainter": {
+    "text": "Eine Bildbearbeitung mit Ebenen, Pinseln, Effekten, vielen Bildformaten und Plugins. Auf dem Desktop, im Browser und, noch als Experiment, auf Android.",
+    "alt": "JFPainter mit der geöffneten JFLib-Beispielzeichnung.",
+    "note": "In Entwicklung.",
+    "link": "https://painter.jfreund.org/de"
+  },
+  "JFBackup": {
+    "text": "Eine Backup-Suite mit eigenem Server und eigenen Agenten: deduplizierte, verschlüsselte und signierte Backups, Zeitpläne, Replikation und Wiederherstellung.",
+    "alt": "JFBackup, in der Titelleiste noch BackupCraft genannt: eine Liste von Backup-Jobs mit Status-Badges und Navigationsbereich, mit Demodaten.",
+    "note": "In Entwicklung.",
+    "link": "https://backup.jfreund.org/de"
   },
   "jfWord": {
     "text": "Eine Textverarbeitung mit Menüband, Seitenansicht, Formatvorlagen, Tabellen, Referenzen und DOCX-Unterstützung.",
     "alt": "jfWord mit Menüband, Navigationsbereich und einem Dokument.",
     "note": "In aktiver Entwicklung."
-  },
-  "JFPainter": {
-    "text": "Eine Bildbearbeitung mit Ebenen, Verlauf, Effekten, vielen Bildformaten und nativen Plugins.",
-    "alt": "JFPainter mit der geöffneten JFLib-Beispielzeichnung."
   },
   "Kritzel": {
     "text": "Eine Zeichen-App mit Pinseln, Formen, Text, Auswahlen und Ebenen.",
