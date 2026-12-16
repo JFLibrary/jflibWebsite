@@ -41,7 +41,7 @@
     "image": "kritzel-winui.png", "width": 1280, "height": 800,
     "alt": "Kritzel with the JFLib sample drawing.",
     "platforms": ["Windows", "Linux", "Web"],
-    "link": null
+    "link": "https://github.com/JFLibrary/Kritzel"
   },
   {
     "name": "Build Manager",

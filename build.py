@@ -66,7 +66,9 @@ def page_parts(path):
 
 def app_action(app, t):
     if app.get("link"):
-        return '<a class="btn" href="%s">%s</a>' % (html.escape(app["link"], quote=True), html.escape(t("Product page")))
+        # an app without a page of its own links to its repository
+        label = "On GitHub" if app["link"].startswith("https://github.com/") else "Product page"
+        return '<a class="btn" href="%s">%s</a>' % (html.escape(app["link"], quote=True), html.escape(t(label)))
     return None
 
 

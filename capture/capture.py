@@ -8,11 +8,15 @@ The JFLib checkout should be at the commit in jflib.lock, with these builds in i
 
     python build_rs.py all --target win
     python build_rs.py app gallery --target win --style winui,classic,macos,kde,jfoffice,backupcraft
-    python build_rs.py app Kritzel --target win --style classic --out build/kritzel-classic
     python build_rs.py new hello --title "Hello"      # with the click counter from JFLib's README as
     python build_rs.py app hello --target win         # its src/main.rs, for the start page's example
 
-Kritzel, jfWord and the Build Manager have no English texts yet, so their pictures are not here.
+Kritzel has a repository of its own; its pictures come from a checkout beside JFLib's:
+
+    cargo build                                                             # in ../Kritzel
+    JFLIB_STYLE=classic CARGO_TARGET_DIR=target/classic cargo build
+
+jfWord and the Build Manager have no English texts yet, so their pictures are not here.
 Windows only, because the pictures should all look the same, and the GIFs need ffmpeg. Every
 picture is a script (see "The script language" in JFLib's docs/GUIDE.md) run headless: the app draws
 into memory on a virtual clock, so a run gives the same picture every time.
@@ -39,7 +43,7 @@ class Shot:
     def __init__(self, name, exe, size, lines=(), args=(), theme="light", scale=100, crop=None, env=None, window=None, script=None):
         self.name, self.exe, self.size, self.lines, self.args = name, exe, size, list(lines), list(args)
         self.theme, self.scale, self.crop, self.env, self.window = theme, scale, crop, env or {}, window
-        self.script = script        # a script from the JFLib checkout to run first, without its own shots
+        self.script = script        # a script to run first, without its own shots (from the JFLib checkout)
 
 
 class Reel:
@@ -129,8 +133,8 @@ SHOTS = [
     Shot("gallery-rtl", gallery("winui"), "1000x700", args=["--lang", "ar"], env={"jfgui_FONT_FALLBACK": "1"}),
     Shot("pocket", "win/androidGallery", "390x844", scale=200),
     Shot("paintcraft", "win/PaintCraft", "1280x800", args=[str(SAMPLE)], theme="dark"),
-    Shot("kritzel-winui", "win/Kritzel", "1280x800", script="apps/Kritzel/tests/readme.uis"),
-    Shot("kritzel-classic", "kritzel-classic/win/Kritzel", "1280x800", script="apps/Kritzel/tests/readme.uis"),
+    Shot("kritzel-winui", "../../Kritzel/target/debug/Kritzel", "1280x800", script="../Kritzel/tests/readme.uis"),
+    Shot("kritzel-classic", "../../Kritzel/target/classic/debug/Kritzel", "1280x800", script="../Kritzel/tests/readme.uis"),
     Shot("backupcraft-dark", "win/BackupCraft", "1280x800", args=["--fixture", "--page", "jobs"], theme="dark", lines=["wait 50"]),
     Shot("jfnetworker", "win/JFNetworker", "1400x880", args=["--open", LAB], theme="dark", lines=["wait 300"]),
     Shot("feature-charts", "win/datagallery", "1440x960"),

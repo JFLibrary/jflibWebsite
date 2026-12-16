@@ -17,7 +17,7 @@ python build.py --check     # the pages alone -> _site/
 | `news/` | The News page: a file `0.2.2.md` per post, with the fields `title`, `date`, `summary` and, when wanted, `tag`, a line `---`, then Markdown (headings, lists, links, code, pictures from `src/img/`). `news/LANG/` holds translations; a post without one is shown in English with a note |
 | `src/site.css`, `src/site.js` | Look and behaviour, no libraries |
 | `src/img/`, `src/fonts/` | Screenshots, and the fonts with their licences |
-| `apps.json` | Name, text, picture and product page link of every app, used by the start page and the Apps page |
+| `apps.json` | Name, text, picture and link (product page or repository) of every app, used by the start page and the Apps page |
 | `site.json` | The contact address on the legal pages |
 | `jflib.lock` | The JFLib commit that docs and gallery are built from |
 | `build.py` | Puts it together into `_site/`; `--check` checks links, anchors, images and HTML |
