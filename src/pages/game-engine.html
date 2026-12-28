@@ -1,0 +1,169 @@
+title: Game engine
+description: The game engine of the JFLib project: renderer, physics, animation, netcode and large worlds in Rust, grown on two test games. In development, with a roadmap.
+---
+<section class="page-hero">
+  <div class="wrap">
+    <span class="dev-badge">In development</span>
+    <h1>The game engine. <em>Built by building games.</em></h1>
+    <p class="lede">JFLib is growing a game engine: a renderer, physics, animation, netcode and large worlds, written in Rust from the ground up. Two test games show what works and what is still missing.</p>
+    <p class="dev-note">Everything on this page is in development. The API changes, and there is no download of the engine or its games yet. The source is public in the JFLib repository.</p>
+    <div class="cta">
+      <a class="btn primary" href="#roadmap">To the roadmap</a>
+      <a class="btn" href="https://github.com/JFLibrary/JFLib">Source on GitHub</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="what-title">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="what-title">What it is.</h2>
+      <p class="prose">A set of Rust crates on top of JFLib's own GPU layer. Like the rest of JFLib, they use no crates from other projects. A game takes what it needs: its server, for example, runs the same rules and physics without a window or a GPU.</p>
+    </div>
+    <div class="caps">
+      <div class="cap"><h3>Renderer</h3><p>Physically based materials, soft shadows, sky, fog, clouds you can fly through, water and smoke. On Vulkan, Metal and WebGPU.</p></div>
+      <div class="cap"><h3>Physics</h3><p>Collision, rigid bodies, joints, vehicles and a character controller. The same input gives the same bits on every platform.</p></div>
+      <div class="cap"><h3>Animation</h3><p>Skeletons, blending between movements and inverse kinematics for feet and hands. The skin is bent on the GPU.</p></div>
+      <div class="cap"><h3>Multiplayer</h3><p>The server decides, the client predicts. Rooms, bots and lag compensation, over UDP and in the browser over WebSocket.</p></div>
+      <div class="cap"><h3>Large worlds</h3><p>Terrain, plants and towns load in cells while you play. Positions stay exact far away from the origin.</p></div>
+      <div class="cap"><h3>Game core</h3><p>Entities, a fixed tick, keyboard, mouse and gamepads, spatial sound, dialogues, quests and saved games.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec band b-ink" aria-labelledby="games-title">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="games-title">Two games to learn from.</h2>
+      <p class="prose">Each game asks something new of the engine. “Game 1” and “Game 2” are working titles; their real names come later.</p>
+    </div>
+    <div class="eng-game">
+      <figure><img class="shot" src="img/engine-game1.jpg" width="1280" height="720" loading="lazy" alt="Game 1: a shipyard map in flat cartoon colours with outlines."></figure>
+      <div>
+        <h3>Game 1</h3>
+        <p class="prose">A fast multiplayer shooter in a cartoon look, for the browser and the desktop. Three maps, four weapons, teams, rounds and bots. It taught the engine its netcode, and technically it is finished.</p>
+        <p class="eng-fact">About 60 frames per second in a 1080p window on an Intel HD Graphics 610, on the map “Werft”, with the automatic settings (the 3D view at 75 % resolution).</p>
+      </div>
+    </div>
+    <div class="eng-game rev">
+      <figure><img class="shot" src="img/engine-town.jpg" width="1280" height="720" loading="lazy" alt="Game 2: the market square of the small town with half-timbered houses in the morning light."></figure>
+      <div>
+        <h3>Game 2</h3>
+        <p class="prose">Gerbersheim, an invented small town in the summer of 1912, in the third person. You take over your great-uncle's workshop, repair clocks, run errands and drive the tram, among townspeople and early cars. The first three chapters of the story are playable.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="field-title">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="field-title">The training area.</h2>
+      <p class="prose">A part of Game 2 that has nothing to do with the town: a present-day training area on a heath, where vehicles, aircraft, terrain and weather are put to the test.</p>
+    </div>
+    <div class="split">
+      <div>
+        <h3>A tank on parachutes</h3>
+        <p class="prose" style="margin-top:12px">Vehicles drive into the transport plane, are lashed down and leave it over the ramp in flight. The physics carries them all the way: the plane gets lighter, the load swings under its canopies and lands on a platform that gives way. Then you can drive off.</p>
+        <p class="prose" style="margin-top:12px">Dropped twice the same way, it lands in the same place twice.</p>
+      </div>
+      <figure><picture><source srcset="img/engine-airdrop-still.png" media="(prefers-reduced-motion: reduce)"><img class="shot" src="img/engine-airdrop.gif" width="800" height="450" loading="lazy" alt="A tank rolls out of the open ramp of a transport plane, its parachutes open, and it lands on the heath."></picture></figure>
+    </div>
+    <div class="eng-pics">
+      <figure><img class="shot" src="img/engine-heath.jpg" width="1280" height="720" loading="lazy" alt="Blooming heath with pines and birches."><figcaption><b>Heath and wood</b>Plants are placed by the GPU. 21,600 trees can fall, and the ground can be dug up.</figcaption></figure>
+      <figure><img class="shot" src="img/engine-vehicle.jpg" width="1280" height="720" loading="lazy" alt="A transport plane on the airfield."><figcaption><b>Vehicles and aircraft</b>More than a hundred, from the off-road car to the transport plane, all described in scripts.</figcaption></figure>
+      <figure><img class="shot" src="img/engine-country.jpg" width="1280" height="720" loading="lazy" alt="A generated country from the air, with fields, woods and a village under clouds."><figcaption><b>100 × 60 kilometres</b>A whole country from one number: rivers, towns, villages, roads and railways. Another number makes another country.</figcaption></figure>
+    </div>
+    <p class="eng-fact">Training area: 82 frames per second in a 1920 × 1080 window on a GeForce RTX 2070 SUPER with a 165 Hz display (25 December 2026).</p>
+  </div>
+</section>
+
+<section class="sec s-surface" aria-labelledby="model-title">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <h2 id="model-title">Models are written.</h2>
+        <p class="prose" style="margin-top:16px">Houses, vehicles and figures are not drawn by hand. They are described in <a href="jfscript.html">JFScript</a>, from basic shapes, rules and measurements. A tool builds the mesh, takes pictures from fixed cameras and checks that everything is closed, fits and has the right size. That suits people and AI alike.</p>
+        <p class="prose" style="margin-top:12px">Whole towns begin as a plan: in GameCAD, a small CAD program, you draw streets, squares and the river. Building plots follow from it, and the houses are built on them.</p>
+      </div>
+<pre class="panel"><span class="d">// table.jfs: a top on four legs</span>
+model.name(<span class="s">"Table"</span>)
+model.material(<span class="s">"oak"</span>, {color: <span class="s">"#b8864e"</span>, roughness: 0.7})
+<span class="k">let</span> h = params.get(<span class="s">"height"</span>, 0.75)
+<span class="k">let</span> leg = geom.cylinder(0.025, h - 0.04, 24).move(0.55, 0, 0.35)
+<span class="k">let</span> top = geom.box(1.2, 0.04, 0.8).move(0, h - 0.04, 0)
+<span class="k">let</span> legs = geom.merge(leg, leg.mirror(<span class="s">"x"</span>))
+model.add(top, <span class="s">"oak"</span>, <span class="s">"top"</span>)
+model.add(geom.merge(legs, legs.mirror(<span class="s">"z"</span>)), <span class="s">"oak"</span>, <span class="s">"legs"</span>)
+model.budget(1000)                 <span class="d">// at most 1000 triangles</span>
+model.expect_size(1.2, h, 0.8)     <span class="d">// these measures, to 1 mm</span></pre>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="roadmap" aria-labelledby="road-title">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="road-title">Roadmap.</h2>
+      <p class="prose">As of late December 2026. The order can change, and there are no dates.</p>
+    </div>
+    <div class="road">
+      <section class="road-step done" aria-labelledby="road-done">
+        <h3 id="road-done"><span class="mk y" aria-hidden="true"></span>Built</h3>
+        <ul>
+          <li><b>Game core</b>Entities, fixed tick, input with gamepads, spatial sound, loading in the background.</li>
+          <li><b>Physics</b>Collision, character controller, rigid bodies, joints and vehicles.</li>
+          <li><b>Netcode</b>Prediction, rooms and lag compensation, on the desktop and in the browser.</li>
+          <li><b>Game 1</b>Technically finished.</li>
+          <li><b>Modelling</b>Models in JFScript, town plans in GameCAD.</li>
+          <li><b>Animation</b>Skeletons, blending and skinning on the GPU.</li>
+          <li><b>Large worlds</b>Cells, terrain, plants and compressed textures.</li>
+          <li><b>Picture</b>Temporal anti-aliasing, HDR, ambient occlusion, soft shadows.</li>
+          <li><b>Air and water</b>Atmosphere, fog, clouds, smoke and rivers.</li>
+        </ul>
+      </section>
+      <section class="road-step now" aria-labelledby="road-now">
+        <h3 id="road-now"><span class="mk p" aria-hidden="true"></span>In progress</h3>
+        <ul>
+          <li><b>Game 2</b>The story up to the castle and the town festival.</li>
+          <li><b>The generated country</b>Playable, with details still being worked on.</li>
+          <li><b>Speed and memory</b>The cost should follow what you see, not what the world contains. Shared textures and smaller meshes come first.</li>
+        </ul>
+      </section>
+      <section class="road-step next" aria-labelledby="road-next">
+        <h3 id="road-next"><span class="mk s" aria-hidden="true"></span>Next</h3>
+        <ul>
+          <li><b>Evening in the town</b>Many lamps at once, dusk and fireworks.</li>
+          <li><b>Shadows with a memory</b>What stands still is drawn into the shadows only once.</li>
+          <li><b>Loading with a budget</b>When graphics memory runs short, things get coarser instead of stuttering.</li>
+          <li><b>Weaker devices</b>Measuring and tuning Game 2 on integrated graphics and on the Mac.</li>
+        </ul>
+      </section>
+      <section class="road-step later" aria-labelledby="road-later">
+        <h3 id="road-later"><span class="mk n" aria-hidden="true"></span>Later</h3>
+        <ul>
+          <li><b>Virtual geometry</b>Meshes in small clusters that the GPU selects by itself, for far denser models.</li>
+          <li><b>Global illumination</b>Light that bounces, and reflections.</li>
+          <li><b>Game 3</b>The first one with a very realistic look.</li>
+          <li><b>Game 2 in the browser</b>Once the town is finished on the desktop.</li>
+          <li><b>Editor</b>Scenes, scripts and preview in one program, made with JFLib's widgets.</li>
+          <li><b>A repository of its own</b>For the engine, its tools and the games. The renderer stays in JFLib.</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+</section>
+
+<section class="sec band b-indigo" aria-labelledby="follow-title">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="follow-title">Have a look inside.</h2>
+      <p class="prose">The first game crates have been part of JFLib since 0.2.2, and the source of both games is in the repository. The plan and the notes on each part are written in German.</p>
+      <div class="cta">
+        <a class="btn light" href="https://github.com/JFLibrary/JFLib/blob/main/docs/GAME.md">The engine's plan</a>
+        <a class="btn light" href="features.html#engine">The crates in JFLib</a>
+        <a class="btn light" href="https://discord.gg/cX3jUxVvTm">Follow it on Discord</a>
+      </div>
+    </div>
+  </div>
+</section>

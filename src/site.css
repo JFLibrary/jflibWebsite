@@ -597,6 +597,30 @@ html:has(.exs){scroll-behavior:auto} /* a link from the features goes straight t
 .exi:target h4{text-decoration:underline;text-decoration-color:var(--star);text-decoration-thickness:3px;text-underline-offset:4px}
 @media (max-width:860px){.exi{grid-template-columns:minmax(0,1fr)}}
 
+/* the game engine */
+.eng-game{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;margin-top:clamp(28px,4vw,52px)}
+.eng-game.rev{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}
+.eng-game.rev>figure{order:2}
+.eng-game .prose{margin-top:12px}
+.eng-game img{aspect-ratio:16/9;object-fit:cover}
+.eng-fact{max-width:70ch;margin-top:18px;padding-left:14px;border-left:3px solid var(--star);color:var(--muted);font-size:.9375rem;line-height:1.5}
+.band .eng-fact{color:var(--soft-ink)}
+.eng-pics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.4vw,32px);margin-top:clamp(32px,4vw,56px)}
+.eng-pics img{aspect-ratio:16/9;object-fit:cover}
+.eng-pics figcaption{margin-top:14px;color:var(--muted);font-size:.9688rem;line-height:1.45}
+.eng-pics b{display:block;color:var(--ink);font:800 1.1875rem/1.25 var(--display);margin-bottom:3px}
+.road{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:start}
+.road-step{padding:20px;border:1px solid var(--line);border-top:5px solid var(--muted);border-radius:10px;background:var(--surface)}
+.road-step.done,.road-step.now{border-top-color:var(--circle)}
+.road-step.next{border-top-color:var(--star)}
+.road-step h3{display:flex;align-items:center;gap:10px;font-size:1.5rem}
+.road-step ul{margin:14px 0 0;padding:0;list-style:none}
+.road-step li{padding-block:10px;border-top:1px solid var(--line);color:var(--muted);font-size:.9375rem;line-height:1.45}
+.road-step li b{display:block;color:var(--ink);font-size:1rem}
+@media (max-width:1000px){.road{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:800px){.eng-game,.eng-game.rev{grid-template-columns:minmax(0,1fr)}.eng-game.rev>figure{order:0}.eng-pics{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.road{grid-template-columns:minmax(0,1fr)}}
+
 /* languages */
 .lang{position:relative;flex:none}
 .lang summary{display:flex;align-items:center;gap:5px;height:36px;padding:0 9px;border-radius:4px;color:var(--ink);font:600 .8125rem/1 var(--mono);cursor:pointer;list-style:none}

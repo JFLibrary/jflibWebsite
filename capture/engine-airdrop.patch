@@ -1,0 +1,96 @@
+diff --git a/apps/game2/src/t_abwurf_bilder.rs b/apps/game2/src/t_abwurf_bilder.rs
+index 6e0080cb..9777e023 100644
+--- a/apps/game2/src/t_abwurf_bilder.rs
++++ b/apps/game2/src/t_abwurf_bilder.rs
+@@ -4,6 +4,7 @@
+ //               `cmd 28 N`)
+ //   bilder      the pictures without the window: the level ramp, the way out, the small canopy, the big ones as they open, the way down, the
+ //               landing, the cloth on the ground; what is left of each kind of transport (--nur wrack_a400m)
++//   film        a tank dropped as a row of pictures, for a GIF: --nur abwurf_film [--film-rate 12] [--film-proben 8] -> abwurf_film_000.png ..
+ 
+ use alloc::format;
+ use alloc::string::String;
+@@ -214,6 +215,10 @@ fn lauf(dir: &str, nur: &[String]) -> Result<u32, String> {
+             von(&mut f, &mut st, "2_haengen", l, Vec3::new(75.0, 5.0, -75.0), Vec3::new(0.0, 14.0, -10.0), 58.0)?;
+         }
+     }
++    // (only when asked for by its whole name: some 150 pictures)
++    if nur.iter().any(|n| n == "abwurf_film") {
++        film(&mut st, &mut f)?;
++    }
+     palette(&mut st, &mut f)?;
+     // ---- what is left of a transport, where it stands on the airfield: wrack_a400m, ..
+     for art in Art::ALLE.into_iter().filter(|a| a.laderaum().is_some() && a.jet().is_some()) {
+@@ -238,6 +243,72 @@ fn lauf(dir: &str, nur: &[String]) -> Result<u32, String> {
+     Ok(f.fehler)
+ }
+ 
++/// a Sherman out of the A400M, a picture every 60 / --film-rate ticks: aft over the ramp until its canopies stand, a cut, the last metres down and
++/// the canopies as they sink.  Each picture is the mean of --film-proben frames (the smoothing over time settles, as in Foto::von)
++fn film(st: &mut Studio, f: &mut Foto) -> Result<(), String> {
++    let zahl = |name: &str, sonst: u32| crate::arg(name).and_then(|x| x.parse::<u32>().ok()).unwrap_or(sonst).max(1);
++    let (jeder, proben) = ((60 / zahl("--film-rate", 12)).max(1), zahl("--film-proben", 8));
++    let weich = |x: f64| { let x = x.clamp(0.0, 1.0); x * x * (3.0 - 2.0 * x) };
++    let mitte = |a: Vec3, b: Vec3, t: f64| a + (b - a) * t;
++    let mut nr = 0u32;
++    let mut bild = |f: &mut Foto, st: &mut Studio, auge: Vec3, ziel: Vec3, fov: f64| -> Result<(), String> {
++        st.bild(zeit());
++        let alt = st.sz.bild.fov;
++        st.sz.bild.im_panzer = false;
++        st.sz.bild.ansicht = crate::bilder::ansicht(auge, ziel);
++        st.sz.bild.fov = fov * core::f64::consts::PI / 180.0;
++        let img = st.bild_lesen(proben)?;
++        f.fehler += u32::from(!crate::bilder::speichern(f.dir, &format!("abwurf_film_{nr:03}"), &img, f.w, f.h));
++        st.sz.bild.fov = alt;
++        nr += 1;
++        Ok(())
++    };
++    let (k, _) = hin(&mut st.s, &[Art::Sherman], 300.0)?;
++    if !auf(&mut st.s) {
++        return Err(String::from("die Rampe geht nicht auf"));
++    }
++    st.tick(&Eingabe { platz: Some(2), ..Eingabe::default() }, zeit())?;
++    // ---- out: beside the tail, then with the load, farther and farther off
++    for i in 0..60 * 15 {
++        let vor = halten(&st.s, reise(Art::A400M));
++        st.s.tick(&Eingabe { vor, feuer: i == 0, ..Eingabe::default() });
++        let (frei, last) = letzter(&st.s).map_or((0.0, None), |a| (a.frei, Some(a.lage.pos)));
++        if frei > 5.0 {
++            break;
++        }
++        if i % jeder != 0 {
++            continue;
++        }
++        let heck = st.s.gefecht.as_ref().map_or(Iso::IDENTITY, |g| g.panzer[k].lage(&st.s.sim)).transform_point(Vec3::new(0.0, 3.0, -13.0));
++        let (hin, weit) = (weich(frei / 1.2), weich(frei / 4.5));
++        let m = mitte(heck, last.unwrap_or(heck), hin);
++        bild(f, st, m + mitte(Vec3::new(25.0, -2.0, 15.0), Vec3::new(56.0, -2.0, 26.0), weit), m + mitte(Vec3::new(0.0, 1.0, 0.0), Vec3::new(0.0, 17.0, 6.0), weit), 60.0)?;
++    }
++    // ---- down: from a place on the ground
++    let boden = |s: &Spiel, p: Vec3| s.karte.as_ref().map_or(0.0, |k| k.gelaende.hoehe(p.x, p.z));
++    let g = st.s.karte.as_ref().map(|k| k.gelaende.clone()).ok_or("kein Gelände")?;
++    let l = bis(st, |a| a.phase != Phase::Faellt || a.lage.pos.y - g.hoehe(a.lage.pos.x, a.lage.pos.z) < 24.0)?;
++    let mut auge = l.pos + Vec3::new(30.0, 0.0, 30.0);
++    auge.y = boden(&st.s, auge) + 3.0;
++    for i in 0..60 * 20 {
++        let e = Eingabe { vor: halten(&st.s, reise(Art::A400M)), ..Eingabe::default() };
++        let Some((phase, t, p)) = letzter(&st.s).map(|a| (a.phase, a.zeit, a.lage.pos)) else { break };
++        if phase == Phase::Liegt && t > 4.0 {
++            break;
++        }
++        // (every tick drawn where it raises dust)
++        if phase == Phase::SetztAuf || phase == Phase::Liegt && t < 1.3 {
++            st.tick(&e, zeit())?;
++        } else {
++            st.s.tick(&e);
++        }
++        if i % jeder == 0 {
++            bild(f, st, auge, p + Vec3::new(0.0, 9.0, 0.0), 62.0)?;
++        }
++    }
++    Ok(())
++}
++
+ /// pallets out of the C-5: --nur abwurf_palette (its way down, the forklift at it), abwurf_c5 (the row), abwurf_tief (too low), abwurf_neben (the
+ /// three transports beside one another on their airfield)
+ fn palette(st: &mut Studio, f: &mut Foto) -> Result<(), String> {
