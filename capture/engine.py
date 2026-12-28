@@ -30,7 +30,7 @@ STILL = 0.42                # which of the GIF's pictures stands still for peopl
 
 # name on the page: program, its arguments ({out}: where to), the file it writes
 SHOTS = {
-    "engine-game1": ("game1", ["--map-pictures", "{out}"], "werft/bild_1.png"),
+    "engine-game1": ("game1", ["--map-pictures", "{out}"], "gassen/bild_2.png"),
     "engine-town": ("game2", ["--ansichten", "{out}", "--nur", "markt_west", "--res", "2560x1440"], "markt_west_morgen.png"),
     "engine-heath": ("game2", ["--munster-bilder", "{out}", "--nur", "02_heide_weit", "--res", "2560x1440"], "02_heide_weit.png"),
     "engine-vehicle": ("game2", ["--munster-bilder", "{out}", "--nur", "fahr_a400m", "--res", "2560x1440"], "fahr_a400m.png"),
