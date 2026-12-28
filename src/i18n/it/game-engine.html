@@ -1,0 +1,169 @@
+title: Motore di gioco
+description: Il motore di gioco del progetto JFLib: renderer, fisica, animazione, netcode e grandi mondi in Rust, cresciuto su due giochi di prova. In sviluppo, con una roadmap.
+---
+<section class="page-hero">
+  <div class="wrap">
+    <span class="dev-badge">In sviluppo</span>
+    <h1>Il motore di gioco. <em>Costruito con i giochi.</em></h1>
+    <p class="lede">In JFLib sta crescendo un motore di gioco: renderer, fisica, animazione, netcode e grandi mondi, scritti da zero in Rust. Due giochi di prova mostrano che cosa funziona e che cosa manca ancora.</p>
+    <p class="dev-note">Tutto ciò che vedi in questa pagina è in sviluppo. L’API cambia, e né il motore né i suoi giochi si possono ancora scaricare. Il codice sorgente è pubblico, nel repository di JFLib.</p>
+    <div class="cta">
+      <a class="btn primary" href="#roadmap">Vai alla roadmap</a>
+      <a class="btn" href="https://github.com/JFLibrary/JFLib">Codice su GitHub</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="what-title">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="what-title">Che cos’è.</h2>
+      <p class="prose">Un insieme di crate Rust sopra il livello GPU di JFLib. Come il resto di JFLib, non usano crate di altri progetti. Un gioco prende ciò che gli serve: il suo server, per esempio, calcola le stesse regole e la stessa fisica senza finestra e senza GPU.</p>
+    </div>
+    <div class="caps">
+      <div class="cap"><h3>Renderer</h3><p>Materiali fisicamente realistici, ombre morbide, cielo, nebbia, nuvole da attraversare in volo, acqua e fumo. Su Vulkan, Metal e WebGPU.</p></div>
+      <div class="cap"><h3>Fisica</h3><p>Collisioni, corpi rigidi, giunti, veicoli e un character controller. Lo stesso input dà gli stessi bit su ogni piattaforma.</p></div>
+      <div class="cap"><h3>Animazione</h3><p>Scheletri, transizioni tra i movimenti e cinematica inversa per piedi e mani. La pelle si piega sulla GPU.</p></div>
+      <div class="cap"><h3>Multigiocatore</h3><p>Il server decide, il client predice. Stanze, bot e compensazione della latenza, su UDP e nel browser su WebSocket.</p></div>
+      <div class="cap"><h3>Grandi mondi</h3><p>Terreno, piante e città si caricano a celle mentre giochi. Le posizioni restano esatte anche lontano dall’origine.</p></div>
+      <div class="cap"><h3>Nucleo di gioco</h3><p>Entità, un tick fisso, tastiera, mouse e gamepad, audio spaziale, dialoghi, missioni e salvataggi.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec band b-ink" aria-labelledby="games-title">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="games-title">Due giochi per imparare.</h2>
+      <p class="prose">Ogni gioco chiede al motore qualcosa di nuovo. «Gioco 1» e «Gioco 2» sono titoli provvisori; i nomi veri arriveranno più avanti.</p>
+    </div>
+    <div class="eng-game">
+      <figure><img class="shot" src="img/engine-game1.jpg" width="1280" height="720" loading="lazy" alt="Gioco 1: una piazzetta con una fontana, casse e una scala, in colori piatti da cartone animato."></figure>
+      <div>
+        <h3>Gioco 1</h3>
+        <p class="prose">Uno sparatutto multigiocatore veloce in stile cartone animato, per browser e desktop. Tre mappe, quattro armi, squadre, round e bot. Con lui è nato il netcode del motore; tecnicamente è finito.</p>
+        <p class="eng-fact">Circa 60 fotogrammi al secondo in una finestra 1080p su una Intel HD Graphics 610, sulla mappa «Werft», con le impostazioni automatiche (vista 3D al 75% della risoluzione).</p>
+      </div>
+    </div>
+    <div class="eng-game rev">
+      <figure><img class="shot" src="img/engine-town.jpg" width="1280" height="720" loading="lazy" alt="Gioco 2: la piazza del mercato della cittadina, con il municipio, una casa a graticcio e una fontana nella luce del mattino."></figure>
+      <div>
+        <h3>Gioco 2</h3>
+        <p class="prose">Gerbersheim, una cittadina inventata nell’estate del 1912, in terza persona. Prendi in mano la bottega del prozio, ripari orologi, fai commissioni e guidi il tram, tra passanti e prime automobili. I primi tre capitoli della storia sono giocabili.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="field-title">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="field-title">Il campo di addestramento.</h2>
+      <p class="prose">Una parte del Gioco 2 che non ha nulla a che fare con la città: un campo di addestramento di oggi nella brughiera, dove veicoli, aerei, terreno e meteo vengono messi alla prova.</p>
+    </div>
+    <div class="split">
+      <div>
+        <h3>Un carro armato con il paracadute</h3>
+        <p class="prose" style="margin-top:12px">I veicoli entrano nell’aereo da trasporto, vengono fissati e lo lasciano in volo dalla rampa. La fisica li accompagna per tutto il percorso: l’aereo si alleggerisce, il carico oscilla sotto i paracadute e atterra su una piattaforma che cede. Poi si può partire.</p>
+        <p class="prose" style="margin-top:12px">Lanciato due volte allo stesso modo, atterra due volte nello stesso punto.</p>
+      </div>
+      <figure><picture><source srcset="img/engine-airdrop-still.png" media="(prefers-reduced-motion: reduce)"><img class="shot" src="img/engine-airdrop.gif" width="640" height="360" loading="lazy" alt="Un carro armato esce dalla rampa aperta di un aereo da trasporto, i suoi paracadute si aprono e atterra nella brughiera."></picture></figure>
+    </div>
+    <div class="eng-pics">
+      <figure><img class="shot" src="img/engine-heath.jpg" width="1280" height="720" loading="lazy" alt="Brughiera in fiore con pini e betulle."><figcaption><b>Brughiera e bosco</b>Le piante sono disposte dalla GPU. 21.600 alberi possono cadere, e il terreno si può scavare.</figcaption></figure>
+      <figure><img class="shot" src="img/engine-vehicle.jpg" width="1280" height="720" loading="lazy" alt="Un aereo da trasporto nell’aeroporto, accanto a un fuoristrada."><figcaption><b>Veicoli e aerei</b>Più di cento, dal fuoristrada all’aereo da trasporto, tutti descritti in script.</figcaption></figure>
+      <figure><img class="shot" src="img/engine-country.jpg" width="1280" height="720" loading="lazy" alt="Un paese generato visto dall’alto, con una cittadina, un lago e campi fino alle montagne."><figcaption><b>100 × 60 chilometri</b>Un intero paese da un solo numero: fiumi, città, villaggi, strade e ferrovie. Un altro numero dà un altro paese.</figcaption></figure>
+    </div>
+    <p class="eng-fact">Campo di addestramento: 82 fotogrammi al secondo in una finestra di 1920 × 1080 su una GeForce RTX 2070 SUPER con uno schermo a 165 Hz (25 dicembre 2026).</p>
+  </div>
+</section>
+
+<section class="sec s-surface" aria-labelledby="model-title">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <h2 id="model-title">I modelli si scrivono.</h2>
+        <p class="prose" style="margin-top:16px">Case, veicoli e figure non sono disegnati a mano. Sono descritti in <a href="jfscript.html">JFScript</a>, con forme di base, regole e misure. Uno strumento costruisce la mesh, scatta immagini da telecamere fisse e controlla che tutto sia chiuso, combaci e abbia le dimensioni giuste. Va bene per le persone come per l’IA.</p>
+        <p class="prose" style="margin-top:12px">Intere città nascono da una pianta: in GameCAD, un piccolo programma CAD, si disegnano strade, piazze e il fiume. Ne derivano i lotti, e su di essi sorgono le case.</p>
+      </div>
+<pre class="panel"><span class="d">// table.jfs: un piano su quattro gambe</span>
+model.name(<span class="s">"Table"</span>)
+model.material(<span class="s">"oak"</span>, {color: <span class="s">"#b8864e"</span>, roughness: 0.7})
+<span class="k">let</span> h = params.get(<span class="s">"height"</span>, 0.75)
+<span class="k">let</span> leg = geom.cylinder(0.025, h - 0.04, 24).move(0.55, 0, 0.35)
+<span class="k">let</span> top = geom.box(1.2, 0.04, 0.8).move(0, h - 0.04, 0)
+<span class="k">let</span> legs = geom.merge(leg, leg.mirror(<span class="s">"x"</span>))
+model.add(top, <span class="s">"oak"</span>, <span class="s">"top"</span>)
+model.add(geom.merge(legs, legs.mirror(<span class="s">"z"</span>)), <span class="s">"oak"</span>, <span class="s">"legs"</span>)
+model.budget(1000)                 <span class="d">// al massimo 1000 triangoli</span>
+model.expect_size(1.2, h, 0.8)     <span class="d">// queste misure, a 1 mm</span></pre>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="roadmap" aria-labelledby="road-title">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="road-title">Roadmap.</h2>
+      <p class="prose">Situazione a fine dicembre 2026. L’ordine può cambiare, e non ci sono date.</p>
+    </div>
+    <div class="road">
+      <section class="road-step done" aria-labelledby="road-done">
+        <h3 id="road-done"><span class="mk y" aria-hidden="true"></span>Fatto</h3>
+        <ul>
+          <li><b>Nucleo di gioco</b>Entità, tick fisso, input con gamepad, audio spaziale, caricamento in background.</li>
+          <li><b>Fisica</b>Collisioni, character controller, corpi rigidi, giunti e veicoli.</li>
+          <li><b>Netcode</b>Predizione, stanze e compensazione della latenza, su desktop e nel browser.</li>
+          <li><b>Gioco 1</b>Tecnicamente finito.</li>
+          <li><b>Modellazione</b>Modelli in JFScript, piante di città in GameCAD.</li>
+          <li><b>Animazione</b>Scheletri, transizioni e skinning sulla GPU.</li>
+          <li><b>Grandi mondi</b>Celle, terreno, piante e texture compresse.</li>
+          <li><b>Immagine</b>Antialiasing temporale, HDR, occlusione ambientale, ombre morbide.</li>
+          <li><b>Aria e acqua</b>Atmosfera, nebbia, nuvole, fumo e fiumi.</li>
+        </ul>
+      </section>
+      <section class="road-step now" aria-labelledby="road-now">
+        <h3 id="road-now"><span class="mk p" aria-hidden="true"></span>In corso</h3>
+        <ul>
+          <li><b>Gioco 2</b>La storia fino al castello e alla festa cittadina.</li>
+          <li><b>Il paese generato</b>Giocabile, si lavora ancora ai dettagli.</li>
+          <li><b>Velocità e memoria</b>Il costo deve dipendere da ciò che si vede, non da ciò che il mondo contiene. Si comincia con texture condivise e mesh più piccole.</li>
+        </ul>
+      </section>
+      <section class="road-step next" aria-labelledby="road-next">
+        <h3 id="road-next"><span class="mk s" aria-hidden="true"></span>Prossimi passi</h3>
+        <ul>
+          <li><b>Sera in città</b>Molti lampioni insieme, crepuscolo e fuochi d’artificio.</li>
+          <li><b>Ombre con memoria</b>Ciò che sta fermo viene disegnato nelle ombre una volta sola.</li>
+          <li><b>Caricamento con budget</b>Quando la memoria grafica scarseggia, l’immagine diventa più grossolana invece di andare a scatti.</li>
+          <li><b>Dispositivi più deboli</b>Misurare e ottimizzare il Gioco 2 su grafica integrata e su Mac.</li>
+        </ul>
+      </section>
+      <section class="road-step later" aria-labelledby="road-later">
+        <h3 id="road-later"><span class="mk n" aria-hidden="true"></span>Più avanti</h3>
+        <ul>
+          <li><b>Geometria virtuale</b>Mesh in piccoli gruppi che la GPU sceglie da sé, per modelli molto più densi.</li>
+          <li><b>Illuminazione globale</b>Luce che rimbalza, e riflessi.</li>
+          <li><b>Gioco 3</b>Il primo dall’aspetto molto realistico.</li>
+          <li><b>Il Gioco 2 nel browser</b>Quando la città sarà finita su desktop.</li>
+          <li><b>Editor</b>Scene, script e anteprima in un solo programma, fatto con i widget di JFLib.</li>
+          <li><b>Un repository proprio</b>Per il motore, i suoi strumenti e i giochi. Il renderer resta in JFLib.</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+</section>
+
+<section class="sec band b-indigo" aria-labelledby="follow-title">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="follow-title">Dai un’occhiata.</h2>
+      <p class="prose">I primi crate per i giochi fanno parte di JFLib dalla 0.2.2, e il codice di entrambi i giochi è nel repository. Il piano e gli appunti su ogni parte sono scritti in tedesco.</p>
+      <div class="cta">
+        <a class="btn light" href="https://github.com/JFLibrary/JFLib/blob/main/docs/GAME.md">Il piano del motore</a>
+        <a class="btn light" href="features.html#engine">I crate in JFLib</a>
+        <a class="btn light" href="https://discord.gg/cX3jUxVvTm">Seguilo su Discord</a>
+      </div>
+    </div>
+  </div>
+</section>
