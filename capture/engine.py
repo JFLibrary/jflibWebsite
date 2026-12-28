@@ -24,8 +24,8 @@ PATCH = HERE / "engine-airdrop.patch"
 WIN = sys.platform == "win32"
 TARGET, EXE = ("win", ".exe") if WIN else ("linux", "")
 SIZE = (1280, 720)          # of the pictures on the page
-GIF_SIZE = (800, 450)
-RATE = 12                   # the GIF's pictures a second
+GIF_SIZE = (640, 360)
+RATE = 10                   # the GIF's pictures a second
 STILL = 0.42                # which of the GIF's pictures stands still for people who ask for reduced motion (0 the first, 1 the last)
 
 # name on the page: program, its arguments ({out}: where to), the file it writes
@@ -80,7 +80,7 @@ def take_shot(name, jflib, work):
 def take_film(jflib, work):
     out = work / FILM
     out.mkdir()
-    run([jflib / "build/release" / TARGET / f"game2{EXE}", "--munster-bilder", out.as_posix(), "--nur", "abwurf_film", "--film-rate", RATE, "--res", "1600x900"], jflib)
+    run([jflib / "build/release" / TARGET / f"game2{EXE}", "--munster-bilder", out.as_posix(), "--nur", "abwurf_film", "--film-rate", RATE, "--res", "1920x1080"], jflib)
     gif(out)
 
 
@@ -89,8 +89,10 @@ def gif(frames):
     if not n:
         raise RuntimeError("no pictures of the drop")
     size = "scale=%d:%d:flags=lanczos" % GIF_SIZE
+    # (a little smoothing over time: the grain of the ground would double the file)
+    calm = "hqdn3d=2:2:6:6,"
     ffmpeg("-framerate", RATE, "-i", frames / "abwurf_film_%03d.png", "-vf",
-           size + ",split[a][b];[a]palettegen=max_colors=128:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=5:diff_mode=rectangle", "-loop", 0, IMG / f"{FILM}.gif")
+           calm + size + ",split[a][b];[a]palettegen=max_colors=128:stats_mode=full[p];[b][p]paletteuse=dither=bayer:bayer_scale=5:diff_mode=rectangle", "-loop", 0, IMG / f"{FILM}.gif")
     ffmpeg("-i", frames / ("abwurf_film_%03d.png" % round(STILL * (n - 1))), "-vf", size, IMG / f"{FILM}-still.png")
     print(f"{FILM}: {n} pictures, {n / RATE:.1f} s")
     report(IMG / f"{FILM}.gif")
