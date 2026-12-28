@@ -31,9 +31,9 @@ STILL = 0.42                # which of the GIF's pictures stands still for peopl
 # name on the page: program, its arguments ({out}: where to), the file it writes
 SHOTS = {
     "engine-game1": ("game1", ["--map-pictures", "{out}"], "gassen/bild_2.png"),
-    "engine-town": ("game2", ["--ansichten", "{out}", "--nur", "markt_west", "--res", "2560x1440"], "markt_west_morgen.png"),
+    "engine-town": ("game2", ["--ansichten", "{out}", "--nur", "rathaus", "--res", "2560x1440"], "rathaus_morgen.png"),
     "engine-heath": ("game2", ["--munster-bilder", "{out}", "--nur", "02_heide_weit", "--res", "2560x1440"], "02_heide_weit.png"),
-    "engine-vehicle": ("game2", ["--munster-bilder", "{out}", "--nur", "fahr_a400m", "--res", "2560x1440"], "fahr_a400m.png"),
+    "engine-vehicle": ("game2", ["--munster-bilder", "{out}", "--nur", "fahr_a400m", "--res", "2560x1440"], "fahr_a400m_heck.png"),
     "engine-country": ("game2", ["--landstrich-bilder", "{out}", "--landstrich", "1912", "--nur", "luft_dorf", "--res", "2560x1440"], "luft_dorf.png"),
 }
 FILM = "engine-airdrop"
