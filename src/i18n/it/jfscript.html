@@ -5,8 +5,8 @@ description: JFScript, il linguaggio di scripting del progetto JFLib: bytecode, 
   <div class="wrap">
     <span class="dev-badge">In sviluppo</span>
     <h1>JFScript. <em>Script di cui fidarti.</em></h1>
-    <p class="lede">Un piccolo linguaggio di scripting per le app create con JFLib. Gli script vengono compilati in bytecode e girano in una sandbox con limiti rigidi. Danno lo stesso risultato fino all’ultimo bit su ogni macchina, e possono fermarsi in qualsiasi punto e riprendere più tardi. Oggi JFScript fa girare i server simulati di JFNetworker.</p>
-    <p class="dev-note">JFScript è ancora in sviluppo. Il linguaggio, la sua libreria e l’API Rust possono cambiare prima che venga rilasciato come progetto a sé.</p>
+    <p class="lede">Un piccolo linguaggio di scripting per le app create con JFLib. Gli script vengono compilati in bytecode e girano in una sandbox con limiti rigidi. Danno lo stesso risultato fino all’ultimo bit su ogni macchina, e possono fermarsi a metà e riprendere più tardi. Oggi JFScript fa girare i server simulati di JFNetworker e descrive i modelli, i veicoli e le mappe dei giochi di prova di JFLib.</p>
+    <p class="dev-note">JFScript è ancora in sviluppo. Il linguaggio, la sua libreria e l’API Rust possono ancora cambiare. Non è su crates.io: si prende dal suo repository su GitHub.</p>
   </div>
 </section>
 
@@ -16,7 +16,6 @@ description: JFScript, il linguaggio di scripting del progetto JFLib: bytecode, 
       <div>
         <h2 id="look-title">Familiare a prima vista.</h2>
         <p class="prose" style="margin-top:16px">Se hai scritto JavaScript, Lua o Python, sai leggere JFScript. Ha funzioni e closure, liste e mappe, <code>try</code> e <code>catch</code>, e moduli tramite <code>import</code>. Le mappe mantengono il loro ordine, gli interi restano interi e il testo conta caratteri, non byte.</p>
-        <p class="prose" style="margin-top:12px">I tipi sono facoltativi. Dove li scrivi, il controllo e l’editor trovano gli errori prima che lo script parta.</p>
         <p class="prose" style="margin-top:12px">Ogni script ha a disposizione una libreria standard: testo, liste, mappe, byte, matematica e JSON.</p>
       </div>
 <pre class="panel"><span class="d">// le parti di un percorso di richiesta</span>
@@ -40,15 +39,81 @@ print(<span class="s">"{:>4}|{:.2}"</span>.format(id, 0.5))    <span class="d">/
   </div>
 </section>
 
+<section class="sec s-surface" aria-labelledby="syntax-title">
+  <div class="wrap">
+    <div class="split rev">
+      <div>
+        <h2 id="syntax-title">Conciso dove serve.</h2>
+        <p class="prose" style="margin-top:16px">Valori predefiniti e argomenti con nome, <code>c ? a : b</code>, e pattern che scompongono liste e mappe: in <code>let</code>, nei cicli e nei parametri.</p>
+        <p class="prose" style="margin-top:12px">Una lista può nascere direttamente da un ciclo, e <code>{a, b}</code> è la forma breve di <code>{a: a, b: b}</code>. Il controllo conosce i nomi dei parametri e suggerisce quello giusto se ne sbagli uno.</p>
+      </div>
+<pre class="panel"><span class="d">// valori predefiniti</span>
+<span class="k">fn</span> box(w, h = w, d = 1) { <span class="k">return</span> w * h * d }
+print(box(2, d: 3))                   <span class="d">// 12</span>
+
+<span class="k">let</span> people = [{name: <span class="s">"Ada"</span>, age: 36},
+              {name: <span class="s">"Kim"</span>, age: 9}]
+
+<span class="d">// scomporre mappe</span>
+<span class="k">for</span> {name, age} <span class="k">in</span> people {
+  print(name, age >= 18 ? <span class="s">"adult"</span> : <span class="s">"child"</span>)
+}
+
+<span class="k">let</span> [first, ...rest] = [3, 4, 5]      <span class="d">// .. e liste</span>
+<span class="k">let</span> squares = [x * x <span class="k">for</span> x <span class="k">in</span> rest <span class="k">if</span> x > 4]
+print({first, squares})   <span class="d">// {first: 3, squares: [25]}</span></pre>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="types-title">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <h2 id="types-title">Tipi, quando li vuoi.</h2>
+        <p class="prose" style="margin-top:16px">I tipi si scrivono come in TypeScript: dopo un nome, su un parametro, su un risultato. Sono facoltativi e non cambiano nulla quando lo script gira. Il controllo e l’editor li usano per trovare gli errori prima.</p>
+        <p class="prose" style="margin-top:12px">Il controllo segue le tue condizioni. Sa che cosa restituisce la libreria e che cosa dichiara un modulo importato, e avvisa solo quando è certo.</p>
+      </div>
+<pre class="panel"><span class="k">fn</span> area(r: float, h?: float): float {
+  <span class="k">if</span> h == <span class="k">nil</span> { <span class="k">return</span> math.pi * r * r }
+  <span class="k">return</span> r * h                 <span class="d">// qui h è un float</span>
+}
+
+<span class="k">let</span> names: list&lt;str> = <span class="s">"Ada,Kim"</span>.split(<span class="s">","</span>)
+print(area(2, 3), names.len())     <span class="d">// 6 2</span>
+
+<span class="d">// avviso: area: r deve essere float, non str</span>
+area(<span class="s">"3"</span>)</pre>
+    </div>
+    <div class="split rev" style="margin-top:clamp(40px,5vw,64px)">
+      <div>
+        <h2>Aspettare senza bloccare.</h2>
+        <p class="prose" style="margin-top:16px">Una finestra per scegliere un file, un download, una pausa: l’app avvia il lavoro e dà allo script una promise. <code>await</code> ne aspetta il valore, e intanto l’app, i suoi eventi e gli altri script vanno avanti.</p>
+        <p class="prose" style="margin-top:12px">Non c’è <code>async</code>. Se una funzione aspetta, chi la chiama aspetta con lei. Il carburante si conta da capo dopo ogni attesa, quindi una macro lunga e piena di finestre di dialogo non viene interrotta.</p>
+      </div>
+<pre class="panel"><span class="k">fn</span> cook(dish, ms) {
+  <span class="k">await</span> timer.sleep(ms)        <span class="d">// tutto il resto va avanti</span>
+  <span class="k">return</span> <span class="s">"${dish}: ${now()} ms"</span>
+}
+
+timer.after(5, <span class="k">fn</span>() { print(<span class="s">"timer:"</span>, now(), <span class="s">"ms"</span>) })
+print(cook(<span class="s">"soup"</span>, 10))
+
+<span class="d">// timer: 5.0 ms</span>
+<span class="d">// soup: 10.0 ms</span></pre>
+    </div>
+  </div>
+</section>
+
 <section class="sec band b-ink" aria-labelledby="why-title">
   <div class="wrap">
     <div class="head"><h2 id="why-title">Cosa lo rende diverso.</h2></div>
     <div class="caps caps-ink">
-      <div class="cap"><h3>Deterministico</h3><p>Niente orologio, niente casualità, e una virgola mobile che arrotonda ovunque allo stesso modo. Uno script dà gli stessi bit su Windows, Linux, Android e nel browser.</p></div>
+      <div class="cap"><h3>Deterministico</h3><p>Niente orologio, niente casualità, e una virgola mobile che arrotonda ovunque allo stesso modo. Uno script dà gli stessi bit su Windows, Linux, macOS, Android e in WebAssembly.</p></div>
       <div class="cap"><h3>In sandbox</h3><p>Ogni istruzione costa carburante (fuel). Memoria, stack e profondità delle chiamate hanno limiti rigidi, così un ciclo infinito o una lista enorme fanno semplicemente terminare l’esecuzione.</p></div>
       <div class="cap"><h3>Interrompibile</h3><p>Esegui uno script in porzioni di qualsiasi dimensione e ottieni lo stesso risultato che in un colpo solo. Un’intera VM si può clonare nel mezzo di un’esecuzione.</p></div>
-      <div class="cap"><h3>Solo i tuoi nomi</h3><p>Uno script raggiunge solo le funzioni che l’host gli mette a disposizione. Passa al compilatore il tuo elenco di nomi, e un nome scritto male diventa un errore prima che lo script giri, con un suggerimento.</p></div>
-      <div class="cap"><h3>Matematica esatta</h3><p>Le funzioni matematiche sono fdlibm, identiche bit per bit su ogni macchina: errori sotto un ulp, ed esatte ovunque il risultato sia rappresentabile esattamente.</p></div>
+      <div class="cap"><h3>Solo i tuoi nomi</h3><p>Uno script raggiunge solo le funzioni e gli oggetti che l’host gli mette a disposizione. Passa al compilatore il tuo elenco di nomi, e un nome scritto male diventa un errore prima che lo script giri, con un suggerimento.</p></div>
+      <div class="cap"><h3>Matematica esatta</h3><p>Le funzioni matematiche sono fdlibm, con errori sotto un ulp. La virgola mobile la calcola l’hardware del processore: confrontata con un’implementazione a interi in 26 milioni di operazioni per piattaforma, non è cambiato un solo bit.</p></div>
       <div class="cap"><h3>Supporto per gli editor integrato</h3><p>Completamento, hover, firme, vai alla definizione, riferimenti, rinomina, folding, una struttura del codice e un formattatore, anche su codice scritto a metà.</p></div>
     </div>
   </div>
@@ -63,17 +128,86 @@ print(<span class="s">"{:>4}|{:.2}"</span>.format(id, 0.5))    <span class="d">/
         <p class="prose" style="margin-top:12px">JFNetworker trasforma il carburante in tempo di CPU simulato: uno script server in un laboratorio costa tempo come codice vero su una macchina vera.</p>
       </div>
 <pre class="panel"><span class="k">let</span> prog = script::compile_named(<span class="s">"server.jfs"</span>, src)?;
-<span class="k">let mut</span> vm = Vm::new(&amp;prog, Limits::default());
+<span class="k">let</span> <span class="k">mut</span> vm = Vm::new(&amp;prog, Limits::default());
 <span class="k">loop</span> {
-    <span class="k">match</span> vm.run(&amp;<span class="k">mut</span> host, 10_000) {   <span class="d">// carburante per porzione</span>
-        Status::Done(_) =&gt; <span class="k">break</span>,
-        Status::Yielded =&gt; <span class="k">continue</span>,
-        Status::Error(e) =&gt; { log(&amp;e.to_string()); <span class="k">break</span> }
+    <span class="d">// carburante per porzione</span>
+    <span class="k">match</span> vm.run(&amp;<span class="k">mut</span> host, 10_000) {
+        Status::Done(_) => <span class="k">break</span>,
+        Status::Error(e) => { log(&amp;e.to_string()); <span class="k">break</span> }
+        _ => <span class="k">continue</span>,   <span class="d">// la porzione è esaurita</span>
     }
 }
 <span class="k">let</span> req = vm.new_str(<span class="s">"GET /"</span>)?;
-vm.call(<span class="s">"on_request"</span>, &amp;[req])?;</pre>
+vm.call(<span class="s">"on_request"</span>, &amp;[req])?;   <span class="d">// poi di nuovo run()</span></pre>
     </div>
+  </div>
+</section>
+
+<section class="sec s-surface" aria-labelledby="objects-title">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <h2 id="objects-title">Gli oggetti della tua app, nello script.</h2>
+        <p class="prose" style="margin-top:16px">Dai agli script gli oggetti della tua app: forme, pagine, mesh, vettori. Hanno proprietà e metodi, e i tuoi tipi possono avere operatori, quindi <code>vec(1, 2, 3) * 2</code> funziona.</p>
+        <p class="prose" style="margin-top:12px">Gli eventi hanno ovunque una sola forma: <code>on</code> aggiunge una funzione, <code>off</code> la toglie. Ognuna gira come chiamata a sé, con il proprio carburante. Se una fallisce o dura troppo, le altre girano comunque.</p>
+      </div>
+<pre class="panel"><span class="k">let</span> mill = board.add(<span class="s">"rect"</span>, 40, 40, 140, 60, text: <span class="s">"Mill"</span>)
+<span class="k">let</span> lake = board.add(<span class="s">"ellipse"</span>, 60, 140, 180, 90, text: <span class="s">"Lake"</span>)
+
+<span class="d">// proprietà degli oggetti dell’app</span>
+lake.color = <span class="s">"#2a7fb8"</span>
+mill.x += 20
+
+<span class="d">// un evento dell’app</span>
+board.on(<span class="s">"selection_changed"</span>, <span class="k">fn</span>(s) {
+  <span class="k">if</span> s == <span class="k">nil</span> { <span class="k">return</span> }
+  s.move(10, 0)
+  print(<span class="s">"${s.text} is now at ${s.x}"</span>)
+})</pre>
+    </div>
+    <div class="split rev" style="margin-top:clamp(40px,5vw,64px)">
+      <div>
+        <h3>Descritti una volta, usati ovunque.</h3>
+        <p class="prose" style="margin-top:16px">Descrivi i tuoi oggetti in Rust, con firme come in TypeScript. Da questa descrizione nascono completamento, testi di hover e avvisi nell’editor, gli argomenti con nome per le tue funzioni e un riferimento degli oggetti della tua app.</p>
+        <p class="prose" style="margin-top:12px">I valori li fornisce la tua implementazione di <code>Host</code>: <code>get</code> e <code>set</code> per le proprietà, <code>method</code>, <code>op</code> per gli operatori e <code>listen</code> per gli eventi.</p>
+        <p class="more"><a href="https://github.com/JFLibrary/JFScript/blob/main/docs/HOST.md">Oggetti, eventi e promise nella documentazione (in inglese)</a></p>
+      </div>
+<pre class="panel"><span class="k">let</span> api = Api::new(<span class="s">"board"</span>)
+    .value(<span class="s">"board: board"</span>, <span class="s">"The open drawing."</span>)
+    .typ(Type::new(<span class="s">"board"</span>, <span class="s">"A board with shapes."</span>)
+        .event(<span class="s">"selection_changed: shape | nil"</span>,
+               <span class="s">"Another shape is selected."</span>))
+    .typ(Type::new(<span class="s">"shape"</span>, <span class="s">"A shape on the board."</span>)
+        .prop(<span class="s">"text: str"</span>, <span class="s">"The text in the shape."</span>)
+        .prop(<span class="s">"x: float"</span>, <span class="s">"Its left edge."</span>));
+
+<span class="d">// nel tuo impl Host</span>
+<span class="k">fn</span> get(&amp;<span class="k">mut</span> <span class="k">self</span>, cx: &amp;<span class="k">mut</span> Cx, o: Object, name: &amp;str)
+    -> Result&lt;Value, Fail> {
+    <span class="k">let</span> shape = &amp;<span class="k">self</span>.shapes[o.id <span class="k">as</span> usize];
+    <span class="k">match</span> name {
+        <span class="s">"text"</span> => cx.new_str(&amp;shape.text),
+        <span class="s">"x"</span> => Ok(Value::Float(shape.x)),
+        _ => Err(Fail::Unknown),
+    }
+}</pre>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="ide-title">
+  <div class="wrap">
+    <div class="head"><h2 id="ide-title">Un editor di script per la tua app.</h2><p class="prose">Il crate <code>jfscript-ide</code> porta gli strumenti per gli script in un’app creata con JFLib. I suoi testi e tutti i messaggi di JFScript sono in tedesco, inglese, spagnolo, italiano e francese.</p></div>
+    <figure class="big-shot"><img src="img/jfscript-ide.png" width="1440" height="660" loading="lazy" alt="Una tavola da disegno con due forme. Accanto, lo script è fermo a un punto di interruzione nella sua funzione di evento, con lo stack delle chiamate e le variabili a destra e la console sotto."><figcaption>L’app dimostrativa <code>idedemo</code> con lo script qui sopra, fermo nella sua funzione di evento. Nessun’altra app usa ancora <code>jfscript-ide</code>.</figcaption></figure>
+    <div class="caps">
+      <div class="cap"><h3>Editor e console</h3><p>Completamento e hover conoscono gli oggetti della tua app, e gli errori compaiono mentre scrivi. Nella console provi singole righe nell’app in esecuzione.</p></div>
+      <div class="cap"><h3>Debugger</h3><p>Punti di interruzione con condizioni, passi singoli, lo stack delle chiamate, le variabili ad albero ed espressioni da osservare. L’app resta utilizzabile mentre uno script è fermo.</p></div>
+      <div class="cap"><h3>Catalogo degli oggetti</h3><p>Tutto ciò che la tua app offre agli script, in un albero con campo di ricerca, dalla stessa descrizione.</p></div>
+      <div class="cap"><h3>Finestra degli script</h3><p>Elenca ogni script con il suo stato. Gli utenti mettono le funzioni nella barra degli strumenti o su una scorciatoia da tastiera.</p></div>
+      <div class="cap"><h3>Script nei documenti</h3><p>Sono disattivati finché l’utente non li consente. Anche allora possono lavorare solo con il loro documento; per un file o la rete devono chiedere.</p></div>
+      <div class="cap"><h3>Un budget per fotogramma</h3><p>Tutti gli script si dividono una quantità fissa di carburante per fotogramma. Un calcolo lungo si distribuisce su molti fotogrammi e la finestra continua a rispondere.</p></div>
+    </div>
+    <p class="more"><a href="https://github.com/JFLibrary/JFScript/blob/main/docs/IDE.md">Come funziona jfscript-ide (in inglese)</a></p>
   </div>
 </section>
 
@@ -83,7 +217,7 @@ vm.call(<span class="s">"on_request"</span>, &amp;[req])?;</pre>
       <div>
         <h2 id="jfs-title">Un runner per la riga di comando.</h2>
         <p class="prose" style="margin-top:16px"><code>jfs</code> esegue uno script come <code>python file.py</code> esegue un file Python. Controlla gli script senza eseguirli, esegue le funzioni <code>test_*</code> dei file di test, percorre il codice passo passo in un debugger da console e fa girare i timer su un orologio virtuale con un seed casuale fisso.</p>
-        <p class="prose" style="margin-top:12px">Uno script che usa solo la libreria standard, <code>print</code>, <code>log</code> e i timer gira allo stesso modo in <code>jfs</code> e in JFNetworker.</p>
+        <p class="prose" style="margin-top:12px">Uno script che usa solo la libreria standard, <code>print</code>, <code>log</code> e i timer gira allo stesso modo in <code>jfs</code> e in JFNetworker. I messaggi del runner sono in tedesco.</p>
       </div>
 <pre class="panel">jfs hello.jfs Anna Ben
 jfs -e <span class="s">"print([3, 1, 2].sort())"</span>
@@ -101,10 +235,6 @@ jfs --virtual-time --seed 7 sim.jfs</pre>
       <div>
         <h2 id="mod-title">Moduli senza magia.</h2>
         <p class="prose" style="margin-top:16px"><code>import</code> è una semplice funzione. Restituisce come mappa i nomi di primo livello di un altro file, tralasciando quelli privati che iniziano con un trattino basso. Ogni file gira una volta per VM, e le sue funzioni continuano a vedere le proprie variabili globali.</p>
-        <div class="cta" style="margin-top:22px">
-          <a class="btn primary" href="apps.html">JFNetworker nella pagina App</a>
-          <a class="btn" href="https://discord.gg/cX3jUxVvTm">Seguilo su Discord</a>
-        </div>
       </div>
 <pre class="panel"><span class="d">// lib/util.jfs</span>
 <span class="k">let</span> _calls = 0                 <span class="d">// privato</span>
@@ -114,6 +244,45 @@ jfs --virtual-time --seed 7 sim.jfs</pre>
 <span class="d">// main.jfs</span>
 <span class="k">let</span> util = import(<span class="s">"lib/util.jfs"</span>)
 print(util.shout(<span class="s">"hello"</span>), util.calls())   <span class="d">// HELLO! 1</span></pre>
+    </div>
+  </div>
+</section>
+
+<section class="sec s-surface" aria-labelledby="where-title">
+  <div class="wrap">
+    <div class="head"><h2 id="where-title">Dove gira oggi.</h2></div>
+    <div class="caps">
+      <div class="cap"><h3>JFNetworker</h3><p>I servizi sui server simulati sono script, e il carburante che consumano diventa tempo di CPU simulato.</p></div>
+      <div class="cap"><h3>I giochi di prova di JFLib</h3><p>Circa 1700 file <code>.jfs</code> nel repository di JFLib descrivono modelli, veicoli, mappe e un’intera città. Il programma <code>modeltool</code> ne costruisce le mesh.</p></div>
+      <div class="cap"><h3>GameCAD</h3><p>Il piccolo programma di JFLib per progettare mappe di gioco esporta la pianta di una città come modulo JFScript, e gli script della città la leggono con <code>import</code>.</p></div>
+    </div>
+    <div class="cta" style="margin-top:28px"><a class="btn" href="apps.html">JFNetworker nella pagina App</a></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="use-title">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <h2 id="use-title">Provalo o integralo.</h2>
+        <p class="prose" style="margin-top:16px">JFScript è open source, con licenza MIT o Apache-2.0. Un’app indica il repository come dipendenza git, e <code>Cargo.lock</code> conserva il commit esatto. Il crate è <code>no_std</code> e richiede solo due crate di JFLib.</p>
+        <p class="prose" style="margin-top:12px">Per provare il linguaggio basta il runner. Ti serve Rust 1.98 o successivo.</p>
+        <div class="cta" style="margin-top:22px">
+          <a class="btn primary" href="https://github.com/JFLibrary/JFScript">JFScript su GitHub</a>
+          <a class="btn" href="https://github.com/JFLibrary/JFScript/blob/main/docs/LANGUAGE.md">Guida al linguaggio (in inglese)</a>
+          <a class="btn" href="https://discord.gg/cX3jUxVvTm">Seguilo su Discord</a>
+        </div>
+      </div>
+      <div class="codes">
+<pre class="panel"><span class="d"># Cargo.toml</span>
+[dependencies.script]
+package = <span class="s">"jfscript"</span>
+git = <span class="s">"https://github.com/JFLibrary/JFScript"</span></pre>
+<pre class="panel"><span class="d"># il runner</span>
+git clone https://github.com/JFLibrary/JFScript
+cd JFScript
+cargo run -p jfs -- -e <span class="s">"print(1 + 2)"</span></pre>
+      </div>
     </div>
   </div>
 </section>

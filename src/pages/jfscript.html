@@ -5,8 +5,8 @@ description: JFScript, the scripting language of the JFLib project: bytecode, a 
   <div class="wrap">
     <span class="dev-badge">In development</span>
     <h1>JFScript. <em>Scripts you can trust.</em></h1>
-    <p class="lede">A small scripting language for apps built with JFLib. Scripts compile to bytecode and run in a sandbox with hard limits. They give the same result to the last bit on every machine, and they can pause anywhere and go on later. Today JFScript runs the simulated servers in JFNetworker.</p>
-    <p class="dev-note">JFScript is still in development. The language, its library and the Rust API can change before it is released on its own.</p>
+    <p class="lede">A small scripting language for apps built with JFLib. Scripts compile to bytecode and run in a sandbox with hard limits. They give the same result to the last bit on every machine, and they can pause in the middle and go on later. Today JFScript runs the simulated servers in JFNetworker and describes the models, vehicles and maps of JFLib’s test games.</p>
+    <p class="dev-note">JFScript is still in development. The language, its library and the Rust API can still change. It is not on crates.io; you take it from its repository on GitHub.</p>
   </div>
 </section>
 
@@ -16,7 +16,6 @@ description: JFScript, the scripting language of the JFLib project: bytecode, a 
       <div>
         <h2 id="look-title">Familiar at first sight.</h2>
         <p class="prose" style="margin-top:16px">If you have written JavaScript, Lua or Python, you can read JFScript. It has functions and closures, lists and maps, <code>try</code> and <code>catch</code>, and modules through <code>import</code>. Maps keep their order, integers stay integers, and text counts characters, not bytes.</p>
-        <p class="prose" style="margin-top:12px">Types are optional. Where you write them, the checker and the editor find mistakes before the script runs.</p>
         <p class="prose" style="margin-top:12px">A standard library comes with every script: text, lists, maps, bytes, math and JSON.</p>
       </div>
 <pre class="panel"><span class="d">// the parts of a request path</span>
@@ -40,15 +39,81 @@ print(<span class="s">"{:>4}|{:.2}"</span>.format(id, 0.5))    <span class="d">/
   </div>
 </section>
 
+<section class="sec s-surface" aria-labelledby="syntax-title">
+  <div class="wrap">
+    <div class="split rev">
+      <div>
+        <h2 id="syntax-title">Short where it helps.</h2>
+        <p class="prose" style="margin-top:16px">Default values and named arguments, <code>c ? a : b</code>, and patterns that take lists and maps apart: in <code>let</code>, in loops and in parameters.</p>
+        <p class="prose" style="margin-top:12px">A list can come straight from a loop, and <code>{a, b}</code> is short for <code>{a: a, b: b}</code>. The checker knows the names of the parameters and suggests the right one when you misspell it.</p>
+      </div>
+<pre class="panel"><span class="d">// default values</span>
+<span class="k">fn</span> box(w, h = w, d = 1) { <span class="k">return</span> w * h * d }
+print(box(2, d: 3))                   <span class="d">// 12</span>
+
+<span class="k">let</span> people = [{name: <span class="s">"Ada"</span>, age: 36},
+              {name: <span class="s">"Kim"</span>, age: 9}]
+
+<span class="d">// taking maps apart</span>
+<span class="k">for</span> {name, age} <span class="k">in</span> people {
+  print(name, age >= 18 ? <span class="s">"adult"</span> : <span class="s">"child"</span>)
+}
+
+<span class="k">let</span> [first, ...rest] = [3, 4, 5]      <span class="d">// .. and lists</span>
+<span class="k">let</span> squares = [x * x <span class="k">for</span> x <span class="k">in</span> rest <span class="k">if</span> x > 4]
+print({first, squares})   <span class="d">// {first: 3, squares: [25]}</span></pre>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="types-title">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <h2 id="types-title">Types when you want them.</h2>
+        <p class="prose" style="margin-top:16px">Write types the way TypeScript does: after a name, for a parameter, for a result. They are optional and change nothing when the script runs. The checker and the editor use them to find mistakes before that.</p>
+        <p class="prose" style="margin-top:12px">The checker follows your conditions. It knows what the library returns and what an imported module declares, and it warns only where it is certain.</p>
+      </div>
+<pre class="panel"><span class="k">fn</span> area(r: float, h?: float): float {
+  <span class="k">if</span> h == <span class="k">nil</span> { <span class="k">return</span> math.pi * r * r }
+  <span class="k">return</span> r * h                 <span class="d">// here h is a float</span>
+}
+
+<span class="k">let</span> names: list&lt;str> = <span class="s">"Ada,Kim"</span>.split(<span class="s">","</span>)
+print(area(2, 3), names.len())     <span class="d">// 6 2</span>
+
+<span class="d">// warning: area: r must be float, not str</span>
+area(<span class="s">"3"</span>)</pre>
+    </div>
+    <div class="split rev" style="margin-top:clamp(40px,5vw,64px)">
+      <div>
+        <h2>Waiting without blocking.</h2>
+        <p class="prose" style="margin-top:16px">A file dialog, a download, a pause: the app starts the work and gives the script a promise. <code>await</code> waits for its value, and meanwhile the app, its events and other scripts go on.</p>
+        <p class="prose" style="margin-top:12px">There is no <code>async</code>. A function that waits simply makes its callers wait too. Fuel is counted anew after each wait, so a long macro full of dialogs is not cut off.</p>
+      </div>
+<pre class="panel"><span class="k">fn</span> cook(dish, ms) {
+  <span class="k">await</span> timer.sleep(ms)        <span class="d">// everything else goes on</span>
+  <span class="k">return</span> <span class="s">"${dish}: ${now()} ms"</span>
+}
+
+timer.after(5, <span class="k">fn</span>() { print(<span class="s">"timer:"</span>, now(), <span class="s">"ms"</span>) })
+print(cook(<span class="s">"soup"</span>, 10))
+
+<span class="d">// timer: 5.0 ms</span>
+<span class="d">// soup: 10.0 ms</span></pre>
+    </div>
+  </div>
+</section>
+
 <section class="sec band b-ink" aria-labelledby="why-title">
   <div class="wrap">
     <div class="head"><h2 id="why-title">What makes it different.</h2></div>
     <div class="caps caps-ink">
-      <div class="cap"><h3>Deterministic</h3><p>No clock, no randomness, and floating point that rounds the same everywhere. A script gives the same bits on Windows, Linux, Android and in the browser.</p></div>
+      <div class="cap"><h3>Deterministic</h3><p>No clock, no randomness, and floating point that rounds the same everywhere. A script gives the same bits on Windows, Linux, macOS, Android and in WebAssembly.</p></div>
       <div class="cap"><h3>Sandboxed</h3><p>Every instruction costs fuel. Memory, stack and call depth have hard limits, so an endless loop or a huge list simply ends the run.</p></div>
       <div class="cap"><h3>Pausable</h3><p>Run a script in slices of any size and get the same result as in one go. A whole VM can be cloned in the middle of a run.</p></div>
-      <div class="cap"><h3>Your names only</h3><p>A script reaches only the functions the host gives it. Give the compiler your list of names, and a misspelt one is an error before the script runs, with a suggestion.</p></div>
-      <div class="cap"><h3>Exact math</h3><p>The math functions are fdlibm, bit for bit the same on every machine: errors below one ulp, and exact wherever the result can be represented exactly.</p></div>
+      <div class="cap"><h3>Your names only</h3><p>A script reaches only the functions and objects the host gives it. Give the compiler your list of names, and a misspelt one is an error before the script runs, with a suggestion.</p></div>
+      <div class="cap"><h3>Exact math</h3><p>The math functions are fdlibm, with errors below one ulp. Floats run on the processor’s own floating-point unit: compared with an integer implementation in 26 million operations per platform, not one bit differed.</p></div>
       <div class="cap"><h3>Editor support built in</h3><p>Completion, hover, signatures, go to definition, references, rename, folding, an outline and a formatter, also on half-typed code.</p></div>
     </div>
   </div>
@@ -63,17 +128,86 @@ print(<span class="s">"{:>4}|{:.2}"</span>.format(id, 0.5))    <span class="d">/
         <p class="prose" style="margin-top:12px">JFNetworker turns fuel into simulated CPU time: a server script in a lab costs time like real code on a real machine.</p>
       </div>
 <pre class="panel"><span class="k">let</span> prog = script::compile_named(<span class="s">"server.jfs"</span>, src)?;
-<span class="k">let mut</span> vm = Vm::new(&amp;prog, Limits::default());
+<span class="k">let</span> <span class="k">mut</span> vm = Vm::new(&amp;prog, Limits::default());
 <span class="k">loop</span> {
-    <span class="k">match</span> vm.run(&amp;<span class="k">mut</span> host, 10_000) {   <span class="d">// fuel per slice</span>
-        Status::Done(_) =&gt; <span class="k">break</span>,
-        Status::Yielded =&gt; <span class="k">continue</span>,
-        Status::Error(e) =&gt; { log(&amp;e.to_string()); <span class="k">break</span> }
+    <span class="d">// fuel per slice</span>
+    <span class="k">match</span> vm.run(&amp;<span class="k">mut</span> host, 10_000) {
+        Status::Done(_) => <span class="k">break</span>,
+        Status::Error(e) => { log(&amp;e.to_string()); <span class="k">break</span> }
+        _ => <span class="k">continue</span>,   <span class="d">// the slice is used up</span>
     }
 }
 <span class="k">let</span> req = vm.new_str(<span class="s">"GET /"</span>)?;
-vm.call(<span class="s">"on_request"</span>, &amp;[req])?;</pre>
+vm.call(<span class="s">"on_request"</span>, &amp;[req])?;   <span class="d">// then run() again</span></pre>
     </div>
+  </div>
+</section>
+
+<section class="sec s-surface" aria-labelledby="objects-title">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <h2 id="objects-title">Your app’s objects, in the script.</h2>
+        <p class="prose" style="margin-top:16px">Give scripts objects of your app: shapes, pages, meshes, vectors. They have properties and methods, and your own types can have operators, so <code>vec(1, 2, 3) * 2</code> works.</p>
+        <p class="prose" style="margin-top:12px">Events have one form everywhere: <code>on</code> adds a function, <code>off</code> removes it. Each listener runs as a call of its own with its own fuel. If one fails or runs too long, the others still run.</p>
+      </div>
+<pre class="panel"><span class="k">let</span> mill = board.add(<span class="s">"rect"</span>, 40, 40, 140, 60, text: <span class="s">"Mill"</span>)
+<span class="k">let</span> lake = board.add(<span class="s">"ellipse"</span>, 60, 140, 180, 90, text: <span class="s">"Lake"</span>)
+
+<span class="d">// properties of the app’s objects</span>
+lake.color = <span class="s">"#2a7fb8"</span>
+mill.x += 20
+
+<span class="d">// an event of the app</span>
+board.on(<span class="s">"selection_changed"</span>, <span class="k">fn</span>(s) {
+  <span class="k">if</span> s == <span class="k">nil</span> { <span class="k">return</span> }
+  s.move(10, 0)
+  print(<span class="s">"${s.text} is now at ${s.x}"</span>)
+})</pre>
+    </div>
+    <div class="split rev" style="margin-top:clamp(40px,5vw,64px)">
+      <div>
+        <h3>Described once, used everywhere.</h3>
+        <p class="prose" style="margin-top:16px">You describe your objects in Rust, with signatures like in TypeScript. From this description come completion, hover texts and warnings in the editor, named arguments for your functions, and a reference of your app’s objects.</p>
+        <p class="prose" style="margin-top:12px">The values themselves come from your implementation of <code>Host</code>: <code>get</code> and <code>set</code> for properties, <code>method</code>, <code>op</code> for operators and <code>listen</code> for events.</p>
+        <p class="more"><a href="https://github.com/JFLibrary/JFScript/blob/main/docs/HOST.md">Objects, events and promises in the docs</a></p>
+      </div>
+<pre class="panel"><span class="k">let</span> api = Api::new(<span class="s">"board"</span>)
+    .value(<span class="s">"board: board"</span>, <span class="s">"The open drawing."</span>)
+    .typ(Type::new(<span class="s">"board"</span>, <span class="s">"A board with shapes."</span>)
+        .event(<span class="s">"selection_changed: shape | nil"</span>,
+               <span class="s">"Another shape is selected."</span>))
+    .typ(Type::new(<span class="s">"shape"</span>, <span class="s">"A shape on the board."</span>)
+        .prop(<span class="s">"text: str"</span>, <span class="s">"The text in the shape."</span>)
+        .prop(<span class="s">"x: float"</span>, <span class="s">"Its left edge."</span>));
+
+<span class="d">// in your impl Host</span>
+<span class="k">fn</span> get(&amp;<span class="k">mut</span> <span class="k">self</span>, cx: &amp;<span class="k">mut</span> Cx, o: Object, name: &amp;str)
+    -> Result&lt;Value, Fail> {
+    <span class="k">let</span> shape = &amp;<span class="k">self</span>.shapes[o.id <span class="k">as</span> usize];
+    <span class="k">match</span> name {
+        <span class="s">"text"</span> => cx.new_str(&amp;shape.text),
+        <span class="s">"x"</span> => Ok(Value::Float(shape.x)),
+        _ => Err(Fail::Unknown),
+    }
+}</pre>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="ide-title">
+  <div class="wrap">
+    <div class="head"><h2 id="ide-title">A script editor for your app.</h2><p class="prose">The crate <code>jfscript-ide</code> brings the tools for scripts into an app built with JFLib. Its texts and all messages of JFScript come in German, English, Spanish, Italian and French.</p></div>
+    <figure class="big-shot"><img src="img/jfscript-ide.png" width="1440" height="660" loading="lazy" alt="A drawing board with two shapes. Beside it the script is paused at a breakpoint inside its event listener, with the call stack and the variables on the right and the console below."><figcaption>The demo app <code>idedemo</code> with the script from above, paused in its event listener. No other app uses <code>jfscript-ide</code> yet.</figcaption></figure>
+    <div class="caps">
+      <div class="cap"><h3>Editor and console</h3><p>Completion and hover know your app’s objects, and mistakes show while you type. In the console you try out single lines in the running app.</p></div>
+      <div class="cap"><h3>Debugger</h3><p>Breakpoints with conditions, single steps, the call stack, the variables as a tree and expressions to watch. The app stays usable while a script is paused.</p></div>
+      <div class="cap"><h3>Object catalogue</h3><p>Everything your app offers to scripts, as a tree with a search field, made from the same description.</p></div>
+      <div class="cap"><h3>Scripts window</h3><p>Lists every script with its state. Users put functions on the tool bar or on a keyboard shortcut.</p></div>
+      <div class="cap"><h3>Scripts in documents</h3><p>They are off until the user allows them. Even then they may only work with their document; for a file or the network they have to ask.</p></div>
+      <div class="cap"><h3>A budget per frame</h3><p>All scripts share a fixed amount of fuel per frame. A long computation is spread over many frames, and the window keeps responding.</p></div>
+    </div>
+    <p class="more"><a href="https://github.com/JFLibrary/JFScript/blob/main/docs/IDE.md">How jfscript-ide works</a></p>
   </div>
 </section>
 
@@ -83,7 +217,7 @@ vm.call(<span class="s">"on_request"</span>, &amp;[req])?;</pre>
       <div>
         <h2 id="jfs-title">A runner for the command line.</h2>
         <p class="prose" style="margin-top:16px"><code>jfs</code> runs a script the way <code>python file.py</code> runs a Python file. It checks scripts without running them, runs the <code>test_*</code> functions of test files, steps through code in a console debugger, and runs timers on a virtual clock with a fixed random seed.</p>
-        <p class="prose" style="margin-top:12px">A script that uses only the standard library, <code>print</code>, <code>log</code> and timers runs the same in <code>jfs</code> and in JFNetworker.</p>
+        <p class="prose" style="margin-top:12px">A script that uses only the standard library, <code>print</code>, <code>log</code> and timers runs the same in <code>jfs</code> and in JFNetworker. The runner’s messages are in German.</p>
       </div>
 <pre class="panel">jfs hello.jfs Anna Ben
 jfs -e <span class="s">"print([3, 1, 2].sort())"</span>
@@ -101,10 +235,6 @@ jfs --virtual-time --seed 7 sim.jfs</pre>
       <div>
         <h2 id="mod-title">Modules without magic.</h2>
         <p class="prose" style="margin-top:16px"><code>import</code> is a plain function. It returns the top-level names of another file as a map, leaving out the private ones that start with an underscore. Each file runs once per VM, and its functions keep seeing their own globals.</p>
-        <div class="cta" style="margin-top:22px">
-          <a class="btn primary" href="apps.html">JFNetworker on the Apps page</a>
-          <a class="btn" href="https://discord.gg/cX3jUxVvTm">Follow it on Discord</a>
-        </div>
       </div>
 <pre class="panel"><span class="d">// lib/util.jfs</span>
 <span class="k">let</span> _calls = 0                 <span class="d">// private</span>
@@ -114,6 +244,45 @@ jfs --virtual-time --seed 7 sim.jfs</pre>
 <span class="d">// main.jfs</span>
 <span class="k">let</span> util = import(<span class="s">"lib/util.jfs"</span>)
 print(util.shout(<span class="s">"hello"</span>), util.calls())   <span class="d">// HELLO! 1</span></pre>
+    </div>
+  </div>
+</section>
+
+<section class="sec s-surface" aria-labelledby="where-title">
+  <div class="wrap">
+    <div class="head"><h2 id="where-title">Where it runs today.</h2></div>
+    <div class="caps">
+      <div class="cap"><h3>JFNetworker</h3><p>The services on the simulated servers are scripts, and the fuel they use becomes simulated CPU time.</p></div>
+      <div class="cap"><h3>JFLib’s test games</h3><p>Around 1,700 <code>.jfs</code> files in JFLib’s repository describe models, vehicles, maps and a whole town. The program <code>modeltool</code> builds the meshes from them.</p></div>
+      <div class="cap"><h3>GameCAD</h3><p>JFLib’s small planning program for game maps exports a town plan as a JFScript module, and the scripts of the town read it with <code>import</code>.</p></div>
+    </div>
+    <div class="cta" style="margin-top:28px"><a class="btn" href="apps.html">JFNetworker on the Apps page</a></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="use-title">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <h2 id="use-title">Try it, or build it in.</h2>
+        <p class="prose" style="margin-top:16px">JFScript is open source under MIT or Apache-2.0. An app names the repository as a git dependency, and <code>Cargo.lock</code> keeps the exact commit. The crate is <code>no_std</code> and needs only two crates of JFLib.</p>
+        <p class="prose" style="margin-top:12px">To try the language, the runner is enough. You need Rust 1.98 or later.</p>
+        <div class="cta" style="margin-top:22px">
+          <a class="btn primary" href="https://github.com/JFLibrary/JFScript">JFScript on GitHub</a>
+          <a class="btn" href="https://github.com/JFLibrary/JFScript/blob/main/docs/LANGUAGE.md">Language reference</a>
+          <a class="btn" href="https://discord.gg/cX3jUxVvTm">Follow it on Discord</a>
+        </div>
+      </div>
+      <div class="codes">
+<pre class="panel"><span class="d"># Cargo.toml</span>
+[dependencies.script]
+package = <span class="s">"jfscript"</span>
+git = <span class="s">"https://github.com/JFLibrary/JFScript"</span></pre>
+<pre class="panel"><span class="d"># the runner</span>
+git clone https://github.com/JFLibrary/JFScript
+cd JFScript
+cargo run -p jfs -- -e <span class="s">"print(1 + 2)"</span></pre>
+      </div>
     </div>
   </div>
 </section>
