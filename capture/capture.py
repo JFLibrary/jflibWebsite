@@ -133,7 +133,7 @@ INSPECT_PICKED = ["inspect on", "wait 100", "inspect select #101", "move 450,330
 INSPECT_EDITED = ["inspect on", "inspect tab look", "inspect set accent #E8590C", "inspect set radius 8", "move 450,330", "wait 100"]
 
 SHOTS = [
-    *(Shot("gallery-" + style, SHOWCASE, "1000x700", args=["--style", style]) for style in ("winui", "macos", "kde", "classic", "jfoffice", "backupcraft")),
+    *(Shot("gallery-" + style, SHOWCASE, "1000x700", args=["--style", style]) for style in ("winui", "macos", "kde", "classic", "jfoffice", "backupcraft", "netlab")),
     Shot("gallery-winui-dark", SHOWCASE, "1000x700", theme="dark"),
     tour("buttons"), tour("color"), tour("dates"), tour("docking"), tour("desktop"), tour("drag-drop"),
     tour("data-grid"), tour("charts"), tour("live-metrics"), tour("diagram"), tour("rich-text"), tour("markdown"),
