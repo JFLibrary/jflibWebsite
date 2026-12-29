@@ -49,6 +49,7 @@
 :root[data-ui="classic"]{--btn-font:Tahoma,"DejaVu Sans",Verdana,sans-serif;--btn-r:0px;--btn-bg:#D4D0C8;--btn-fg:#000000;--btn-bd:#404040;--btn-sh:inset 1px 1px 0 #FFFFFF,inset -1px -1px 0 #808080;--acc-bg:#D4D0C8;--acc-fg:#000000;--acc-bd:#000000;--acc-sh:inset 1px 1px 0 #FFFFFF,inset -1px -1px 0 #808080,0 0 0 1px #000000;--win-r:0px;--tb-bg:linear-gradient(90deg,#0A246A,#A6CAF0);--tb-fg:#FFFFFF;--tb-weight:700}
 :root[data-ui="jfoffice"]{--btn-bd:#C7CBD3;--btn-fg:#1F2937;--btn-sh:none;--acc-bg:#3B5BDB;--acc-bd:#3B5BDB;--acc-sh:none;--win-r:6px;--tb-bg:#F0F1F3;--tb-fg:#1F2937}
 :root[data-ui="backupcraft"]{--btn-r:6px;--btn-bd:#C5CCD6;--btn-fg:#1C2733;--btn-sh:none;--acc-bg:#0F7285;--acc-bd:#0F7285;--acc-sh:none;--win-r:8px;--tb-bg:#F2F5F9;--tb-fg:#1C2733}
+:root[data-ui="netlab"]{--btn-r:3px;--btn-bg:#F8F9FA;--btn-bd:#B8BEC6;--btn-fg:#1D2228;--btn-sh:none;--acc-bg:#1F5FA8;--acc-bd:#1F5FA8;--acc-sh:none;--win-r:4px;--tb-bg:#E2E5E9;--tb-fg:#1D2228}
 
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
