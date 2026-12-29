@@ -30,9 +30,9 @@ checkouts at the commits in `jflib.lock` and `gallery.lock` and pass them in:
 
 ```sh
 python build_rs.py site --out DOCS                                  # at jflib.lock
-python build_rs.py app showcase --target web --web-mode scalar
-python build_rs.py app showcase --target web --web-mode simd
-python build.py --docs DOCS --gallery JFLIB/build/web/showcase --check
+python build_rs.py app showcase --target web --web-mode scalar --release
+python build_rs.py app showcase --target web --web-mode simd --release
+python build.py --docs DOCS --gallery JFLIB/build/release/web/showcase --check
 ```
 
 The Feature Gallery is JFLib's `apps/showcase`, in English. `data-demo` on a button opens it in a popup,
