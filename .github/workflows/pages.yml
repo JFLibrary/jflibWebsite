@@ -56,9 +56,9 @@ jobs:
           # from crates.io must be in Cargo's cache first
           cargo fetch --locked
           python3 build_rs.py site --out "$GITHUB_WORKSPACE/_parts/docs"
-          python3 build_rs.py app gallery --target web --web-mode scalar
-          python3 build_rs.py app gallery --target web --web-mode simd
-          cp -r build/web/gallery "$GITHUB_WORKSPACE/_parts/gallery"
+          python3 build_rs.py app showcase --target web --web-mode scalar
+          python3 build_rs.py app showcase --target web --web-mode simd
+          cp -r build/web/showcase "$GITHUB_WORKSPACE/_parts/gallery"
 
       - name: Build and check the site
         run: python3 build.py --docs _parts/docs --gallery _parts/gallery --check

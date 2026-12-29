@@ -29,10 +29,14 @@ checkout at the commit in `jflib.lock` and pass them in:
 
 ```sh
 python build_rs.py site --out DOCS
-python build_rs.py app gallery --target web --web-mode scalar
-python build_rs.py app gallery --target web --web-mode simd
-python build.py --docs DOCS --gallery JFLIB/build/web/gallery --check
+python build_rs.py app showcase --target web --web-mode scalar
+python build_rs.py app showcase --target web --web-mode simd
+python build.py --docs DOCS --gallery JFLIB/build/web/showcase --check
 ```
+
+The Feature Gallery is JFLib's `apps/showcase`, in English. `data-demo` on a button opens it in a popup,
+`data-demo="charts"` at one of its pages; `gallery/index.html?page=charts&style=macos&theme=dark` is the
+same as a link (the names of the pages: `apps/showcase/src/pages.rs`).
 
 To move the site to a newer JFLib, put the new commit into `jflib.lock`. The workflow then builds
 docs and gallery once and keeps them under that commit. The threaded gallery variant is left out,

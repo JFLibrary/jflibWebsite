@@ -68,6 +68,7 @@
   demo.innerHTML =
     '<div class="demo-bar"><b id="demo-title">' + esc("Feature Gallery") + '</b>' +
     "<span>" + esc("Running in your browser as WebAssembly") + "</span>" +
+    '<a class="btn" id="demo-tab" target="_blank" rel="noopener">' + esc("In its own tab") + '</a>' +
     '<button class="btn" id="demo-close" type="button">' + esc("Close") + '</button></div>' +
     '<iframe id="demo-frame" title="' + esc("Feature Gallery, running live") + '" hidden></iframe>' +
     '<div id="demo-fallback" hidden><p>' + esc("The gallery could not be loaded here. This is what it looks like:") + '</p>' +
@@ -76,16 +77,27 @@
   var frame = document.getElementById("demo-frame");
   var fallback = document.getElementById("demo-fallback");
   var stopCycle = function () {};
-  function openDemo() {
+  // a button may name a page of the gallery (data-demo="charts"); on the start page the gallery
+  // opens in the style the window above shows
+  function demoAddress(page) {
+    var ui = root.getAttribute("data-ui") || "", q = "?theme=" + (isDark() || ui === "winui-dark" ? "dark" : "light");
+    if (ui) q += "&style=" + ui.replace("-dark", "");
+    if (page) q += "&page=" + encodeURIComponent(page);
+    return base + "gallery/index.html" + q;
+  }
+  function openDemo(e) {
     stopCycle();
+    var address = demoAddress(e.currentTarget.getAttribute("data-demo"));
+    document.getElementById("demo-tab").href = address;
     demo.showModal();
     fetch(base + "gallery/variants.json").then(function (r) {
       if (!r.ok) throw new Error("no gallery");
       frame.hidden = false; fallback.hidden = true;
-      frame.src = base + "gallery/index.html?theme=" + (isDark() ? "dark" : "light");
+      frame.src = address;
     }).catch(function () { frame.hidden = true; fallback.hidden = false; });
   }
   [].forEach.call(document.querySelectorAll("[data-demo]"), function (b) { b.addEventListener("click", openDemo); });
+  document.getElementById("demo-tab").addEventListener("click", function () { demo.close(); });
   document.getElementById("demo-close").addEventListener("click", function () { demo.close(); });
   demo.addEventListener("click", function (e) { if (e.target === demo) demo.close(); });
   demo.addEventListener("close", function () { frame.removeAttribute("src"); frame.hidden = true; });

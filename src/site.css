@@ -654,3 +654,22 @@ html:has(.exs){scroll-behavior:auto} /* a link from the features goes straight t
   .js .brand{font-size:1.2rem}
 }
 .foot-grid nav a{white-space:normal}
+
+/* the gallery's own page: a card per page of the gallery, which opens there */
+.tour{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,3vw,40px) clamp(16px,2.4vw,32px);padding-block:clamp(34px,5vw,64px)}
+.tour.quad{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tour-card{display:grid;grid-template-rows:auto auto 1fr;gap:4px;align-content:start;padding:0;color:inherit;background:none;border:0;font:inherit;text-align:left;cursor:pointer}
+.tour-card img{display:block;width:100%;height:auto;margin-bottom:10px;border:1px solid var(--line);border-radius:8px;box-shadow:0 1px 3px rgba(12,14,34,.12);transition:box-shadow .15s}
+.tour-card:hover img{box-shadow:var(--shadow)}
+.tour-card:focus-visible{outline:none}
+.tour-card:focus-visible img{outline:3px solid var(--link);outline-offset:3px}
+.tour-card b{font:800 1.25rem/1.2 var(--display)}
+.tour-card:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.tour-card span{color:var(--muted);font-size:.9844rem;line-height:1.45}
+.page-hero .hint{margin-top:14px}
+@media (max-width:900px){.tour{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.tour,.tour.quad{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.tour-card img{transition:none}}
+/* a chapter of the features page that the gallery shows live */
+.ch-head .live{grid-column:2;justify-self:start;padding:.45em .9em;font-size:.9063rem}
+@media (min-width:861px){.ch-head:has(.live){grid-template-columns:auto minmax(0,1fr) auto}.ch-head .live{grid-column:3;margin-top:8px}}

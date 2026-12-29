@@ -5,8 +5,8 @@
     python build.py --docs DIR --gallery DIR               # what the workflow publishes
     python build.py --check ...                            # build, then check the result
 
---docs is the output of `python build_rs.py site` in JFLib, --gallery its build/web/gallery with
-the scalar and SIMD variants. --preview keeps search engines away and shows the preview note;
+--docs is the output of `python build_rs.py site` in JFLib, --gallery its build/web/showcase (the
+Feature Gallery) with the scalar and SIMD variants. --preview keeps search engines away and shows the preview note;
 without it robots.txt is open and points to sitemap.xml with every page in its own language.
 
 Languages: English pages are src/pages/*.html and go to the root. A translation is
@@ -46,8 +46,11 @@ LANGS = (("en", "English"), ("de", "Deutsch"), ("fr", "Français"), ("it", "Ital
 JS_KEYS = ("Feature Gallery", "Running in your browser as WebAssembly", "Close", "Feature Gallery, running live",
            "The gallery could not be loaded here. This is what it looks like:", "A picture of the Feature Gallery.",
            "Picture viewer", "Previous picture", "Next picture", "Zoom out", "Zoom in", "Fit to the screen", "Fit",
-           "Enlarge: ", "Line {n} of {m}", "Pause", "Play", "Copied")
-NAV = ("features", "examples", "apps", "compare", "news")
+           "Enlarge: ", "Line {n} of {m}", "Pause", "Play", "Copied", "In its own tab")
+NAV = ("features", "gallery", "examples", "apps", "compare", "news")
+# chapters of the features page that a page of the gallery shows (apps/showcase/src/pages.rs in JFLib)
+TRY = {"widgets": "buttons", "data": "data-grid", "editors": "rich-text", "rendering": "paint", "styles": "styles", "text": "typography",
+       "languages": "languages", "a11y": "accessibility", "images": "effects"}
 # pages that moved: the old address leads to the new one
 MOVED = {"roadmap.html": "news.html", "news/index.html": "news.html"}
 
@@ -233,8 +236,9 @@ def examples_page(body, path, examples, keys, hello):
                 .replace("{{examples}}", examples_body(features, examples, keys, path.relative_to(ROOT).as_posix())))
 
 
-def link_features(body, keys, hint):
-    """The features page with every chapter and feature heading linked to its code, in a new tab."""
+def link_features(body, keys, hint, live):
+    """The features page with every chapter and feature heading linked to its code, in a new tab, and
+    a button on the chapters of TRY that opens the gallery at its page."""
     def link(anchor, text):
         return f'<a href="examples.html#{anchor}" target="_blank" rel="noopener" title="{html.escape(hint, quote=True)}">{text}</a>'
 
@@ -245,6 +249,9 @@ def link_features(body, keys, hint):
             key = next(own)
             return "<dt>%s</dt>" % (link(f"{name}-{key}", d.group(1)) if key else d.group(1))
         text = re.sub(r"<h3>(.*?)</h3>", lambda h: "<h3>%s</h3>" % link(name, h.group(1)), m.group(0), count=1)
+        if name in TRY:
+            button = f'<button class="btn live" type="button" data-demo="{TRY[name]}">{html.escape(live)}</button>'
+            text = re.sub(r'(?m)^( *<div class="ch-head">.*)</div>$', lambda h: h.group(1) + button + "</div>", text, count=1)
         return re.sub(r"<dt>(.*?)</dt>", feature, text)
     return ARTICLE.sub(chapter, body)
 
@@ -426,8 +433,35 @@ def lang_menu(page, lang, base, done):
             '<span>%s</span></summary><ul>%s</ul></details>' % (label, lang.upper(), "".join(rows)))
 
 
+# the gallery's page: without the host's service bar; while the program loads, its status in the middle.
+# loader.js sets data-compute once the program runs
+GALLERY_STYLE = """<style>
+#hostbar{display:none!important}
+#boot{position:fixed;inset:0;z-index:9;display:grid;place-content:center;justify-items:center;gap:18px;margin:0;color:#1B1B1B;background:#F3F3F3;font:15px system-ui,sans-serif;transition:opacity .25s .1s}
+.dark #boot{color:#F1F2F6;background:#202020}
+#boot svg{width:84px;height:28px}
+#boot svg>*{animation:boot 1.2s infinite ease-in-out}
+#boot svg>:nth-child(2){animation-delay:.15s}
+#boot svg>:nth-child(3){animation-delay:.3s}
+@keyframes boot{0%,60%,100%{opacity:.3}30%{opacity:1}}
+@media (prefers-reduced-motion:reduce){#boot svg>*{animation:none}}
+body[data-compute] #boot{opacity:0;pointer-events:none}
+</style>"""
+GALLERY_BOOT = """<div id="boot"><svg viewBox="0 0 84 28" aria-hidden="true"><rect y="2" width="24" height="24" rx="5" fill="#00A2E8"/><circle cx="42" cy="14" r="12" fill="#22B14C"/><polygon points="70,1 73.2,10 83,10.4 75.3,16.4 78,26 70,20.4 62,26 64.7,16.4 57,10.4 66.8,10" fill="#FF7F27"/></svg><span>Loading the gallery…</span></div>
+<script>
+(function () {
+  var dark = new URLSearchParams(location.search).get("theme");
+  document.documentElement.classList.toggle("dark", dark ? dark === "dark" : matchMedia("(prefers-color-scheme: dark)").matches);
+  // what the host reports before the program runs: only a failure is of interest
+  addEventListener("unhandledrejection", fail);
+  addEventListener("error", fail);
+  function fail() { if (!document.body.dataset.compute) document.querySelector("#boot span").textContent = "The gallery could not be started in this browser."; }
+})();
+</script>"""
+
+
 def gallery_copy(src, out):
-    """The browser host without its service bar, and without the threaded variant, which needs
+    """The browser host in the website's dress, and without the threaded variant, which needs
     server headers that GitHub Pages cannot send."""
     variants = json.loads((src / "variants.json").read_text(encoding="utf-8"))
     variants.pop("threads", None)
@@ -437,10 +471,12 @@ def gallery_copy(src, out):
     (out / "variants.json").write_text(json.dumps(variants), encoding="utf-8")
     page = (out / "index.html").read_text(encoding="utf-8")
     link = '<link rel="stylesheet" href="host.css">'
-    if link not in page or "<title>gallery</title>" not in page:
-        raise SiteError("--gallery: index.html has changed, adapt gallery_copy() in build.py")
-    page = page.replace(link, link + "\n<style>#hostbar{display:none!important}</style>")
-    page = page.replace("<title>gallery</title>", "<title>Feature Gallery</title>")
+    script = '<script type="module" src="loader.js"></script>'
+    if link not in page or script not in page or "<title>showcase</title>" not in page:
+        raise SiteError("--gallery: not JFLib's build/web/showcase, or its index.html has changed (then adapt gallery_copy() in build.py)")
+    page = page.replace(link, link + '\n<link rel="icon" href="../favicon.svg" type="image/svg+xml">\n' + GALLERY_STYLE)
+    page = page.replace(script, GALLERY_BOOT + "\n" + script)
+    page = page.replace("<title>showcase</title>", "<title>Feature Gallery – JFLib</title>")
     (out / "index.html").write_text(page, encoding="utf-8")
 
 
@@ -529,7 +565,7 @@ def build(out, docs, gallery, preview):
                         .replace("{{news-list}}", news_list(posts, lang if own else "en", t))
                         .replace("{{contact}}", contact_line(config, preview)))
             if path.name == "features.html":
-                body = link_features(body, example_keys, t("Example code, in a new tab"))
+                body = link_features(body, example_keys, t("Example code, in a new tab"), t("Try it live"))
             if path.name == "examples.html":
                 features = SRC / "i18n" / lang / "features.html" if own and lang != "en" else SRC / "pages" / "features.html"
                 body = examples_page(body, features, examples, example_keys, hello)
@@ -670,7 +706,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description="builds the JFLib website")
     ap.add_argument("--out", default=str(ROOT / "_site"))
     ap.add_argument("--docs", help="output of `python build_rs.py site`")
-    ap.add_argument("--gallery", help="build/web/gallery of JFLib")
+    ap.add_argument("--gallery", help="build/web/showcase of JFLib")
     ap.add_argument("--preview", action="store_true", help="noindex, robots.txt closed, preview note in the footer")
     ap.add_argument("--check", action="store_true", help="check links, anchors, images and HTML after building")
     a = ap.parse_args(argv)

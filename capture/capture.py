@@ -7,7 +7,7 @@
 The JFLib checkout should be at the commit in jflib.lock, with these builds in it:
 
     python build_rs.py all --target win
-    python build_rs.py app gallery --target win --style winui,classic,macos,kde,jfoffice,backupcraft
+    python build_rs.py app gallery --target win --style winui
     python build_rs.py new hello --title "Hello"      # with the click counter from JFLib's README as
     python build_rs.py app hello --target win         # its src/main.rs, for the start page's example
 
@@ -17,7 +17,9 @@ Kritzel has a repository of its own; its pictures come from a checkout beside JF
     JFLIB_STYLE=classic CARGO_TARGET_DIR=target/classic cargo build
 
 jfWord and the Build Manager have no English texts yet, so their pictures are not here.
-Windows only, because the pictures should all look the same, and the GIFs need ffmpeg. Every
+Windows only, because the pictures should all look the same, and the GIFs need ffmpeg. The pictures
+of the Feature Gallery (gallery-*, tour-*) come from its own renderer and fonts alone, so they can also
+be taken on Linux: `build_rs.py app showcase --target linux`, then --only with their names. Every
 picture is a script (see "The script language" in JFLib's docs/GUIDE.md) run headless: the app draws
 into memory on a virtual clock, so a run gives the same picture every time.
 """
@@ -117,19 +119,27 @@ def gallery(style):
     return f"win/{style}/gallery"
 
 
+SHOWCASE = "win/showcase"       # the Feature Gallery: all styles in one program
+
+
+def tour(slug, lines=(), theme="light"):
+    """a page of the Feature Gallery for gallery.html (a narrow window: the navigation shows icons)"""
+    return Shot("tour-" + slug, SHOWCASE, "880x620", args=["--page", slug], lines=["cmd 9002 1", "wait 50"] + list(lines), theme=theme)
+
+
 INSPECTOR = 2147422208
 SIDE_GAP = 16
 INSPECT_PICKED = ["inspect on", "wait 100", "inspect select #101", "move 450,330", "wait 100"]
 INSPECT_EDITED = ["inspect on", "inspect tab look", "inspect set accent #E8590C", "inspect set radius 8", "move 450,330", "wait 100"]
 
 SHOTS = [
-    Shot("gallery-winui", gallery("winui"), "1000x700"),
-    Shot("gallery-winui-dark", gallery("winui"), "1000x700", theme="dark"),
-    Shot("gallery-macos", gallery("macos"), "1000x700"),
-    Shot("gallery-kde", gallery("kde"), "1000x700"),
-    Shot("gallery-classic", gallery("classic"), "1000x700"),
-    Shot("gallery-jfoffice", gallery("jfoffice"), "1000x700"),
-    Shot("gallery-backupcraft", gallery("backupcraft"), "1000x700"),
+    *(Shot("gallery-" + style, SHOWCASE, "1000x700", args=["--style", style]) for style in ("winui", "macos", "kde", "classic", "jfoffice", "backupcraft")),
+    Shot("gallery-winui-dark", SHOWCASE, "1000x700", theme="dark"),
+    tour("buttons"), tour("color"), tour("dates"), tour("docking"), tour("desktop"), tour("drag-drop"),
+    tour("data-grid"), tour("charts"), tour("live-metrics"), tour("diagram"), tour("rich-text"), tour("markdown"),
+    tour("code-editor", theme="dark"),
+    tour("terminal", ['click "ls -l"', 'click "colors"', 'click "ping example.com"', "wait 3200"], theme="dark"),
+    tour("paint"), tour("animation"), tour("effects"), tour("svg"),
     Shot("gallery-rtl", gallery("winui"), "1000x700", args=["--lang", "ar"], env={"jfgui_FONT_FALLBACK": "1"}),
     Shot("pocket", "win/androidGallery", "390x844", scale=200),
     Shot("paintcraft", "win/PaintCraft", "1280x800", args=[str(SAMPLE)], theme="dark"),
@@ -242,6 +252,8 @@ def common_args(size, theme, scale=100, extra=()):
 
 def take_shot(s, build, work):
     exe = build / (s.exe + ".exe")
+    if s.exe == SHOWCASE and not exe.is_file():
+        exe = build / "linux/showcase"
     out = work / "shot.png"
     out.unlink(missing_ok=True)
     where = " window %d" % s.window if s.window else ""
