@@ -19,23 +19,28 @@ python build.py --check     # the pages alone -> _site/
 | `src/img/`, `src/fonts/` | Screenshots, and the fonts with their licences |
 | `apps.json` | Name, text, picture and link (product page or repository) of every app, used by the start page and the Apps page |
 | `site.json` | The contact address on the legal pages |
-| `jflib.lock` | The JFLib commit that docs and gallery are built from |
+| `jflib.lock` | The JFLib commit that the docs are built from: the released version |
+| `gallery.lock` | The JFLib commit that the Feature Gallery (`apps/showcase`) is built from; it may be newer than the docs |
 | `build.py` | Puts it together into `_site/`; `--check` checks links, anchors, images and HTML |
 | `.github/workflows/pages.yml` | Builds every push, publishes `main` |
 | `capture/` | Takes the screenshots and GIFs in `src/img/` from a built JFLib; run by hand on Windows, the results are checked in. `jfscript.py` takes those of the JFScript page from a built JFScript, on Linux too; `engine.py` those of the game engine's page, on a PC with a graphics card |
 
-Python's standard library is all `build.py` needs. To include docs and gallery, build them in a JFLib
-checkout at the commit in `jflib.lock` and pass them in:
+Python's standard library is all `build.py` needs. To include docs and gallery, build them in JFLib
+checkouts at the commits in `jflib.lock` and `gallery.lock` and pass them in:
 
 ```sh
-python build_rs.py site --out DOCS
-python build_rs.py app gallery --target web --web-mode scalar
-python build_rs.py app gallery --target web --web-mode simd
-python build.py --docs DOCS --gallery JFLIB/build/web/gallery --check
+python build_rs.py site --out DOCS                                  # at jflib.lock
+python build_rs.py app showcase --target web --web-mode scalar
+python build_rs.py app showcase --target web --web-mode simd
+python build.py --docs DOCS --gallery JFLIB/build/web/showcase --check
 ```
 
-To move the site to a newer JFLib, put the new commit into `jflib.lock`. The workflow then builds
-docs and gallery once and keeps them under that commit. The threaded gallery variant is left out,
+The Feature Gallery is JFLib's `apps/showcase`, in English. `data-demo` on a button opens it in a popup,
+`data-demo="charts"` at one of its pages; `gallery/index.html?page=charts&style=macos&theme=dark` is the
+same as a link (the names of the pages: `apps/showcase/src/pages.rs`).
+
+To move the docs to a newer JFLib, put the new commit into `jflib.lock`, for the gallery into
+`gallery.lock`. The workflow then builds the part once and keeps it under that commit. The threaded gallery variant is left out,
 because it needs server headers GitHub Pages cannot send.
 
 `--preview` asks search engines to stay away and shows a note in the footer. The site is launched
