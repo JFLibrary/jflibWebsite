@@ -19,8 +19,8 @@ python build.py --check     # the pages alone -> _site/
 | `src/img/`, `src/fonts/` | Screenshots, and the fonts with their licences |
 | `apps.json` | Name, text, picture and link (product page or repository) of every app, used by the start page and the Apps page |
 | `site.json` | The contact address on the legal pages |
-| `jflib.lock` | The JFLib commit that the docs are built from: the released version |
-| `gallery.lock` | The JFLib commit that the Feature Gallery (`apps/showcase`) is built from; it may be newer than the docs |
+| `jflib.lock` | The JFLib commit that the docs are built from: a state of `main`, so they may describe what no release has yet |
+| `gallery.lock` | The JFLib commit that the Feature Gallery (`apps/showcase`) is built from; it may differ from that of the docs |
 | `build.py` | Puts it together into `_site/`; `--check` checks links, anchors, images and HTML |
 | `.github/workflows/pages.yml` | Builds every push, publishes `main` |
 | `capture/` | Takes the screenshots and GIFs in `src/img/` from a built JFLib; run by hand on Windows, the results are checked in. `jfscript.py` takes those of the JFScript page from a built JFScript, on Linux too; `engine.py` those of the game engine's page, on a PC with a graphics card |
