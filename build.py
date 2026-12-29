@@ -287,15 +287,22 @@ def map_links(text, one):
     return re.sub(r'\b(href|src|srcset)="([^"]*)"', attr, text)
 
 
-def localize_links(text):
-    """A page in LANG/ keeps its links to other pages, so they stay in its language; everything
-    else (pictures, fonts, styles, docs, gallery) lies one folder up."""
+# the pages of the docs that JFLib builds in another language too, to docs/LANG/
+DOCS_TRANSLATED = {"de": ("docs/index.html", "docs/GUIDE.html")}
+
+
+def localize_links(text, lang):
+    """A page in LANG/ keeps its links to other pages, so they stay in its language, and leads to the
+    docs in its language where there are any; everything else (pictures, fonts, styles, the other
+    docs, gallery) lies one folder up."""
     def one(url):
         if re.match(r"[a-z][a-z0-9+.-]*:|#|/|\.\./", url):
             return url
         path = url.split("#")[0].split("?")[0]
         if path.endswith(".html") and ("/" not in path or path.startswith("news/")):
             return url
+        if path in DOCS_TRANSLATED.get(lang, ()):
+            url = url.replace("docs/", f"docs/{lang}/", 1)
         return "../" + url
     return map_links(text, one)
 
@@ -551,7 +558,7 @@ def build(out, docs, gallery, preview):
                         .replace("{{main}}", body.rstrip("\n")))
             text = re.sub(r"\{\{t:([^}]*)\}\}", lambda m: html.escape(t(m.group(1)), quote=True), text)
             if lang != "en":
-                text = localize_links(text)
+                text = localize_links(text, lang)
             if up:
                 text = deeper_links(text)
             (folder / name).write_text(text, encoding="utf-8", newline="\n")
