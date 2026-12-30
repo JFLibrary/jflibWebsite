@@ -190,7 +190,7 @@ let shapes = SeModel {
     marks: &[],
     hit: &|at, tolerance, _within| list.topmost(at, tolerance),
     ver: self.version,
-    order: &[], // Tab goes through the shapes as they are listed
+    order: &[], // the reading order for Tab and screen readers; empty: that of `shapes`
 };
 for ev in ui.shape_edit(ID_CANVAS, &mut self.edit, &mut self.view, &shapes, SE_POINTER) {
     match ev {
