@@ -37,16 +37,16 @@ description: How the JFLib GUI library compares with egui, gpui and Tauri: platf
           <tr><th scope="row">Windows</th><td class="y me">Native, x86-64 and ARM64</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td></tr>
           <tr><th scope="row">Linux</th><td class="y me">Wayland and X11, with its own protocol code</td><td class="y">Wayland and X11</td><td class="y">Wayland and X11</td><td class="y">Through WebKitGTK</td></tr>
           <tr><th scope="row">Android</th><td class="y me">Native APK</td><td class="y">Yes</td><td class="n">Community crate only</td><td class="y">Yes</td></tr>
-          <tr><th scope="row">Browser</th><td class="y me">WebAssembly: scalar, SIMD and threads</td><td class="y">Yes</td><td class="p">Experimental</td><td class="n">No</td></tr>
+          <tr><th scope="row">Browser</th><td class="y me">WebAssembly: scalar, SIMD and threads</td><td class="y">Yes</td><td class="y">Yes, WebAssembly</td><td class="n">No</td></tr>
           <tr><th scope="row">macOS</th><td class="y me">Native, Apple silicon and Intel (macOS 13+)</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td></tr>
-          <tr><th scope="row">iOS</th><td class="y me">Native, iPhone and iPad (iOS 16+), new</td><td class="n">Not listed</td><td class="p">A crate exists, status open</td><td class="y">Yes, still maturing</td></tr>
+          <tr><th scope="row">iOS</th><td class="y me">Native, iPhone and iPad (iOS 16+), new</td><td class="n">Not listed</td><td class="p">Experimental</td><td class="y">Yes, still maturing</td></tr>
 
           <tr class="grp"><th scope="rowgroup" colspan="5">Drawing</th></tr>
           <tr><th scope="row">Who draws</th><td class="y me">Its own renderer, pixel-identical everywhere. Vulkan, Metal or WebGPU for output, layers and images</td><td class="y">Its own meshes, painted with wgpu or OpenGL</td><td class="y">Its own GPU renderer: Metal, DirectX 11, wgpu</td><td class="p">The system webview, different per platform</td></tr>
           <tr><th scope="row">Runs without a GPU</th><td class="y me">Yes. The GPU is used when it is there</td><td class="p">Needs a GPU or an OpenGL driver</td><td class="n">Needs a GPU</td><td class="p">Up to the webview</td></tr>
 
           <tr class="grp"><th scope="rowgroup" colspan="5">Accessibility</th></tr>
-          <tr><th scope="row">Screen readers</th><td class="y me">UI Automation, AT-SPI2, VoiceOver on macOS and iOS, ARIA in the browser, Android nodes</td><td class="y">AccessKit on Windows and macOS. Linux likely, not documented</td><td class="p">AccessKit on the main branch, not in the crates.io release</td><td class="p">From the webview and your HTML</td></tr>
+          <tr><th scope="row">Screen readers</th><td class="y me">UI Automation, AT-SPI2, VoiceOver on macOS and iOS, ARIA in the browser, Android nodes</td><td class="y">AccessKit on Windows and macOS. Linux likely, not documented</td><td class="y">AccessKit, since 0.3</td><td class="p">From the webview and your HTML</td></tr>
           <tr><th scope="row">High contrast</th><td class="y me">A high contrast theme that follows the system</td><td class="n">No built-in mode</td><td class="n">No built-in mode</td><td class="p">Up to your CSS</td></tr>
 
           <tr class="grp"><th scope="rowgroup" colspan="5">Widgets out of the box</th></tr>
@@ -69,7 +69,7 @@ description: How the JFLib GUI library compares with egui, gpui and Tauri: platf
           <tr class="grp"><th scope="rowgroup" colspan="5">Tools</th></tr>
           <tr><th scope="row">UI tests</th><td class="y me"><a href="testing.html">.uis scripts</a>, headless, down to the pixel</td><td class="y">egui_kittest</td><td class="y">Test context with simulated input</td><td class="y">WebDriver</td></tr>
           <tr><th scope="row">Live inspector</th><td class="y me"><a href="inspector.html">In every app</a>, edits the look, finds the code line</td><td class="p">An inspection protocol and hooks</td><td class="p">Zed's inspector, debug builds, part of GPL Zed</td><td class="y">The web inspector</td></tr>
-          <tr><th scope="row">Hot reload</th><td class="y me">Rebuilds and replays your input</td><td class="n">Not built in</td><td class="p">A feature on the main branch</td><td class="p">For the web frontend</td></tr>
+          <tr><th scope="row">Hot reload</th><td class="y me">Rebuilds and replays your input</td><td class="n">Not built in</td><td class="y">Yes, as a Cargo feature</td><td class="p">For the web frontend</td></tr>
           <tr><th scope="row">AI agents</th><td class="y me">JSON-RPC and MCP, off by default</td><td class="p">The egui_mcp crate</td><td class="n">None built in</td><td class="n">None built in</td></tr>
 
           <tr class="grp"><th scope="rowgroup" colspan="5">Shipping</th></tr>
@@ -81,7 +81,7 @@ description: How the JFLib GUI library compares with egui, gpui and Tauri: platf
           <tr><th scope="row"><code>no_std</code></th><td class="y me">Yes. <code>std</code> when you need it</td><td class="n">No</td><td class="n">No</td><td class="n">Does not apply</td></tr>
           <tr><th scope="row">What you add</th><td class="y me">One crate, <code>jflib</code>, with network, codecs, crypto, audio and storage inside</td><td class="p">egui plus eframe, or your own window and render code</td><td class="p">gpui plus gpui-component</td><td class="p">A web frontend and its toolchain</td></tr>
           <tr><th scope="row">Runtime needs</th><td class="y me">Nothing on Windows and macOS. glibc on Linux</td><td class="p">A GPU or OpenGL driver, X11 or Wayland libraries</td><td class="p">DirectX 11, Metal or Vulkan</td><td class="p">WebView2 on Windows, WebKitGTK on Linux</td></tr>
-          <tr><th scope="row">Version</th><td class="p me">0.2.2, new on crates.io</td><td class="p">0.38, breaking changes expected</td><td class="p">0.2.2 on crates.io, newer work unreleased</td><td class="y">2.13, stable since 2024</td></tr>
+          <tr><th scope="row">Version</th><td class="p me">0.2.3, new on crates.io</td><td class="p">0.38, breaking changes expected</td><td class="p">0.3, breaking changes possible</td><td class="y">2.13, stable since 2024</td></tr>
           <tr><th scope="row">Licence</th><td class="y me">MIT or Apache 2.0</td><td class="y">MIT or Apache 2.0</td><td class="y">Apache 2.0</td><td class="y">Apache 2.0 or MIT</td></tr>
         </tbody>
       </table>
@@ -110,7 +110,7 @@ description: How the JFLib GUI library compares with egui, gpui and Tauri: platf
       <p class="prose">An honest comparison names both sides.</p>
     </div>
     <div class="caps caps-ink">
-      <div class="cap"><h3>Apple platforms</h3><p>JFLib runs natively on Macs, iPhones and iPads since November 2026, but without sound there so far. egui, gpui and Tauri have been on macOS for longer, and Tauri on iOS too.</p></div>
+      <div class="cap"><h3>Apple platforms</h3><p>JFLib runs natively on Macs, iPhones and iPads only since November 2026. egui, gpui and Tauri have been on macOS for longer, and Tauri on iOS too.</p></div>
       <div class="cap"><h3>Maturity and community</h3><p>Tauri has been stable since 2024, and egui is used in many projects. JFLib has been on crates.io only since November 2026, with a smaller community so far.</p></div>
       <div class="cap"><h3>The web ecosystem</h3><p>With Tauri, every JavaScript library and every web developer's skills are available. JFLib apps are written in Rust only.</p></div>
     </div>
@@ -121,7 +121,7 @@ description: How the JFLib GUI library compares with egui, gpui and Tauri: platf
   <div class="wrap">
     <div class="head">
       <h2 id="src-title">Sources.</h2>
-      <p class="prose">Checked on 8 November 2026, the version numbers on 3 December 2026. Something out of date? Tell us on <a href="https://discord.gg/cX3jUxVvTm">Discord</a> or by <a href="mailto:contact@jflib.org">email</a>.</p>
+      <p class="prose">Checked on 8 November 2026, the version numbers on 30 December 2026. Something out of date? Tell us on <a href="https://discord.gg/cX3jUxVvTm">Discord</a> or by <a href="mailto:contact@jflib.org">email</a>.</p>
     </div>
     <div class="sources">
       <div><h3>egui</h3><ul>

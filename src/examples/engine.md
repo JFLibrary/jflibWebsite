@@ -103,6 +103,30 @@ let pose = sim.iso(crate_box); // for the renderer
 let hit = sim.world().ray_cast(eye, aim, 100.0, &Filter::ALL);
 ```
 
+## Animation {#skeletons}
+
+```rust
+use anim::{BlendSpace1D, Cond, Machine, State, Transition, Wrap};
+
+// idle, and walk and run blended by the speed (parameter 0)
+let moving = BlendSpace1D::new(vec![(1.4, 1), (4.0, 2)])?;
+let machine = Machine::new(
+    vec![State::clip("idle", 0, Wrap::Loop, 1.0), State::blend("move", moving, 0)],
+    vec![
+        Transition::new(Some(0), 1, &[Cond::Above(0, 0.05)], 0.3), // 0.3 s
+        Transition::new(Some(1), 0, &[Cond::Below(0, 0.05)], 0.3),
+    ],
+    0,
+    1,
+)?;
+
+// each tick: step, pose, a placement per bone
+let motion = machine.step(&mut runtime, &skeleton, &clips, &[speed], dt, &mut events);
+(position, heading) = motion.apply(position, heading); // the feet do not slide
+machine.pose(&mut runtime, &skeleton, &clips, &mut pose);
+skeleton.model(&pose, &mut model);
+```
+
 ## Modelling {#modelling}
 
 ```rust

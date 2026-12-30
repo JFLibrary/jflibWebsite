@@ -60,7 +60,7 @@ description: A complete GUI library in Rust with its own renderer, interchangeab
   </div>
   <div class="status">
     <div class="wrap">
-      <span>Ready</span><span><b>80</b> crates</span><span><b>7</b> styles</span><span><b>9</b> languages</span><span>MIT or Apache 2.0</span>
+      <span>Ready</span><span><b>83</b> crates</span><span><b>7</b> styles</span><span><b>9</b> languages</span><span>MIT or Apache 2.0</span>
     </div>
   </div>
 </section>
@@ -78,8 +78,8 @@ description: A complete GUI library in Rust with its own renderer, interchangeab
       <div class="layer l2"><div><b>Text and documents</b><small>Shaping, spelling, pages</small></div><div class="tiles"><span>text</span><span>text_shape</span><span>spell</span><span>doc_core</span><span>doc_io</span><span>doc_layout</span><span>doc_view</span><span>pdf</span><span>sheet_io</span><span>formats</span><span>diagram_core</span><span>diagram_io</span><span>diagram_view</span></div></div>
       <div class="layer l3"><div><b>Graphics</b><small>Renderer, effects, GPU</small></div><div class="tiles"><span>gfx</span><span>fx</span><span>simd</span><span>gpu</span><span>shader</span><span>wgsl</span><span>render2d</span><span>dxf</span><span>render3d</span><span>gltf</span></div></div>
       <div class="layer l3"><div><b>Images</b><small>Built-in codecs</small></div><div class="tiles"><span>img_core</span><span>img_all</span><span>img_png</span><span>img_jpeg</span><span>img_webp</span><span>img_tiff</span><span>img_avif</span><span>img_av1</span><span>img_jxl</span><span>img_jxl_enc</span><span>img_jxr</span><span>img_jp2</span><span>img_jbig2</span><span>img_heif</span><span>img_hevc</span><span>img_gif</span><span>img_bmp</span><span>img_tga</span><span>img_dds</span><span>img_svg</span><span>img_pdn</span></div></div>
-      <div class="layer l3"><div><b>Games</b><small>New, the API may still change</small></div><div class="tiles"><span>game</span><span>game_render3d</span><span>physics</span><span>geom</span><span>netchan</span></div></div>
-      <div class="layer l4"><div><b>Data and network</b><small>Files, crypto, protocols, updates</small></div><div class="tiles"><span>netio</span><span>netpkt</span><span>x509</span><span>eapm</span><span>crypto</span><span>compress</span><span>archive</span><span>cas</span><span>datastore</span><span>datetime</span><span>update</span></div></div>
+      <div class="layer l3"><div><b>Games</b><small>Young, the API may still change</small></div><div class="tiles"><span>game</span><span>game_render3d</span><span>physics</span><span>geom</span><span>anim</span><span>netchan</span><span>voice</span></div></div>
+      <div class="layer l4"><div><b>Data and network</b><small>Files, crypto, protocols, updates</small></div><div class="tiles"><span>netio</span><span>netpkt</span><span>netfs</span><span>x509</span><span>eapm</span><span>crypto</span><span>compress</span><span>archive</span><span>cas</span><span>datastore</span><span>datetime</span><span>update</span></div></div>
       <div class="layer l4"><div><b>Automation</b><small>Agents and scripts</small></div><div class="tiles"><span>agent_core</span><span>agent_io</span></div></div>
       <div class="layer l5"><div><b>Platform</b><small>Windows, Linux, macOS, Android, iOS, browser</small></div><div class="tiles"><span>plat</span><span>rt</span><span>base</span></div></div>
       <div class="targets" aria-label="Targets"><span>Windows</span><span>Linux</span><span>macOS</span><span>Android</span><span>iOS</span><span>Browser</span></div>
@@ -329,24 +329,24 @@ cargo jflib test</pre>
       <figure class="tile w4 r-mid"><div class="pic"><picture><source srcset="img/feature-docking-still.png" media="(prefers-reduced-motion: reduce)"><img src="img/feature-docking.gif" width="960" height="640" loading="lazy" alt="A panel dragged over docking markers and dropped into a tab group."></picture></div><figcaption><b>Docking</b>Tab groups, drop markers, floating tool windows and saved layouts.</figcaption></figure>
       <figure class="tile w4 r-mid"><div class="pic"><picture><source srcset="img/feature-dragdrop-still.png" media="(prefers-reduced-motion: reduce)"><img src="img/feature-dragdrop.gif" width="720" height="440" loading="lazy" alt="An item dragged from a shelf into a basket that lights up."></picture></div><figcaption><b>Drag and drop</b>Between widgets, and to and from other programs.</figcaption></figure>
       <figure class="tile w4 r-mid"><div class="pic"><img src="img/feature-svg.png" width="1040" height="820" loading="lazy" alt="SVG test pictures with shapes, paths, strokes, gradients, transforms and clip paths."></div><figcaption><b>SVG</b>JFLib's own rasterizer, sharp at every size.</figcaption></figure>
-      <figure class="tile w4 r-mid"><div class="pic"><img src="img/feature-spellcheck.png" width="640" height="436" loading="lazy" alt="A misspelled word with suggestions in its context menu."></div><figcaption><b>Spell checking</b>Hunspell dictionaries or the Windows spell checker.</figcaption></figure>
+      <figure class="tile w4 r-mid"><div class="pic"><img src="img/feature-spellcheck.png" width="640" height="436" loading="lazy" alt="A misspelled word with suggestions in its context menu."></div><figcaption><b>Spell checking</b>Hunspell dictionaries or the spell checker of Windows and macOS.</figcaption></figure>
       <figure class="tile w4 r-mid"><div class="pic"><img src="img/feature-font-dialog.png" width="602" height="632" loading="lazy" alt="The font dialog with a search field, styles, sizes and a preview."></div><figcaption><b>Font dialog</b>Searches the installed fonts and previews the choice.</figcaption></figure>
-      <figure class="tile w4 r-mid"><div class="pic"><img src="img/terminal.png" width="670" height="465" loading="lazy" alt="The terminal widget with a router prompt."></div><figcaption><b>Terminal</b>A terminal widget, drawn by every style.</figcaption></figure>
+      <figure class="tile w4 r-mid"><div class="pic"><img src="img/terminal.png" width="670" height="465" loading="lazy" alt="The terminal widget with a router prompt."></div><figcaption><b>Terminal</b>For a console of your own, or a real shell inside your app.</figcaption></figure>
     </div>
 
     <div class="caps">
       <div class="cap"><h3>Text and fonts</h3><p>OpenType shaping, bidirectional text, font fallback, hyphenation, subpixel smoothing and input methods on Windows, Wayland and X11.</p></div>
       <div class="cap"><h3>Languages</h3><p>Plural rules, regional formats, sorting and mirrored layouts.</p><p class="langs"><span lang="de">Deutsch</span><span>English</span><span lang="fr">Français</span><span lang="es">Español</span><span lang="it">Italiano</span><span lang="nl">Nederlands</span><span lang="pl">Polski</span><span lang="ar" dir="rtl">العربية</span><span lang="he" dir="rtl">עברית</span></p></div>
       <div class="cap"><h3>Images</h3><p>Built-in codecs including PNG, JPEG, WebP, TIFF, AVIF and JPEG XL, an image viewer with zoom and pan, and SVG icons.</p></div>
-      <div class="cap"><h3>Sound</h3><p>Output streams with a target latency over WASAPI, PipeWire, WebAudio and AAudio, mixed WAV and Ogg Vorbis sounds and the system's own sounds.</p></div>
+      <div class="cap"><h3>Sound</h3><p>Output streams with a target latency over WASAPI, PipeWire, Core Audio, WebAudio and AAudio, mixed WAV and Ogg Vorbis sounds, the microphone and voice chat.</p></div>
       <div class="cap"><h3>Desktop integration</h3><p>Notifications, a tray icon, taskbar progress, jump lists, file types, global shortcuts, a screen colour picker and drag and drop with other programs.</p></div>
       <div class="cap"><h3>Files and permissions</h3><p>One file namespace with <code>app://</code>, <code>config://</code> and <code>mem://</code>, assets inside the program, a <code>PERMISSIONS</code> manifest enforced at run time and the system's secret store.</p></div>
       <div class="cap"><h3>Updates and packages</h3><p>Signed updates with rollback, code signing, and packages from a Windows setup and <code>.deb</code> to AppImage, Flatpak, MSIX and RPM.</p></div>
-      <div class="cap"><h3>Network and security</h3><p>HTTP, WebSocket, TLS 1.3 with certificates from Let's Encrypt, SMTP, an SSH client and DNS, modern cryptography, LZ4 and zstd, a journal database and encrypted repositories.</p></div>
+      <div class="cap"><h3>Network and security</h3><p>HTTP up to HTTP/3, WebSocket, TLS 1.3 with certificates from Let's Encrypt, SMTP, an SSH client and DNS, files on S3, WebDAV and SFTP, modern cryptography, LZ4 and zstd, a journal database and encrypted repositories.</p></div>
       <div class="cap"><h3>App framework</h3><p>Logging, lifecycle hooks, typed settings with a generated settings page, saved window state and async tasks in the event loop.</p></div>
-      <div class="cap"><h3>PDF, tables and drawings</h3><p>Write, read and change PDF files, forms included. Excel workbooks and CSV in and out, DXF drawings and Visio files.</p></div>
+      <div class="cap"><h3>PDF, tables and drawings</h3><p>Write, read, change and sign PDF files, forms included. Excel workbooks and CSV in and out, DXF drawings and Visio files.</p></div>
       <div class="cap"><h3>2D for CAD and 3D</h3><p>Large drawings with snapping and exact coordinates, also without a GPU, and a 3D engine with glTF models between the widgets.</p></div>
-      <div class="cap"><h3>Games</h3><p>A game core with a fixed tick, gamepads, physics, modelling and multiplayer. New in 0.2.2. See the <a href="game-engine.html">game engine</a> grow.</p></div>
+      <div class="cap"><h3>Games</h3><p>A game core with a fixed tick, gamepads, physics, modelling and multiplayer. Young, but growing fast. See the <a href="game-engine.html">game engine</a> grow.</p></div>
     </div>
     <div class="cta more"><a class="btn primary big" href="features.html">See every feature</a></div>
   </div>

@@ -190,6 +190,7 @@ let shapes = SeModel {
     marks: &[],
     hit: &|at, tolerance, _within| list.topmost(at, tolerance),
     ver: self.version,
+    order: &[], // Tab goes through the shapes as they are listed
 };
 for ev in ui.shape_edit(ID_CANVAS, &mut self.edit, &mut self.view, &shapes, SE_POINTER) {
     match ev {
@@ -214,6 +215,33 @@ for ev in ui.terminal(ID_CONSOLE, &mut self.console, 0) {
         }
         TermEv::Interrupt => self.stop(), // Ctrl+C
         _ => {}
+    }
+}
+```
+
+```rust
+use plat::process::Command;
+
+// a real shell: vt shows its screen, spawn_pty runs it
+ui.next_size(-1, -1);
+for ev in ui.vt(ID_VT, &mut self.screen, 0) {
+    if let VtEv::Resize(cols, rows) = ev {
+        match &mut self.pty {
+            Some(p) => drop(p.resize(cols, rows)),
+            None => self.pty = Command { program: "bash", args: &[], cwd: None, env: &[] }.spawn_pty(cols, rows).ok(),
+        }
+    }
+}
+
+// in command, on UIC_WAKE: the program wrote something
+if let Some(p) = &mut self.pty {
+    if p.read(&mut self.buf) {
+        self.screen.write(&self.buf);
+        self.buf.clear();
+    }
+    self.queue.extend(self.screen.take_input()); // keys, pasted text, the mouse
+    if let Ok(n) = p.write(&self.queue) {
+        self.queue.drain(..n); // a busy program takes the rest later
     }
 }
 ```

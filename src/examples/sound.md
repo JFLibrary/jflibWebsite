@@ -46,3 +46,44 @@ if ui.dialog_begin(ID_ASK, "Replace the file?", &open) {
 }
 ui.dialog_end();
 ```
+
+## Microphone {#microphone}
+
+```rust
+use plat::audio::{Capture, CaptureConfig, CaptureState};
+
+// PERMISSIONS has the line audio.input; the system asks the user
+let mut mic = Capture::open(&CaptureConfig { voice: true, ..CaptureConfig::new(16_000, 1) })?;
+
+let mut buf = [0.0f32; 1600];
+let n = mic.read(&mut buf); // whole frames, 0: nothing yet
+self.level = mic.level();   // for a meter, 0 to 1
+if mic.state() == CaptureState::Denied {
+    self.hint = "The microphone is not allowed.";
+}
+mic.pause(); // the device stands still, start() goes on
+```
+
+## Voice chat {#voice-chat}
+
+```rust
+use voice::{Chat, ChatConfig, Everyone, Relay, RelayConfig};
+
+// a client: push to talk
+let mut chat = Chat::new(ChatConfig::DEFAULT);
+chat.connect(true); // true: the connection is encrypted
+chat.talk(key_is_down);
+chat.record(&microphone); // mono, at voice::RATE
+while let Some(m) = chat.take_out() {
+    if m.reliable { client.send_reliable(&m.data)?; } else { client.send(&m.data)?; }
+}
+chat.play(&mut loudspeakers); // left and right
+
+// the server passes speech on, here to everyone in the room
+let mut relay = Relay::new(RelayConfig::DEFAULT);
+relay.join(conn, player, room, true);
+relay.message(conn, &data, now_ns, &mut Everyone);
+while let Some(m) = relay.take_out() {
+    server.send(m.conn, &m.data)?;
+}
+```

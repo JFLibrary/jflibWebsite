@@ -55,6 +55,21 @@ up.set_field("person.name", FieldValue::Text("Anna"))?;
 let filled = up.save()?;
 ```
 
+```rust
+use pdf::{edit::Update, read, sign::{self, KeySigner, SignOptions, Trust}};
+
+// sign with a key from a PKCS #12 file, then check
+let signer = KeySigner::from_pkcs12(&p12_bytes, "password")?;
+let doc = read::Document::open(bytes)?;
+let opts = SignOptions { field: "Signature1", reason: Some("approved"), ..SignOptions::default() };
+let signed = Update::new(&doc).sign(&signer, &opts)?;
+
+let report = sign::verify(&read::Document::open(signed)?, &Trust { anchors: &roots, ..Trust::default() });
+for s in &report.signatures {
+    plat::log_info("sign", &format!("{}: {:?}", s.field, s.status));
+}
+```
+
 ## Tables {#tables}
 
 ```rust

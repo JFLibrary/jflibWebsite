@@ -77,7 +77,7 @@ description: Tout ce que sait faire la bibliothèque d’interfaces graphiques J
         <div><dt>Champs de date et d’heure</dt><dd>Des champs prêts à l’emploi pour les dates et les heures.</dd></div>
         <div><dt>Canevas de diagramme</dt><dd>Nœuds, ports, liaisons droites, courbes et à angle droit, aimantation à la grille et une minicarte.</dd></div>
         <div><dt>Édition de formes</dt><dd>Déplacez, redimensionnez et faites pivoter des formes sur le canevas, tracez des connecteurs, alignez sur des repères, avec des règles au bord.</dd></div>
-        <div><dt>Terminal</dt><dd>Un widget terminal pour les consoles et les journaux.</dd></div>
+        <div><dt>Terminal</dt><dd>Un widget terminal pour les consoles et les journaux, et un écran pour de vrais programmes comme un shell ou vim.</dd></div>
       </dl>
     </div>
   </article>
@@ -153,7 +153,7 @@ description: Tout ce que sait faire la bibliothèque d’interfaces graphiques J
         <div><dt>Sélecteur et dialogue des polices</dt><dd>Cherchez parmi les polices installées et prévisualisez votre choix.</dd></div>
         <div><dt>Coupure des lignes</dt><dd>Segmentation Unicode en graphèmes, mots et lignes, et césure.</dd></div>
         <div><dt>Lissage sous-pixel</dt><dd>Un texte net sur les écrans ordinaires.</dd></div>
-        <div><dt>Correction orthographique</dt><dd>Dictionnaires Hunspell ou correcteur orthographique de Windows, avec suggestions et dictionnaire personnel.</dd></div>
+        <div><dt>Correction orthographique</dt><dd>Dictionnaires Hunspell ou correcteur orthographique de Windows et de macOS, avec suggestions et dictionnaire personnel. L’éditeur de texte enrichi vérifie pendant la frappe.</dd></div>
         <div><dt>Méthodes de saisie</dt><dd>Sous Windows, Wayland et X11.</dd></div>
       </dl>
     </div>
@@ -215,13 +215,15 @@ description: Tout ce que sait faire la bibliothèque d’interfaces graphiques J
   </article>
 
   <article class="ch flip" id="sound">
-    <div class="ch-head"><svg viewBox="0 0 100 100" style="color:var(--band-orange)" aria-hidden="true"><use href="#star"/></svg><div><h3>Son</h3><p>Une seule interface sous Windows, Linux, Android et dans le navigateur. Sur Mac et iPhone, il n’y a pas encore de son.</p></div></div>
+    <div class="ch-head"><svg viewBox="0 0 100 100" style="color:var(--band-orange)" aria-hidden="true"><use href="#star"/></svg><div><h3>Son</h3><p>Une seule interface sous Windows, Linux, macOS, Android, iOS et dans le navigateur.</p></div></div>
     <div class="ch-grid">
       <div class="ch-media"><figure><img src="img/audio.png" width="900" height="640" loading="lazy" alt="L’application de test audio avec un générateur de tonalité, des sons à jouer et les sons du système."></figure></div>
       <dl class="fl">
-        <div><dt>Flux de sortie</dt><dd>Avec une latence cible, via WASAPI, le protocole PulseAudio que sert PipeWire, WebAudio et AAudio.</dd></div>
+        <div><dt>Flux de sortie</dt><dd>Avec une latence cible, via WASAPI, le protocole PulseAudio que sert PipeWire, Core Audio, WebAudio et AAudio.</dd></div>
         <div><dt>Sons courts</dt><dd>Fichiers WAV et Ogg Vorbis, mixés ensemble.</dd></div>
-        <div><dt>Sons système</dt><dd>Les sons propres au système pour les événements et les boîtes de message.</dd></div>
+        <div><dt>Sons système</dt><dd>Les sons propres au système pour les événements et les boîtes de message. Pas sur Mac ni iPhone.</dd></div>
+        <div><dt>Microphone</dt><dd>Enregistrez la voix ou des sons dès que le manifeste et l’utilisateur l’autorisent. Nouveau, et testé jusqu’ici avec une entrée simulée.</dd></div>
+        <div><dt>Chat vocal</dt><dd>Touche pour parler ou activation par la voix, volume et position de chaque interlocuteur, et un serveur qui décide qui entend qui.</dd></div>
       </dl>
     </div>
   </article>
@@ -268,9 +270,9 @@ description: Tout ce que sait faire la bibliothèque d’interfaces graphiques J
       <dl class="fl">
         <div><dt>Codecs d’image intégrés</dt><dd>Dont PNG, JPEG, WebP, TIFF, AVIF, JPEG XL et JPEG 2000.</dd></div>
         <div><dt>Composants de document</dt><dd>Des briques partagées pour le document, la mise en page et le DOCX, utilisées par jfWord.</dd></div>
-        <div><dt>PDF</dt><dd>Écrivez des PDF vectoriels avec texte, liens et signets. Lisez et affichez des fichiers existants, remplissez leurs formulaires et enregistrez la modification.</dd></div>
+        <div><dt>PDF</dt><dd>Écrivez des PDF vectoriels avec texte, liens et signets. Lisez et affichez des fichiers existants, remplissez leurs formulaires et enregistrez la modification. Signez des documents et vérifiez les signatures.</dd></div>
         <div><dt>Tableaux</dt><dd>Classeurs Excel et fichiers CSV, en entrée et en sortie sous forme de lignes typées.</dd></div>
-        <div><dt>Dessins et diagrammes</dt><dd>Dessins DXF de R12 à 2018, et fichiers Visio en entrée et en sortie.</dd></div>
+        <div><dt>Dessins et diagrammes</dt><dd>Dessins DXF de R12 à 2018, et fichiers Visio en entrée et en sortie, avec organigrammes, plans d’étage et plannings.</dd></div>
         <div><dt>JSON, XML et encodages</dt><dd>Des lecteurs stricts avec des limites, même pour des fichiers d’inconnus.</dd></div>
       </dl>
     </div>
@@ -279,12 +281,14 @@ description: Tout ce que sait faire la bibliothèque d’interfaces graphiques J
   <article class="ch flip" id="network">
     <div class="ch-head"><svg viewBox="0 0 100 100" style="color:var(--band-orange)" aria-hidden="true"><use href="#star"/></svg><div><h3>Réseau et sécurité</h3><p>Écrit pour JFBackup et utilisable par n’importe quel programme.</p></div></div>
     <div class="ch-grid">
-      <div class="ch-media"><div class="bigchips" aria-label="Protocoles et algorithmes"><span>HTTP/1.1</span><span>TLS 1.3</span><span>Client TLS 1.2</span><span>X.509</span><span>ACME</span><span>OCSP</span><span>WebSocket</span><span>SMTP</span><span>Client SSH-2</span><span>DNS</span><span>DNSSEC</span><span>DoT</span><span>DoH</span><span>BLAKE3</span><span>Argon2id</span><span>ChaCha20-Poly1305</span><span>AES-GCM</span><span>X25519</span><span>ML-KEM</span><span>Ed25519</span><span>RSA</span><span>ECDSA</span><span>LZ4</span><span>zstd</span><span>pcapng</span></div></div>
+      <div class="ch-media"><div class="bigchips" aria-label="Protocoles et algorithmes"><span>HTTP/1.1</span><span>HTTP/2</span><span>HTTP/3</span><span>QUIC</span><span>TLS 1.3</span><span>Client TLS 1.2</span><span>X.509</span><span>ACME</span><span>OCSP</span><span>WebSocket</span><span>SMTP</span><span>S3</span><span>WebDAV</span><span>SFTP</span><span>Client SSH-2</span><span>DNS</span><span>DNSSEC</span><span>mDNS</span><span>DoT</span><span>DoH</span><span>BLAKE3</span><span>Argon2id</span><span>ChaCha20-Poly1305</span><span>AES-GCM</span><span>X25519</span><span>ML-KEM</span><span>Ed25519</span><span>RSA</span><span>ECDSA</span><span>LZ4</span><span>zstd</span><span>pcapng</span></div></div>
       <dl class="fl">
-        <div><dt>Serveur et client</dt><dd>Un serveur et un client HTTP, TLS avec autorités de certification privées et magasin de confiance du système, messagerie, SSH et DNS.</dd></div>
+        <div><dt>Serveur et client</dt><dd>Un serveur et un client pour HTTP/1.1, HTTP/2 et HTTP/3, TLS avec autorités de certification privées et magasin de confiance du système, messagerie, SSH et DNS.</dd></div>
         <div><dt>Certificats</dt><dd>De Let’s Encrypt et d’autres autorités ACME, avec OCSP. TLS 1.3 accepte l’échange de clés post-quantique X25519MLKEM768.</dd></div>
         <div><dt>Cryptographie et compression</dt><dd>Des algorithmes modernes et une compression rapide, dans la bibliothèque elle-même.</dd></div>
-        <div><dt>Stockage</dt><dd>Une base de données à journal embarquée et des dépôts chiffrés avec déduplication.</dd></div>
+        <div><dt>Stockage</dt><dd>Une base de données à journal embarquée, qui peut dépasser la taille de la mémoire, et des dépôts chiffrés avec déduplication.</dd></div>
+        <div><dt>Fichiers sur des serveurs</dt><dd>Amazon S3 et les services compatibles avec son API, WebDAV et SFTP, avec nouvelles tentatives et réponses vérifiées. Pas dans le navigateur.</dd></div>
+        <div><dt>Réseau local</dt><dd>Trouvez des imprimantes et d’autres appareils, et annoncez vos propres services, sans serveur.</dd></div>
         <div><dt>Paquets réseau</dt><dd>Codecs d’Ethernet à TCP, un dissecteur et des fichiers pcapng, pour les simulateurs et les outils.</dd></div>
       </dl>
     </div>
@@ -385,16 +389,17 @@ cargo jflib test</pre>
   <article class="ch" id="engine">
     <div class="ch-head"><svg viewBox="0 0 100 100" style="color:var(--ink)" aria-hidden="true"><use href="#square"/></svg><div><h3>3D, CAO et jeux</h3><p>Des moteurs au-dessus de la couche GPU, pour des dessins, des scènes et des jeux dans une application normale.</p></div></div>
     <div class="ch-grid">
-      <div class="ch-media"><div class="bigchips" aria-label="Crates"><span>render3d</span><span>gltf</span><span>render2d</span><span>dxf</span><span>game</span><span>physics</span><span>geom</span><span>netchan</span></div></div>
+      <div class="ch-media"><div class="bigchips" aria-label="Crates"><span>render3d</span><span>gltf</span><span>render2d</span><span>dxf</span><span>game</span><span>physics</span><span>geom</span><span>anim</span><span>netchan</span><span>voice</span></div></div>
       <dl class="fl">
-        <div><dt>Moteur 3D</dt><dd>Scènes, matériaux physiquement réalistes, lumière et ombres, et modèles glTF, affichés dans une vue entre les widgets.</dd></div>
+        <div><dt>Moteur 3D</dt><dd>Scènes, matériaux physiquement réalistes, lumière et ombres, terrain, eau et nuages, et modèles glTF, affichés dans une vue entre les widgets.</dd></div>
         <div><dt>2D pour la CAO</dt><dd>Lignes, arcs, courbes, remplissages, hachures, texte et blocs, exacts même avec de grandes coordonnées. Fonctionne aussi sans GPU.</dd></div>
         <div><dt>Sélection et accrochage</dt><dd>Sélectionnez, mettez en évidence et accrochez aux extrémités, centres et intersections.</dd></div>
         <div><dt>Cœur de jeu</dt><dd>Entités, cadence fixe, actions d’entrée, manettes et caméras.</dd></div>
-        <div><dt>Physique</dt><dd>Collisions, corps rigides et contrôleur de personnage, avec les mêmes bits sur chaque plateforme.</dd></div>
+        <div><dt>Physique</dt><dd>Collisions, corps rigides, véhicules et contrôleur de personnage, avec les mêmes bits sur chaque plateforme.</dd></div>
+        <div><dt>Animation</dt><dd>Squelettes, clips avec événements, mélange et cinématique inverse, avec les mêmes bits sur chaque plateforme.</dd></div>
         <div><dt>Modélisation</dt><dd>Des maillages à partir de primitives, de profils et d’opérations booléennes, avec des vérifications.</dd></div>
         <div><dt>Multijoueur</dt><dd>Un serveur qui décide, la prédiction, des salons et des canaux de messages sur UDP et WebSocket.</dd></div>
-        <div><dt>Encore jeune</dt><dd>Les crates de jeu sont nouvelles dans la 0.2.2, et leur API peut encore changer. Plus sur le <a href="game-engine.html">moteur de jeu</a> et sa feuille de route.</dd></div>
+        <div><dt>Encore jeune</dt><dd>Les crates de jeu grandissent à chaque version, et leur API peut encore changer. Plus sur le <a href="game-engine.html">moteur de jeu</a> et sa feuille de route.</dd></div>
       </dl>
     </div>
   </article>
@@ -414,7 +419,7 @@ cargo jflib test</pre>
         <div><dt><code>no_std</code></dt><dd>La bibliothèque utilise <code>core</code> et <code>alloc</code>. Le mieux est que les applications soient aussi <code>no_std</code>.</dd></div>
         <div><dt>std quand vous en avez besoin</dt><dd><code>features = ["std"]</code> permet à une application d’utiliser n’importe quelle crate std. Les rapports de plantage restent ceux de JFLib ; <code>PERMISSIONS</code> couvre alors les appels propres à JFLib, la ligne <code>sandbox</code> tout le code.</dd></div>
         <div><dt>D’un seul tenant</dt><dd>Fenêtres, saisie, widgets, fichiers, réseau, threads et tâches asynchrones viennent d’une seule bibliothèque. Une deuxième boucle de fenêtre (winit, eframe) ou tokio sur le thread de l’interface entre en conflit avec celles de JFLib.</dd></div>
-        <div><dt>Modulaire</dt><dd>80 crates avec des API sûres pour votre application.</dd></div>
+        <div><dt>Modulaire</dt><dd>83 crates avec des API sûres pour votre application.</dd></div>
         <div><dt><code>unsafe</code> confiné</dt><dd>Il reste dans les couches du runtime, de la plateforme, du SIMD, du GPU et des modules.</dd></div>
         <div><dt>Licences ouvertes</dt><dd>MIT ou Apache 2.0, au choix.</dd></div>
       </dl>

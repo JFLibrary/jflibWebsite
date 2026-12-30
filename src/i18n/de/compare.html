@@ -37,16 +37,16 @@ description: Die GUI-Bibliothek JFLib im Vergleich mit egui, gpui und Tauri: Pla
           <tr><th scope="row">Windows</th><td class="y me">Nativ, x86-64 und ARM64</td><td class="y">Ja</td><td class="y">Ja</td><td class="y">Ja</td></tr>
           <tr><th scope="row">Linux</th><td class="y me">Wayland und X11, mit eigenem Protokollcode</td><td class="y">Wayland und X11</td><td class="y">Wayland und X11</td><td class="y">Über WebKitGTK</td></tr>
           <tr><th scope="row">Android</th><td class="y me">Natives APK</td><td class="y">Ja</td><td class="n">Nur ein Community-Crate</td><td class="y">Ja</td></tr>
-          <tr><th scope="row">Browser</th><td class="y me">WebAssembly: skalar, SIMD und Threads</td><td class="y">Ja</td><td class="p">Experimentell</td><td class="n">Nein</td></tr>
+          <tr><th scope="row">Browser</th><td class="y me">WebAssembly: skalar, SIMD und Threads</td><td class="y">Ja</td><td class="y">Ja, WebAssembly</td><td class="n">Nein</td></tr>
           <tr><th scope="row">macOS</th><td class="y me">Nativ, Apple Silicon und Intel (macOS 13+)</td><td class="y">Ja</td><td class="y">Ja</td><td class="y">Ja</td></tr>
-          <tr><th scope="row">iOS</th><td class="y me">Nativ, iPhone und iPad (iOS 16+), neu</td><td class="n">Nicht aufgeführt</td><td class="p">Ein Crate existiert, Stand offen</td><td class="y">Ja, reift noch</td></tr>
+          <tr><th scope="row">iOS</th><td class="y me">Nativ, iPhone und iPad (iOS 16+), neu</td><td class="n">Nicht aufgeführt</td><td class="p">Experimentell</td><td class="y">Ja, reift noch</td></tr>
 
           <tr class="grp"><th scope="rowgroup" colspan="5">Zeichnen</th></tr>
           <tr><th scope="row">Wer zeichnet</th><td class="y me">Eigener Renderer, überall pixelgleich. Vulkan, Metal oder WebGPU für Ausgabe, Ebenen und Bilder</td><td class="y">Eigene Meshes, gezeichnet mit wgpu oder OpenGL</td><td class="y">Eigener GPU-Renderer: Metal, DirectX 11, wgpu</td><td class="p">Die Webview des Systems, je nach Plattform verschieden</td></tr>
           <tr><th scope="row">Läuft ohne GPU</th><td class="y me">Ja. Die GPU wird genutzt, wenn es eine gibt</td><td class="p">Braucht eine GPU oder einen OpenGL-Treiber</td><td class="n">Braucht eine GPU</td><td class="p">Hängt von der Webview ab</td></tr>
 
           <tr class="grp"><th scope="rowgroup" colspan="5">Barrierefreiheit</th></tr>
-          <tr><th scope="row">Screenreader</th><td class="y me">UI Automation, AT-SPI2, VoiceOver unter macOS und iOS, ARIA im Browser, Android-Knoten</td><td class="y">AccessKit unter Windows und macOS. Linux wahrscheinlich, nicht dokumentiert</td><td class="p">AccessKit im Main-Branch, nicht im Release auf crates.io</td><td class="p">Über die Webview und dein HTML</td></tr>
+          <tr><th scope="row">Screenreader</th><td class="y me">UI Automation, AT-SPI2, VoiceOver unter macOS und iOS, ARIA im Browser, Android-Knoten</td><td class="y">AccessKit unter Windows und macOS. Linux wahrscheinlich, nicht dokumentiert</td><td class="y">AccessKit, seit 0.3</td><td class="p">Über die Webview und dein HTML</td></tr>
           <tr><th scope="row">Hoher Kontrast</th><td class="y me">Ein Theme mit hohem Kontrast, das dem System folgt</td><td class="n">Kein eingebauter Modus</td><td class="n">Kein eingebauter Modus</td><td class="p">Hängt von deinem CSS ab</td></tr>
 
           <tr class="grp"><th scope="rowgroup" colspan="5">Widgets ab Werk</th></tr>
@@ -69,7 +69,7 @@ description: Die GUI-Bibliothek JFLib im Vergleich mit egui, gpui und Tauri: Pla
           <tr class="grp"><th scope="rowgroup" colspan="5">Werkzeuge</th></tr>
           <tr><th scope="row">UI-Tests</th><td class="y me"><a href="testing.html">.uis-Skripte</a>, headless, bis aufs Pixel</td><td class="y">egui_kittest</td><td class="y">Testkontext mit simulierter Eingabe</td><td class="y">WebDriver</td></tr>
           <tr><th scope="row">Live-Inspektor</th><td class="y me"><a href="inspector.html">In jeder App</a>, ändert das Aussehen, findet die Codezeile</td><td class="p">Ein Inspektionsprotokoll und Hooks</td><td class="p">Der Inspektor von Zed, in Debug-Builds, Teil des GPL-lizenzierten Zed</td><td class="y">Der Web-Inspektor</td></tr>
-          <tr><th scope="row">Hot Reload</th><td class="y me">Baut neu und spielt deine Eingaben erneut ab</td><td class="n">Nicht eingebaut</td><td class="p">Ein Feature im Main-Branch</td><td class="p">Für das Web-Frontend</td></tr>
+          <tr><th scope="row">Hot Reload</th><td class="y me">Baut neu und spielt deine Eingaben erneut ab</td><td class="n">Nicht eingebaut</td><td class="y">Ja, als Cargo-Feature</td><td class="p">Für das Web-Frontend</td></tr>
           <tr><th scope="row">KI-Agenten</th><td class="y me">JSON-RPC und MCP, standardmäßig aus</td><td class="p">Das Crate egui_mcp</td><td class="n">Nichts eingebaut</td><td class="n">Nichts eingebaut</td></tr>
 
           <tr class="grp"><th scope="rowgroup" colspan="5">Auslieferung</th></tr>
@@ -81,7 +81,7 @@ description: Die GUI-Bibliothek JFLib im Vergleich mit egui, gpui und Tauri: Pla
           <tr><th scope="row"><code>no_std</code></th><td class="y me">Ja. <code>std</code>, wenn du es brauchst</td><td class="n">Nein</td><td class="n">Nein</td><td class="n">Entfällt</td></tr>
           <tr><th scope="row">Was du einbindest</th><td class="y me">Ein Crate, <code>jflib</code>, mit Netzwerk, Codecs, Krypto, Audio und Speicherung darin</td><td class="p">egui plus eframe oder eigener Fenster- und Render-Code</td><td class="p">gpui plus gpui-component</td><td class="p">Ein Web-Frontend und seine Toolchain</td></tr>
           <tr><th scope="row">Braucht zur Laufzeit</th><td class="y me">Unter Windows und macOS nichts. Unter Linux glibc</td><td class="p">Eine GPU oder einen OpenGL-Treiber, X11- oder Wayland-Bibliotheken</td><td class="p">DirectX 11, Metal oder Vulkan</td><td class="p">WebView2 unter Windows, WebKitGTK unter Linux</td></tr>
-          <tr><th scope="row">Version</th><td class="p me">0.2.2, neu auf crates.io</td><td class="p">0.38, Breaking Changes zu erwarten</td><td class="p">0.2.2 auf crates.io, Neueres unveröffentlicht</td><td class="y">2.13, stabil seit 2024</td></tr>
+          <tr><th scope="row">Version</th><td class="p me">0.2.3, neu auf crates.io</td><td class="p">0.38, Breaking Changes zu erwarten</td><td class="p">0.3, Breaking Changes möglich</td><td class="y">2.13, stabil seit 2024</td></tr>
           <tr><th scope="row">Lizenz</th><td class="y me">MIT oder Apache 2.0</td><td class="y">MIT oder Apache 2.0</td><td class="y">Apache 2.0</td><td class="y">Apache 2.0 oder MIT</td></tr>
         </tbody>
       </table>
@@ -110,7 +110,7 @@ description: Die GUI-Bibliothek JFLib im Vergleich mit egui, gpui und Tauri: Pla
       <p class="prose">Ein ehrlicher Vergleich nennt beide Seiten.</p>
     </div>
     <div class="caps caps-ink">
-      <div class="cap"><h3>Apple-Plattformen</h3><p>JFLib läuft seit November 2026 nativ auf Macs, iPhones und iPads, dort aber bisher ohne Ton. egui, gpui und Tauri sind schon länger auf macOS, Tauri auch auf iOS.</p></div>
+      <div class="cap"><h3>Apple-Plattformen</h3><p>JFLib läuft erst seit November 2026 nativ auf Macs, iPhones und iPads. egui, gpui und Tauri sind schon länger auf macOS, Tauri auch auf iOS.</p></div>
       <div class="cap"><h3>Reife und Community</h3><p>Tauri ist seit 2024 stabil, und egui steckt in vielen Projekten. JFLib ist erst seit November 2026 auf crates.io, mit einer bisher kleineren Community.</p></div>
       <div class="cap"><h3>Das Web-Ökosystem</h3><p>Mit Tauri stehen jede JavaScript-Bibliothek und das Können jedes Webentwicklers zur Verfügung. JFLib-Apps werden ausschließlich in Rust geschrieben.</p></div>
     </div>
@@ -121,7 +121,7 @@ description: Die GUI-Bibliothek JFLib im Vergleich mit egui, gpui und Tauri: Pla
   <div class="wrap">
     <div class="head">
       <h2 id="src-title">Quellen.</h2>
-      <p class="prose">Geprüft am 8. November 2026, die Versionsnummern am 3. Dezember 2026. Etwas veraltet? Sag uns Bescheid auf <a href="https://discord.gg/cX3jUxVvTm">Discord</a> oder per <a href="mailto:contact@jflib.org">E-Mail</a>.</p>
+      <p class="prose">Geprüft am 8. November 2026, die Versionsnummern am 30. Dezember 2026. Etwas veraltet? Sag uns Bescheid auf <a href="https://discord.gg/cX3jUxVvTm">Discord</a> oder per <a href="mailto:contact@jflib.org">E-Mail</a>.</p>
     </div>
     <div class="sources">
       <div><h3>egui</h3><ul>

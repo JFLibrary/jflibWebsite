@@ -16,6 +16,24 @@ let server = Server::start(&addr, ServerConfig::default(), Arc::new(|r: &Request
 })).ok()?;
 ```
 
+```rust
+use netio::{trust, Client};
+
+// HTTP/3 first, then HTTP/2, then HTTP/1.1: what the server speaks
+let mut client = Client::new().with_connector(trust::system_connector_h2(Vec::new()));
+client.quic = Some(trust::system_quic(Vec::new()));
+```
+
+```rust
+use netio::ssh::{Client, HostKeyCheck};
+
+// a command on another machine
+let tcp = plat::net::TcpStream::connect(&addr, 5_000)?;
+let mut ssh = Client::connect(Box::new(tcp), HostKeyCheck::Pinned("SHA256:...".into()))?;
+ssh.auth_key("admin", &key)?;
+let result = ssh.exec("uname -a", b"", 1 << 20)?; // status, stdout, stderr
+```
+
 ## Certificates {#certificates}
 
 ```rust
@@ -62,6 +80,38 @@ let repo = cas::Repo::open("data://backup", cas::Unlock::Passphrase(pass))?;
 let mut w = repo.writer();
 let id = w.put(cas::KIND_DATA, &data)?; // the same data is stored once
 let stats = w.finish()?;
+```
+
+## Files on servers {#remote-files}
+
+```rust
+use netfs::{s3, sigv4::Credentials, dav};
+
+// Amazon S3, or a service with its API
+let creds = Credentials::new(&access_key, &secret_key);
+let cfg = s3::Config::aws("eu-central-1", "my-backups", creds)?;
+let bucket = s3::Bucket::new(cfg, client);
+bucket.put("reports/2026-12.pdf", &pdf)?;
+for o in bucket.list("reports/", Some("/"))?.objects {
+    self.files.push((o.key, o.size));
+}
+
+// WebDAV: a Nextcloud, a NAS
+let cfg = dav::Config::new("https://cloud.example.org/remote.php/dav/files/anna/", "anna", &password)?;
+let dav = dav::Dav::new(cfg, dav_client);
+dav.put("Backups/notes.txt", b"...")?;
+```
+
+## Local network {#local-network}
+
+```rust
+use netio::mdns;
+
+// PERMISSIONS has the line net.mdns query
+for p in mdns::browse("_ipp._tcp", 1500)? { // printers, for 1.5 s
+    self.printers.push((p.instance, p.host, p.port));
+}
+let nas = mdns::resolve("nas.local", 1000)?; // the addresses of a name
 ```
 
 ## Packets {#packets}
